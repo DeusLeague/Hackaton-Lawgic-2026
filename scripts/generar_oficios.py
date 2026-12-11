@@ -1,4 +1,4 @@
-"""Genera los 4 oficios FICTICIOS de ejemplo en ejemplos/*.pdf.
+"""Genera los 5 oficios FICTICIOS de ejemplo en ejemplos/*.pdf.
 
 Todo es inventado: denominaciones, titulares, números de expediente (serie 99xxxxx, que no corresponde a
 expedientes reales) y de oficio. Sin logos, firmas, sellos ni QR. Cada página lleva la leyenda de documento ficticio.
@@ -125,9 +125,26 @@ OFICIOS = {
          "actualiza el supuesto del artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad "
          "Industrial.",
          PLAZO]),
+    # Igual que el 1, pero con plazo vigente y solicitud posterior a la entrada en vigor del Reglamento de 2026: es el
+    # caso que puede salir listo para firmar. El 1 se conserva para mostrar qué pasa cuando el plazo ya venció.
+    "oficio_5_forma_vigente.pdf": (
+        ["Expediente: 9907315", "Signo solicitado: «HORNO DE ROSA»", "Clase: 30",
+         "Titular: Rosa María Treviño Alcántara (persona ficticia)", "Oficio núm.: FIC-MA-2026-118204",
+         "Fecha de presentación de la solicitud: 3 de agosto de 2026",
+         "Notificado por medio del tablero electrónico el 24 de noviembre de 2026"],
+        ["Ciudad de México, a 12 de noviembre de 2026.",
+         "Asunto: Se comunica resultado del examen de forma.",
+         "Del examen de forma practicado a la solicitud citada al rubro, esta autoridad advierte que la indicación "
+         "«productos de panadería y demás artículos relacionados» resulta imprecisa, pues no permite identificar con "
+         "claridad cuáles son los productos que se pretende distinguir conforme a la Clasificación Internacional de "
+         "Productos y Servicios.",
+         "En tal virtud, deberá precisar los productos de su interés, empleando para ello las denominaciones que "
+         "figuran en la Lista Alfabética de la clase correspondiente, o bien descripciones análogas a éstas.",
+         PLAZO]),
 }
 
 if __name__ == "__main__":
     (RAIZ / "ejemplos").mkdir(exist_ok=True)
-    for nombre, (enc, cuerpo) in OFICIOS.items():
+    import sys  # sin argumentos, todos; con nombres, sólo ésos
+    for nombre, (enc, cuerpo) in ((n, c) for n, c in OFICIOS.items() if not sys.argv[1:] or n in sys.argv[1:]):
         print(generar(nombre, enc, cuerpo).name)

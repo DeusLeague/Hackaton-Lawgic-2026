@@ -84,9 +84,12 @@ def test_oficio_2_punta_a_punta_amarillo():
     assert "6 de enero de 2027" in texto
 
 
-def test_oficio_1_verde_listo_para_firmar():
-    salida, _ = _caso("oficio_1_forma.pdf", {"forma_productos_servicios": "precisar_productos"})
-    assert salida.listo_para_firmar, salida.verificacion.motivos()
+def test_oficio_5_verde_listo_para_firmar():
+    # Antes usaba el oficio 1, cuyo plazo venció el 9-nov-2026: la prueba daba por bueno firmar fuera de plazo
+    # (hallazgo 1 de la auditoría). El oficio 1 se prueba ahora en test_auditoria.py como caso bloqueado.
+    from tests.test_auditoria import caso_verde
+    salida = caso_verde()
+    assert salida.listo_para_firmar, salida.escrito.motivos_borrador
     texto = _texto_docx(salida.docx)
     assert E.MARCA_AGUA not in texto
     assert "PAQUETE PARA TU ABOGADO" not in texto

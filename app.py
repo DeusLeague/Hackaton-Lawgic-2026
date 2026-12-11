@@ -2,6 +2,7 @@
 
 Correr: streamlit run app.py
 """
+import hashlib
 from datetime import date
 from pathlib import Path
 
@@ -10,17 +11,21 @@ import streamlit as st
 from motor import escrito as E
 from motor.catalogo import Cita, cargar_catalogo, cargar_escrito_base
 from motor.flujo import generar, medio_sugerido, plazo_para, respuestas_automaticas
-from motor.lector import ErrorLectura, leer, texto_de_pdf, validar_texto
-from motor.plazos import MEDIOS, calcular_surtimiento, fecha_larga
+from motor.lector import ErrorLectura, leer, paginas_sin_texto, texto_de_pdf, validar_texto
+from motor.plazos import MEDIOS, fecha_larga
+from motor.revision import (NUEVO, RUTAS_CON_COTEJO, Datos, aviso_vencido, incoherencias, lista_productos, producto_en,
+                            vencido)
 from motor.rutas import color_ruta, ruta_por_id
 
 RAIZ = Path(__file__).resolve().parent
 EJEMPLOS = {
-    "Oficio 1 · te piden aclarar tus productos (forma)": "oficio_1_forma.pdf",
+    "Oficio 5 · te piden aclarar tus productos, con plazo vigente (forma)": "oficio_5_forma_vigente.pdf",
+    "Oficio 1 · te piden aclarar tus productos, con plazo vencido (forma)": "oficio_1_forma.pdf",
     "Oficio 2 · tu marca se parece a otras (anterioridad, art. 173 fr. XVIII)": "oficio_2_anterioridad.pdf",
     "Oficio 3 · tu marca sólo describe el producto (impedimento absoluto)": "oficio_3_impedimento_absoluto.pdf",
     "Oficio 4 · varios requerimientos a la vez (mixto)": "oficio_4_mixto.pdf",
 }
+PRODUCTOS_DEMO = "productos de panadería y demás artículos relacionados"  # los de los oficios ficticios
 SEMAFORO = {"verde": ("🟢", "Puedes hacerlo tú"), "amarillo": ("🟡", "Conviene asesoría"),
             "rojo": ("🔴", "Busca abogado ya")}
 
@@ -42,7 +47,8 @@ def fundamento(citas: list[Cita], titulo: str = "¿En qué se basa esto?"):
 # ------------------------------------------------------------------ encabezado
 st.title("Del oficio a la contestación")
 st.markdown("Entiende el oficio que te mandó el IMPI sobre tu marca y sal con tu escrito de respuesta.")
-st.info("🔒 Todo se procesa en tu equipo. Tu documento no se guarda ni se envía a ningún lado. "
+st.info("🔒 Tu documento se procesa en la computadora donde corre esta app: no se guarda en disco ni se envía a otro "
+        "servicio. "
         "**Esto no es asesoría legal.**")
 
 # ------------------------------------------------------------------ 1. sube tu oficio
@@ -51,10 +57,11 @@ ejemplo = st.selectbox("Probar con un oficio de ejemplo (ficticio)", ["—"] + l
 subido = st.file_uploader("O sube tu oficio en PDF", type=["pdf"])
 pegado = st.text_area("O pega aquí el texto del oficio", height=100)
 
-texto, origen = None, None
+texto, origen, sin_texto = None, None, []
 try:
     if subido is not None:
         texto, origen = texto_de_pdf(subido.getvalue()), subido.name
+        sin_texto = paginas_sin_texto(subido.getvalue())
     elif pegado.strip():
         texto, origen = validar_texto(pegado), "texto pegado"
     elif ejemplo != "—":
@@ -65,12 +72,28 @@ except ErrorLectura as e:
 if not texto:
     st.stop()
 
-if st.session_state.get("origen") != origen:  # nuevo documento: limpiamos respuestas
-    for k in [k for k in st.session_state if k.startswith(("h_", "ruta_"))]:
+huella = hashlib.sha256(f"{origen}\n{texto}".encode()).hexdigest()
+if st.session_state.get("huella") != huella:  # otro documento (aunque se llame igual): limpiamos respuestas
+    for k in [k for k in st.session_state if k.startswith(("h_", "ruta_", "d_", "cotejo_"))]:
         del st.session_state[k]
-    st.session_state["origen"] = origen
+    st.session_state["huella"] = huella
+es_ejemplo = subido is None and not pegado.strip()
 
 lec = leer(texto, cat)
+lec.paginas_sin_texto = sin_texto
+if lec.fuera_de_alcance:
+    st.error(f"🔴 **Esto parece {lec.fuera_de_alcance}.** Esta app sólo ayuda a contestar los requerimientos que el IMPI "
+             "manda mientras se tramita el registro de una marca, y no puede preparar tu respuesta. Puede haber un plazo "
+             "corriendo: **consulta a un abogado hoy mismo.**")
+    st.stop()
+if lec.origen_dudoso:
+    st.error("🔴 **No encontramos nada que indique que este documento lo mandó el IMPI.** Si pegaste sólo una parte, pega "
+             "el oficio completo.")
+    if not st.checkbox("Es un oficio del IMPI y quiero continuar (sólo podrás descargar un borrador)", key="d_origen"):
+        st.stop()
+if lec.paginas_sin_texto:
+    st.error("No pudimos leer el texto de la página " + ", ".join(map(str, lec.paginas_sin_texto)) + " de tu PDF (puede "
+             "ser una imagen). Ahí puede haber otro pedido: copia y pega el oficio completo.")
 reqs = [cat.por_id(i) for i in lec.ids]
 st.caption(f"Leímos: expediente **{lec.expediente or '¿?'}** · oficio **{lec.numero_oficio or '¿?'}**"
            + (f" del {fecha_larga(lec.fecha_oficio)}" if lec.fecha_oficio else "")
@@ -103,6 +126,17 @@ if not con_respuesta:
         st.success("Este documento no te pide respuesta.")
     st.stop()
 
+with st.container(border=True):
+    st.markdown("**Revisa que no falte nada.** Compara esta lista con tu oficio. Si contestas sólo una parte de lo que te "
+                "piden, puedes perder el trámite.")
+    for r in con_respuesta:
+        st.markdown(f"- {r.nombre_claro}")
+    for x in lec.pedidos:
+        st.markdown(f"- En el oficio: «{x}»")
+    for x in lec.no_reconocidos:
+        st.markdown(f"- 🔴 Esta app no sabe contestarlo: «{x}»")
+    lectura_completa = st.checkbox("Leí mi oficio completo y no me piden nada más", key="d_completa")
+
 # ------------------------------------------------------------------ cómo te llegó
 st.header("2. ¿Cómo te llegó el oficio?")
 claves = list(MEDIOS)
@@ -111,10 +145,25 @@ etiqueta = {"electronica_consultada": "¿Qué día lo abriste en el portal?",
             "electronica_no_consultada": "¿Qué día apareció en el portal?",
             "gaceta": "¿Qué día circuló la Gaceta?", "personal": "¿Qué día te lo entregaron?",
             "correo": "¿Qué día te lo entregaron?"}[medio]
-fecha_medio = st.date_input(etiqueta, value=lec.fecha_notificacion or hoy, format="DD/MM/YYYY")
-fecha_sol = st.date_input("¿Qué día presentaste tu solicitud de marca?", value=lec.fecha_solicitud or hoy,
-                          format="DD/MM/YYYY")
-surte, explica, art_surte = calcular_surtimiento(medio, fecha_medio)
+# Sin fecha en el oficio, el campo queda vacío: nunca se supone que fue hoy.
+fecha_medio = st.date_input(etiqueta, value=lec.fecha_notificacion, format="DD/MM/YYYY", key="d_medio")
+gaceta_indica, fecha_gaceta = None, None
+if medio == "gaceta":
+    gaceta_indica = st.radio("¿La Gaceta dice en qué fecha surte efectos la notificación?", ["si", "no", "no_se"], index=None,
+                             format_func={"si": "Sí, indica una fecha", "no": "No indica ninguna",
+                                          "no_se": "No sé"}.get, key="d_gaceta_indica")
+    if gaceta_indica == "si":
+        fecha_gaceta = st.date_input("¿Qué fecha indica?", value=None, format="DD/MM/YYYY", key="d_gaceta_fecha")
+fecha_sol = st.date_input("¿Qué día presentaste tu solicitud de marca?", value=lec.fecha_solicitud, format="DD/MM/YYYY",
+                          key="d_solicitud")
+datos = Datos(medio, fecha_medio, gaceta_indica, fecha_gaceta, fecha_sol, lectura_completa)
+for x in incoherencias(lec, datos, hoy):
+    st.error(x)
+surtimiento = datos.surtimiento()
+if surtimiento is None:
+    st.info("Completa las fechas para calcular tu plazo y seguir.")
+    st.stop()
+surte, explica, art_surte = surtimiento
 st.markdown(f"La notificación surte efectos el **{fecha_larga(surte)}**. {explica}")
 clave_surt = {"electronica_consultada": "surtimiento_electronica", "electronica_no_consultada": "surtimiento_electronica",
               "gaceta": "surtimiento_gaceta", "personal": "surtimiento_personal", "correo": "surtimiento_personal"}[medio]
@@ -132,8 +181,11 @@ for r in con_respuesta:
         p = plazo_para([r], surte, fecha_sol)
         if p:
             dias = p.dias_restantes(hoy)
-            st.markdown(f"**Cuánto tiempo tienes.** Tienes hasta el **{fecha_larga(p.vence)}** "
-                        f"({'te quedan ' + str(dias) + ' días' if dias >= 0 else 'el plazo ya venció'}).")
+            if vencido(p, hoy):
+                st.error("🔴 " + aviso_vencido(p))
+            else:
+                st.markdown(f"**Cuánto tiempo tienes.** Tienes hasta el **{fecha_larga(p.vence)}** "
+                            f"({'vence hoy' if dias == 0 else 'te queda 1 día' if dias == 1 else f'te quedan {dias} días'}).")
             for a in p.alertas:
                 st.warning(a)
             with st.expander("¿En qué se basa esto? (cómputo completo)"):
@@ -141,7 +193,8 @@ for r in con_respuesta:
                     st.markdown(f"- `{paso.fecha.strftime('%d/%m/%Y')}` {paso.texto} — _{paso.fundamento}_")
                 st.caption("Damos la fecha más temprana entre dos lecturas razonables del cómputo (A y B).")
                 for c in (r.plazo.fundamento + cat.fundamentos_generales["ajuste"]
-                          + (cat.fundamentos_generales["transitorio_2026"] if p.alertas else [])):
+                          + ((cat.fundamentos_generales["transitorio_2026"]
+                              + cat.fundamentos_generales.get("transitorio_reglamento", [])) if p.alertas else [])):
                     st.markdown(f"**{c.referencia()}**\n\n> {c.texto}")
         st.markdown(f"**Si no lo atiendes.** {r.consecuencia}")
         fundamento(r.consecuencia_fundamento)
@@ -166,9 +219,14 @@ for r in con_respuesta:
 st.header("4. Responde unas preguntas")
 huecos = E.huecos_requeridos(selecciones, base)
 auto = respuestas_automaticas(lec)
-if st.button("Llenar con respuestas de ejemplo (demo)"):
+# Sólo con los oficios ficticios: los datos inventados nunca deben entrar a la respuesta de un oficio real.
+if es_ejemplo and st.button("Llenar con respuestas de ejemplo (demo)"):
     for h in huecos:
         st.session_state[f"h_{h.id}"] = auto.get(h.id) or h.ejemplo or ""
+    for x in [x for x in st.session_state if x.startswith("cotejo_")]:
+        del st.session_state[x]
+    st.session_state["cotejo_originales"] = PRODUCTOS_DEMO
+    st.session_state["demo_cotejo"] = True
 respuestas = {}
 for h in huecos:
     clave = f"h_{h.id}"
@@ -176,6 +234,25 @@ for h in huecos:
         st.session_state[clave] = auto.get(h.id, "")
     campo = st.text_area if h.tipo == "texto_largo" else st.text_input
     respuestas[h.id] = campo(h.pregunta, key=clave, help=h.ayuda)
+for s in selecciones:  # ¿cada producto ya estaba en la solicitud? (art. 227 de la Ley)
+    if s.ruta.id not in RUTAS_CON_COTEJO:
+        continue
+    st.markdown("**Compara tus productos con los de tu solicitud.** Sólo puedes aclarar o quitar. Si agregas o cambias uno, "
+                "el IMPI lo trata como un trámite nuevo y puedes perder la fecha de tu solicitud.")
+    datos.productos_originales = st.text_area("Copia los productos tal como están en tu solicitud, separados por punto y "
+                                              "coma.", key="cotejo_originales")
+    originales = lista_productos(datos.productos_originales)
+    nuevos = lista_productos(respuestas.get(RUTAS_CON_COTEJO[s.ruta.id], ""))
+    if not (originales and nuevos):
+        continue
+    for prod in nuevos:
+        opciones = originales + [NUEVO]
+        igual = producto_en(prod, originales)
+        if igual is None and es_ejemplo and st.session_state.get("demo_cotejo"):
+            igual = originales[0]
+        datos.cotejo[prod] = st.selectbox(f"«{prod}» viene de…", opciones, key=f"cotejo_{s.ruta.id}_{prod}",
+                                          index=opciones.index(igual) if igual else None,
+                                          placeholder="Elige el producto de tu solicitud")
 faltan = E.huecos_faltantes(selecciones, respuestas)
 if faltan:
     st.warning("Te faltan: " + "; ".join(h.pregunta for h in faltan))
@@ -192,9 +269,11 @@ st.header("5. Tu escrito")
 color = E.color_de(selecciones, len(lec.no_reconocidos))
 for s in selecciones:
     color = max([color, color_ruta(s.req, s.ruta)], key=["verde", "amarillo", "rojo"].index)
-icono, texto_color = SEMAFORO[color]
 plazo = plazo_para([s.req for s in selecciones], surte, fecha_sol)
-salida = generar(lec, selecciones, respuestas, plazo, hoy, color, fecha_medio, fecha_sol)
+salida = generar(lec, selecciones, respuestas, plazo, hoy, color,
+                 surte if medio == "electronica_no_consultada" else fecha_medio, fecha_sol, datos)
+color = salida.color
+icono, texto_color = SEMAFORO[color]
 
 st.markdown(f"Semáforo del oficio: {icono} **{texto_color}** (manda el color más alto).")
 v = salida.verificacion
@@ -202,19 +281,24 @@ with st.expander("Verificación automática " + ("✅ todo en orden" if v.ok els
     st.markdown(f"- Artículos citados que existen en el catálogo: {'✅' if not v.articulos else '❌ ' + '; '.join(v.articulos)}")
     st.markdown(f"- Citas textuales que existen literal en la Ley o el Reglamento: {'✅' if not v.citas else '❌ ' + '; '.join(v.citas)}")
     st.markdown(f"- Fechas que salen del motor de plazos o del documento: {'✅' if not v.fechas else '❌ ' + ', '.join(v.fechas)}")
-    st.markdown(f"- Datos sin llenar: {'✅ ninguno' if not v.huecos else '❌ ' + ', '.join(v.huecos)}")
+    st.markdown(f"- Datos sin llenar: {'✅ ninguno' if not (v.huecos or v.relleno) else '❌ ' + ', '.join(v.huecos + v.relleno)}")
+
+if salida.bloqueos:
+    st.error("**Todavía no puedes firmarlo.** Antes resuelve esto:\n\n" + "\n".join(f"- {b.texto}" for b in salida.bloqueos))
 
 nombre = f"contestacion_{lec.expediente or 'oficio'}"
 if salida.listo_para_firmar:
-    st.success("Tu escrito está listo para firmar y presentar.")
+    st.success("Tu escrito está listo para que lo revises y lo firmes. **Descargarlo no es presentarlo:** tienes que "
+               f"entregarlo al IMPI, con sus anexos y el pago, a más tardar el **{fecha_larga(plazo.vence)}**.")
     st.download_button("⬇️ Descargar escrito listo para firmar (.docx)", salida.docx, file_name=f"{nombre}.docx",
                        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary")
 else:
     if color in ("amarillo", "rojo"):
         st.warning("Por el semáforo, tu escrito sale como BORRADOR con marca de agua e incluye un "
                    "paquete para tu abogado (resumen, fundamentos, cómputo del plazo y rutas).")
-    if faltan or not v.ok:
-        st.error("Mientras falten datos o la verificación no pase, sólo puedes descargar un borrador.")
+    if faltan or not v.ok or salida.bloqueos:
+        st.error("Mientras falten datos, haya puntos por resolver o la verificación no pase, sólo puedes descargar un "
+                 "borrador.")
     st.download_button("⬇️ Descargar BORRADOR + paquete para tu abogado (.docx)" if color != "verde"
                        else "⬇️ Descargar BORRADOR (.docx)", salida.docx, file_name=f"{nombre}_BORRADOR.docx",
                        mime="application/vnd.openxmlformats-officedocument.wordprocessingml.document", type="primary")

@@ -9,9 +9,11 @@ from datetime import date
 from typing import Optional
 
 from motor import escrito as E
-from motor.catalogo import Catalogo, Hueco, Requerimiento, cargar_catalogo, cargar_escrito_base
+from motor.catalogo import Cita, Hueco, Requerimiento, cargar_catalogo, cargar_escrito_base, color_mayor
 from motor.lector import Lectura
 from motor.plazos import ResultadoPlazo, calcular_plazo, calcular_plazo_dias
+from motor.revision import (Bloqueo, Datos, ajustar_por_vencimiento, bloqueos, docx_fiel,
+                            quitar_afirmaciones_sin_respaldo)
 from motor.verificador import Resultado, verificar
 
 
@@ -73,26 +75,53 @@ class Salida:
     docx: bytes
     listo_para_firmar: bool
     faltantes: list[Hueco] = field(default_factory=list)
+    bloqueos: list[Bloqueo] = field(default_factory=list)
+    color: str = "verde"
+
+
+def articulos_aplicables(sel: list[E.Seleccion]) -> set[tuple[str, str, Optional[str]]]:
+    """Artículos que el escrito puede citar: los de lo que se contesta, los de todo escrito y los del examen (225)."""
+    citas: list[Cita] = list(cargar_escrito_base().citas())
+    for s in sel:
+        citas += s.req.fundamento + s.req.consecuencia_fundamento + (s.req.plazo.fundamento if s.req.plazo else [])
+        citas += s.ruta.citas() if hasattr(s.ruta, "citas") else s.ruta.fundamento
+    return {(c.fuente, c.articulo, c.fraccion) for c in citas} | {("LFPPI", "225", None)}
 
 
 def generar(lectura: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str],
             plazo: Optional[ResultadoPlazo], hoy: date, color: str,
-            fecha_notificacion: Optional[date] = None, fecha_solicitud: Optional[date] = None) -> Salida:
+            fecha_notificacion: Optional[date] = None, fecha_solicitud: Optional[date] = None,
+            datos: Optional[Datos] = None) -> Salida:
+    """Arma, revisa y exporta. Sin `datos` (lo que la persona confirma en la app) nunca sale listo para firmar."""
+    if datos is None:
+        datos = Datos(medio=medio_sugerido(lectura), fecha_medio=fecha_notificacion or lectura.fecha_notificacion,
+                      fecha_solicitud=fecha_solicitud or lectura.fecha_solicitud)
     e = E.construir(lectura, sel, respuestas, plazo, hoy, color, fecha_notificacion, fecha_solicitud)
+    ajustar_por_vencimiento(e, plazo, hoy)
+    quitar_afirmaciones_sin_respaldo(e, sel, respuestas, datos)
+    impiden = bloqueos(lectura, sel, respuestas, plazo, hoy, datos, e)
+    color = e.color = color_mayor([color] + [b.color for b in impiden])
     E.agregar_instrucciones(e, sel, plazo, not any(x.req.id == 'falta_pago' for x in sel))
     if color in ("amarillo", "rojo"):
         E.agregar_paquete_abogado(e, lectura, sel, plazo, {s.req.id: s.req.rutas for s in sel})
+    ajustar_por_vencimiento(e, plazo, hoy)
     citas = [c for s in sel for c in s.req.citas()] + cargar_escrito_base().citas()
     declaradas = {d for d in (fecha_notificacion, fecha_solicitud) if d}
     permitidas = {hoy} | declaradas | lectura.fechas() | (plazo.fechas() if plazo else set()) | fechas_declaradas(sel, respuestas)
-    ver = verificar(E.texto_plano(e), textos_guia(sel, plazo), citas, permitidas)
+    ver = verificar(E.texto_plano(e), textos_guia(sel, plazo), citas, permitidas, e.texto("escrito"),
+                    articulos_aplicables(sel))
     faltantes = E.huecos_faltantes(sel, respuestas)
-    e.borrador = color in ("amarillo", "rojo") or not ver.ok or bool(faltantes)
+    listo = color == "verde" and ver.ok and not faltantes and not impiden
+    e.borrador = not listo
     if color in ("amarillo", "rojo"):
         e.motivos_borrador.append(f"Semáforo {color}: revisa este escrito con un abogado antes de presentarlo.")
-    e.motivos_borrador += ver.motivos()
-    listo = color == "verde" and ver.ok and not faltantes
-    return Salida(e, ver, E.a_docx(e), listo, faltantes)
+    e.motivos_borrador += [b.texto for b in impiden] + ver.motivos()
+    docx = E.a_docx(e)
+    if listo and not docx_fiel(docx, e):  # última barrera: se revisa el archivo, no sólo el modelo
+        listo, e.borrador = False, True
+        e.motivos_borrador.append("El archivo generado no coincide con el escrito revisado.")
+        docx = E.a_docx(e)
+    return Salida(e, ver, docx, listo, faltantes, impiden, color)
 
 
 def medio_sugerido(lectura: Lectura) -> str:

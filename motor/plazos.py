@@ -21,6 +21,7 @@ from pathlib import Path
 
 RUTA_INHABILES = Path(__file__).resolve().parent.parent / "catalogo" / "inhabiles.json"
 FECHA_TRANSITORIO = date(2026, 4, 4)  # solicitudes presentadas antes de esta fecha
+PUBLICACION_REGLAMENTO = date(2026, 4, 28)  # DOF; en vigor "a los sesenta días hábiles siguientes" (transitorio primero)
 
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
          "septiembre", "octubre", "noviembre", "diciembre"]
@@ -85,6 +86,19 @@ def sumar_meses(desde: date, meses: int) -> tuple[date, str]:
     if venc != llegada:
         return venc, f"el {fecha_corta(llegada)} es inhábil; se recorre al siguiente día hábil"
     return venc, ""
+
+
+@lru_cache(maxsize=1)
+def inicio_reglamento() -> date:
+    """Entrada en vigor del Reglamento de 2026: sexagésimo día hábil posterior a su publicación (transitorio primero).
+
+    Se cuenta con los inhábiles del IMPI, que da la fecha más tardía de las lecturas posibles (la prudente aquí).
+    Pendiente de validar por Daniel.
+    """
+    d = PUBLICACION_REGLAMENTO
+    for _ in range(60):
+        d = habil_siguiente(d)
+    return d
 
 
 MEDIOS = {
@@ -206,6 +220,12 @@ def _alertas(fechas, fecha_solicitud: date | None) -> list[str]:
         alertas.append(
             "Tu solicitud se presentó antes del 4 de abril de 2026. Puede aplicarle el régimen anterior "
             "(transitorio segundo del decreto DOF 03-04-2026). Revisa el plazo con un abogado.")
+    if fecha_solicitud is not None and fecha_solicitud < inicio_reglamento():
+        d = inicio_reglamento()
+        alertas.append(
+            f"Tu solicitud se presentó antes del {d.day} de {MESES[d.month - 1]} de {d.year}, cuando entró en vigor el "
+            "Reglamento de 2026. Sus transitorios dicen que los asuntos en trámite siguen con las reglas de cuando se "
+            "presentaron, y esta app usa las nuevas. Pide a un abogado que confirme el plazo y los artículos.")
     return alertas
 
 

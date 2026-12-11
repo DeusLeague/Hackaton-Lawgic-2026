@@ -23,24 +23,83 @@ MESES = {m: i for i, m in enumerate(
     ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
      "septiembre", "octubre", "noviembre", "diciembre"], start=1)}
 
-# Señales de que un párrafo pide algo a la persona. Si un párrafo con estas señales no
-# coincide con ningún requerimiento del catálogo ni con una frase de trámite, se reporta
-# como "requerimiento no reconocido".
-SENALES = [r"se le requiere", r"deber[aá] (usted )?(presentar|exhibir|subsanar|aclarar|manifestar|acreditar|indicar|corregir|limitar|precisar|exhibir)",
-           r"se le (concede|otorga) un plazo", r"manifieste lo que a su derecho convenga", r"\bsubsane\b",
-           r"se le solicita", r"debera dar cumplimiento", r"se le previene"]
-# Párrafos de trámite comunes a casi todo oficio (plazo, apercibimiento, firma): no son requerimientos.
-TRAMITE = [r"plazo de dos meses", r"plazo adicional", r"se tendra por abandonada", r"apercib",
-           r"en terminos del articulo 226", r"con fundamento en", r"atentamente", r"sufragio",
-           r"documento ficticio", r"articulos 225 y 226", r"efectue y exhiba el pago", r"tarifa por los servicios",
-           r"una vez que cumpla con lo requerido"]
-# Los oficios de requisitos suelen listar los pedidos en infinitivo después de "se le requiere:"
-# ("Indicar…", "Aclarar…", "Presentar…"). Cada oración de ese bloque cuenta como pedido.
+# ---- Pedidos. Cada obligación de una oración se revisa por separado: que una frase del catálogo explique una
+# no explica las demás (hallazgo 2 de la auditoría). Todo se busca sobre el texto normalizado (sin acentos).
+SENALES = [r"se (?:le )?(?:requiere|solicita|previene)", r"\bdebe(?:ra|ran|n)?\b", r"se le (?:concede|otorga) un plazo",
+           r"manifieste lo que a su derecho convenga", r"\bsubsane\b", r"\bsirvase\b", r"\btendra que\b",
+           r"(?:es|resulta|sera) necesari[oa]"]
+_INFINITIVOS = ("presentar exhibir anexar acompanar adjuntar acreditar aclarar indicar senalar precisar corregir subsanar "
+                "limitar proporcionar remitir manifestar especificar reponer sustituir modificar eliminar excluir "
+                "demostrar comprobar ratificar traducir adecuar cumplir completar entregar aportar designar declarar "
+                "describir reclasificar pagar cubrir efectuar realizar contestar justificar inscribir solicitar obtener "
+                "legalizar apostillar firmar renunciar retirar incluir ajustar").split()
+_SUBJUNTIVOS = ("exhiba anexe acompane adjunte acredite aclare indique senale precise corrija subsane limite proporcione "
+                "remita manifieste especifique reponga sustituya modifique elimine excluya demuestre compruebe ratifique "
+                "traduzca adecue cumpla complete entregue aporte designe declare describa reclasifique pague cubra efectue "
+                "realice conteste justifique inscriba solicite obtenga legalice apostille renuncie retire incluya "
+                "ajuste").split()
+_INF = r"(?:" + "|".join(_INFINITIVOS) + r")(?:lo|la|los|las|se|le)?"
+# "presente" sólo cuenta como verbo si lo sigue su objeto ("presente el convenio", no "la notificación del presente").
+_VERBO = (r"(?:" + _INF + r"|(?:" + "|".join(_SUBJUNTIVOS) + r")|presente(?=\s(?:el|la|los|las|un|una|su|sus|copia|"
+          r"original|nuev[oa]s?|documento|escrito)\b))\b")
+_NEXO = r"(?:(?:de|a|que|para|tambien|ademas|igualmente|asimismo|debera|usted|en su caso|por escrito),?\s+)*"
+RE_PEDIDO = re.compile(
+    r"(?:\bdebe(?:ra|ran|n)?\b|\bpara que\b|\b(?:efecto|fin) de que\b|\bsirvase\b|\btendra que\b|\bnecesari[oa]\b|"
+    r"\bse (?:le )?(?:requiere|solicita|previene)\b|[,;]|\b[ye]\b|\basi como\b|\bademas\b|\basimismo\b)\s+"
+    + _NEXO + r"(" + _VERBO + r")")
+RE_PEDIDO_NOMINAL = re.compile(r"\bse (?:le )?(?:requiere|solicita)\s+((?:el|la|los|las|un|una|copia|original|su|sus)\s)")
+RE_PEDIDO_BLOQUE = re.compile(r"(?:^|[.;:,)\-]\s*|\b[ye]\s+|\basi como\s+|\bademas\s+|\basimismo,?\s+)" + _NEXO
+                              + r"(" + _VERBO + r")")
+RE_NUMERAL = re.compile(r"(?<!\S)(?:\d{1,2}\s?(?:\.-|\.|\)|-)|[a-h]\)|[ivx]{1,4}\s?(?:\.-|\.|\)))\s")
+# Pedidos de trámite, comunes a casi todo oficio: contestar, manifestar lo que convenga, pagar la tarifa.
+TRAMITE = re.compile(
+    r"manifest\w+ (?:por escrito )?lo que a su derecho|manifieste lo que a su derecho|"
+    r"cumpl\w+ (?:con )?(?:lo|los? siguientes?|el|los|dichos?|estos?|tales)\s?(?:requ|antes|anterior|siguientes?|senalad|solicitad)?|"
+    r"(?:efectu|reali[zc]|exhib|presentar?e?|cubr|pag|acompan|anex)\w*(?: y exhib\w+)? (?:el |su |la |del )*"
+    r"(?:pago|comprobante de(?:l)? pago|tarifa|importe)|"
+    r"(?:presentar?e?|exhib\w+|ofrec\w+) las pruebas|"
+    r"(?:contest\w+|presentar?e?) (?:el presente|este oficio|su (?:respuesta|contestacion|escrito)|(?:la |una )?(?:respuesta|contestacion))")
+# Pedido que sólo remite a lo ya dicho ("deberá indicarla", "subsane dicha omisión").
+ANAFORA = re.compile(r"^\w+r(?:lo|la|los|las)\b|^\w+\s+(?:dich[oa]s?|lo (?:anterior|requerido|senalado|solicitado)|"
+                     r"l[ao]s? (?:omision(?:es)?|irregularidad(?:es)?|requisitos?|deficiencias?)|"
+                     r"tal(?:es)?|est[aeo]s?|el requerimiento)\b")
+# Objeto propio de cada requerimiento: explica un pedido si ese requerimiento ya se leyó en las oraciones vecinas.
+OBJETO = {"forma_productos_servicios": r"productos?|servicios?",
+          "forma_datos_solicitud": r"ubicacion|domicilio|establecimiento|primer uso|traduc|translitera|idioma|termino",
+          "personalidad": r"poder|personalidad|facultades", "prioridad": r"prioridad|pais de origen",
+          "falta_pago": r"pago|tarifa", "oposicion": r"oposicion", "alegatos_229": r"alegatos"}
+# Temas que el catálogo no cubre. Si un pedido (o una omisión señalada) los toca, siempre se reporta.
+TEMAS_SIN_CUBRIR = re.compile(
+    r"cotitular|convenio|reglas de uso|marca colectiva|derechos? de autor|reserva de derechos|retrato|seudonimo|"
+    r"denominacion de origen|indicacion geografica|certificad|\bpermiso|autorizacion|cesion|acta constitutiva|"
+    r"apostill|legalizacion|renunci|desist|reclasific|clase (?:correcta|que corresponda)|"
+    r"nuev[oa]s? (?:reproduccion|representacion|etiqueta|ejemplar|diseno)")
+OMISION = re.compile(r"\bomiti|\bomision|\bfalta\b|\bfaltante|\bno (?:se )?(?:exhib|acompan|present|anex|adjunt|acredit|obra)|"
+                     r"\bcarece|hace falta|indispensable|\bnecesari[oa]|\bpendiente de")
 FIN_BLOQUE = r"una vez que cumpla|ahora bien|se firma con fundamento|atentamente"
-# Escrito de oposición de un tercero (lo que hay que contestar). Su texto cita requisitos y artículos que
-# no son pedidos del IMPI para la persona solicitante: sólo se reporta la oposición.
+
+# ---- Qué documento es. Escrito de oposición de un tercero: su texto cita artículos que no son pedidos del IMPI.
 ESCRITO_OPOSICION = [r"asunto\s*:\s*se (presenta|formula|interpone) oposicion", r"manifiesto (formal )?oposicion",
                      r"descripcion del tramite\s*:\s*oposicion a una solicitud", r"vengo a (formular|presentar) oposicion"]
+# Si además habla la autoridad, es un oficio que cita una oposición: no se borra ningún otro hallazgo.
+VOZ_AUTORIDAD = (r"se le (?:requiere|concede|otorga|comunica|previene|informa|manifiesta)|esta (?:h\. )?autoridad (?:advierte|"
+                 r"estima|considera|determina)|oficio num|direccion divisional de marcas\s+(?:folio|coordinacion|subdireccion)")
+FUERA_DE_ALCANCE = [
+    ("una negativa de registro (una resolución, no un requerimiento)",
+     r"se niega (?:el|la|su) (?:registro|solicitud)|negativa de(?:l)? registro|resuelve\W+(?:primero\W+)?(?:se )?nieg|"
+     r"(?:resuelve|procede|procedente|resuelto) negar|asunto\s*:[^.:]{0,60}\b(?:negativa|se niega)"),
+    ("un trámite de renovación o de declaración de uso",
+     r"asunto\s*:[^.:]{0,60}\b(?:renovacion|declaracion de uso)|solicitud de renovacion|renovacion del registro|"
+     r"declaracion de uso real"),
+    ("un título o la concesión de un registro",
+     r"asunto\s*:[^.:]{0,60}\btitulo de (?:registro|marca)|titulo de registro de marca|se (?:otorga|concede) el registro"),
+    ("un acuse de presentación", r"acuse (?:electronico|de presentacion|de recibo de (?:la |su )?solicitud)"),
+    ("un procedimiento distinto del registro de marca",
+     r"asunto\s*:[^.:]{0,60}\b(?:nulidad|caducidad|cancelacion|infraccion|licencia|transmision|patente|modelo de utilidad|"
+     r"diseno industrial)|solicitud de patente|declaracion administrativa de infraccion"),
+]
+ORIGEN_IMPI = (r"instituto mexicano de la propiedad industrial|proteccion a la propiedad industrial|"
+               r"direccion divisional de marcas")
 # Párrafo estándar del IMPI: con la respuesta hay que exhibir el pago de la tarifa que el oficio indica.
 PAGO_CONTESTACION = r"(efectue|realice) y exhiba el pago|articulo 29 de la tarifa|realizar el pago de la tarifa correspondiente"
 
@@ -112,6 +171,11 @@ def texto_de_pdf(datos: bytes) -> str:
     return validar_texto(texto)
 
 
+def paginas_sin_texto(datos: bytes) -> list[int]:
+    """Páginas (base 1) de las que no se pudo leer texto: ahí puede haber un pedido que no vimos."""
+    return [i for i, p in enumerate(PdfReader(io.BytesIO(datos)).pages, 1) if len((p.extract_text() or "").strip()) < 20]
+
+
 def validar_texto(texto: str) -> str:
     if len(texto) > MAX_CARACTERES:
         raise ErrorLectura(f"El texto es demasiado largo (más de {MAX_CARACTERES:,} caracteres). "
@@ -152,6 +216,10 @@ class Lectura:
     titular: Optional[str] = None
     anterioridades: list[Anterioridad] = field(default_factory=list)
     es_escrito_oposicion: bool = False  # el documento es la oposición de un tercero, no un oficio del IMPI
+    fuera_de_alcance: Optional[str] = None  # qué es el documento, si no es un requerimiento del registro de marca
+    origen_dudoso: bool = False  # nada en el texto indica que venga del IMPI
+    pedidos: list[str] = field(default_factory=list)  # cada obligación leída y explicada por el catálogo
+    paginas_sin_texto: list[int] = field(default_factory=list)
     pide_pago_contestacion: bool = False  # el oficio pide exhibir el pago de la tarifa junto con la respuesta
 
     @property
@@ -242,16 +310,34 @@ def _parrafos(norm: str) -> list[tuple[int, int]]:
     return cortes
 
 
+def _clasificar(norm: str) -> tuple[bool, Optional[str], bool]:
+    """(es el escrito de oposición de un tercero, qué es si está fuera de alcance, origen dudoso)."""
+    oposicion = any(re.search(x, norm) for x in ESCRITO_OPOSICION) and not re.search(VOZ_AUTORIDAD, norm)
+    fuera = None if oposicion else next((que for que, pat in FUERA_DE_ALCANCE if re.search(pat, norm)), None)
+    return oposicion, fuera, not (oposicion or re.search(ORIGEN_IMPI, norm))
+
+
+def _clausulas(norm: str, a: int, b: int, en_bloque: bool) -> list[tuple[int, int]]:
+    """Obligaciones dentro de norm[a:b], una por verbo coordinado ("precisar… y exhibir…" son dos)."""
+    frag = norm[a:b]
+    if en_bloque:
+        inicios = [m.start(1) for m in RE_PEDIDO_BLOQUE.finditer(frag)]
+        inicios = [0] + [i for i in inicios if frag[:i].strip() and i > 3]
+    else:
+        inicios = sorted({m.start(1) for r in (RE_PEDIDO, RE_PEDIDO_NOMINAL) for m in r.finditer(frag)})
+    return [(a + x, a + y) for x, y in zip(inicios, inicios[1:] + [len(frag)])]
+
+
 def leer(texto: str, catalogo: Optional[Catalogo] = None) -> Lectura:
     catalogo = catalogo or cargar_catalogo()
     norm, mapa = normalizar_con_mapa(texto)
     lec = Lectura()
-    cubiertos: list[tuple[int, int]] = []
+    cubiertos: list[tuple[int, int, str]] = []
     for req in catalogo.requerimientos:
         mejor = None
         for frase in req.frases:
             for m in patron_de_frase(frase).finditer(norm):
-                cubiertos.append((m.start(), m.end()))
+                cubiertos.append((m.start(), m.end(), req.id))
                 if mejor is None or m.start() < mejor.start():
                     mejor = m
         if mejor:
@@ -259,40 +345,60 @@ def leer(texto: str, catalogo: Optional[Catalogo] = None) -> Lectura:
                                           mejor.start()))
     lec.hallazgos.sort(key=lambda h: h.posicion)
 
-    # Un pedido ("deberá…", "se le requiere…") se considera explicado si en esa oración o en las dos
-    # anteriores hay una frase del catálogo. Si no, se reporta como no reconocido.
+    def literal(x: int, y: int) -> str:
+        return " ".join(texto[mapa[x]: mapa[y - 1] + 1].split())[:400]
+
+    def anotar(lista: list[str], t: str) -> None:
+        if t not in lista:
+            lista.append(t)
+
+    def revisar(x: int, y: int, desde: int, hasta: int) -> None:
+        """Una obligación (norm[x:y]) con su contexto (desde, hasta): explicada, de trámite o no reconocida."""
+        cl = norm[x:y].strip(" ,;.")
+        if TRAMITE.match(cl) and not TEMAS_SIN_CUBRIR.search(cl):
+            return
+        if len(cl) < 12 and not ANAFORA.match(cl):  # "efectúe y (exhiba el pago)": el objeto viene en la siguiente
+            return
+        cerca = {i for c, d, i in cubiertos if c < hasta and desde < d}
+        explicado = not TEMAS_SIN_CUBRIR.search(cl) and (
+            any(c < y and x < d for c, d, _ in cubiertos)
+            or (bool(ANAFORA.match(cl)) and bool(cerca))
+            or any(re.search(OBJETO[i], cl) for i in cerca if i in OBJETO))
+        anotar(lec.pedidos if explicado else lec.no_reconocidos, literal(x, y))
+
     # Bloques "se le requiere: Indicar… / 1.- Presentar…": cada pedido (numerado o no) es una unidad.
     bloques = []
-    for m in re.finditer(r"se le requiere\s*:", norm):
+    for m in re.finditer(r"se le requiere(?: lo siguiente)?\s*:", norm):
         fin = re.search(FIN_BLOQUE, norm[m.end():])
         bloques.append((m.end(), m.end() + fin.start() if fin else len(norm)))
     for ini, fin in bloques:
-        cortes = sorted(set([ini] + [ini + x.start() + 1 for x in re.finditer(r"\s\d{1,2}\s?\.?-\s", norm[ini:fin])] + [fin]))
+        cortes = sorted({ini, fin} | {ini + x.start() for x in RE_NUMERAL.finditer(norm[ini:fin])})
         for x, y in zip(cortes, cortes[1:]):
-            if len(norm[x:y].strip()) < 12 or any(re.search(t, norm[x:y]) for t in TRAMITE[:4]):
+            num = RE_NUMERAL.match(norm[x:y].lstrip())
+            x += len(norm[x:y]) - len(norm[x:y].lstrip()) + (num.end() if num else 0)
+            if len(norm[x:y].strip()) < 12 or re.search(r"apercib|se tendra por abandonada|plazo de dos meses", norm[x:y]):
                 continue
-            if not any(c < y and x < d for c, d in cubiertos):
-                lec.no_reconocidos.append(" ".join(texto[mapa[x]: mapa[y - 1] + 1].split())[:400])
+            for c, d in _clausulas(norm, x, y, True):
+                revisar(c, d, ini, fin)
 
     oraciones = _parrafos(norm)
     for i, (a, b) in enumerate(oraciones):
-        frag = norm[a:b]
         if any(x <= a < y or a <= x <= b + 1 for x, y in bloques):
             continue  # dentro de un bloque ya revisado, o la frase de entrada "se le requiere:"
-        if not any(re.search(s, frag) for s in SENALES):
-            continue
-        if any(re.search(t, frag) for t in TRAMITE):
-            continue
-        desde = oraciones[max(0, i - 2)][0]
-        if any(x < b and desde < y for x, y in cubiertos):
-            continue
-        lec.no_reconocidos.append(texto[mapa[a]: mapa[b - 1] + 1].strip())
+        frag = norm[a:b]
+        if any(re.search(s, frag) for s in SENALES):
+            for c, d in _clausulas(norm, a, b, False):
+                revisar(c, d, oraciones[max(0, i - 2)][0], b)
+        if (TEMAS_SIN_CUBRIR.search(frag) and OMISION.search(frag)
+                and not any(normalizar(t)[:60] in frag for t in lec.no_reconocidos)):
+            anotar(lec.no_reconocidos, literal(a, b))
 
-    if any(re.search(x, norm) for x in ESCRITO_OPOSICION):
-        lec.es_escrito_oposicion = True
-        lec.hallazgos = [h for h in lec.hallazgos if h.id == "oposicion"] or [
-            Hallazgo("oposicion", "escrito de oposición", 0)]
-        lec.no_reconocidos = []
+    lec.es_escrito_oposicion, lec.fuera_de_alcance, lec.origen_dudoso = _clasificar(norm)
+    if any(re.search(x, norm) for x in ESCRITO_OPOSICION) and "oposicion" not in lec.ids:
+        lec.hallazgos.append(Hallazgo("oposicion", "escrito de oposición", 0))
+    if lec.es_escrito_oposicion:  # sólo aquí se descarta lo demás: nada en el documento lo pide el IMPI
+        lec.hallazgos = [h for h in lec.hallazgos if h.id == "oposicion"]
+        lec.no_reconocidos, lec.pedidos = [], []
     _extraer_datos(texto, norm, mapa, lec)
     lec.pide_pago_contestacion = bool(re.search(PAGO_CONTESTACION, norm))
     return lec
