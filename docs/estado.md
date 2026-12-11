@@ -1,19 +1,47 @@
 # Bitácora — Del oficio a la contestación
 
 ## Fase actual
-Fase 0 · Arranque (inicio 11:00; plan original hasta 10:45 → arranque ~15 min tarde).
+Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Daniel, del remoto y de la decisión sobre la carpeta).
 
 ## Cierres de fase
-- (pendiente)
+- 11:05 · Fase 0 (parcial) — repo, .gitignore, estructura, Reglamento descargado (portada DOF 28-04-2026 ✓) y extraído.
+  La Ley llegó a las 11:22 (portada "Última Reforma DOF 13-11-2026" ✓, 118 págs.).
+- 11:05 · Fase 2 — motor de plazos; los 8 casos de test_plazos.py en verde al primer intento, sin modificarlos.
+- 11:30 · Fase 1 — catálogo de 12 requerimientos, 137 citas literales verificadas; reporte de cobertura (docs/cobertura.md).
+  ALTO DE VALIDACIÓN enviado. **Pendiente de validar por Daniel.**
+- 11:34 · Fase 3 — lector + 4 oficios ficticios; tests del lector en verde.
+- 11:36 · Fase 4 — verificador, escrito .docx con marca de agua y paquete para abogado, app Streamlit; oficio (2) de punta a punta.
 
 ## Decisiones técnicas
 - Python 3.14: es la única versión ≥ 3.11 instalada en el equipo.
-- La "página" citada en todo el proyecto es la página del PDF en base 1 (marcador `<<<PÁG N>>>` en fuentes/*.txt).
-- Inhábiles del IMPI en catalogo/inhabiles.json, con su fuente; el código no los trae fijos.
-- Recorte 1 aplicado de inicio, por arranque tardío: el paquete para abogado va como sección dentro del .docx del escrito.
+- La "página" citada es la página del PDF en base 1 (marcador `<<<PÁG N>>>` en fuentes/*.txt).
+- Inhábiles del IMPI en catalogo/inhabiles.json, con su fuente; el código no trae fechas fijas.
+- Catálogo editado en scripts/construir_catalogo.py: las citas se copian literal y la página la calcula el código
+  buscando la cita en fuentes/ (si no aparece literal, el script falla). Salida: catalogo/requerimientos.json y .md.
+- Búsqueda de citas: normaliza espacios y saltos de línea y quita el encabezado repetido de cada página de la Cámara
+  de Diputados; no ignora acentos ni puntuación.
+- Lector: frases del catálogo normalizadas (minúsculas, sin acentos), con "…" como comodín de hasta 120 caracteres.
+  Un pedido ("deberá…", "se le requiere…") sin frase del catálogo en su oración o en las dos anteriores se marca como
+  "requerimiento no reconocido" (rojo).
+- Escrito: primero un modelo de texto (bloques) que revisa el verificador; luego el mismo modelo se vuelve .docx.
+- Marca de agua: python-docx no trae marca de agua nativa; va en el encabezado de cada página y al inicio, en rojo.
+- Recorte 1 aplicado desde el inicio: el paquete para abogado es una sección del mismo .docx (sólo amarillo o rojo).
+- Fechas permitidas en el escrito: las del motor de plazos (incluidas las de sus notas), las del oficio, la de hoy
+  (fecha de firma) y las que la persona declara en preguntas de tipo fecha (p. ej., fecha de prioridad).
+- Varios requerimientos: el escrito usa el plazo más corto; el color es el más alto (requerimiento y ruta elegida).
+- En esta carpeta la ruta es muy larga para Windows: se quitaron las extensiones compiladas de fontTools del venv
+  (usa su versión en Python puro) sólo para generar los PDFs de ejemplo.
+- Identidad de git provisional sólo en este repo; se reescribe antes del primer push con la que indique Daniel.
 
 ## Pendiente de validar (criterio jurídico de Daniel)
-- (pendiente)
+- Filas del catálogo de los oficios de ejemplo: forma_productos_servicios, forma_datos_solicitud,
+  anterioridad_173_xviii, impedimento_descriptivo_173_iv (con sus párrafos-plantilla).
+- Dudas listadas al final de catalogo/requerimientos.md (abandono vs. desechamiento; ruta "limitar productos";
+  notificación electrónica no consultada; "cinco días" como hábiles; examen figurativo sin fundamento; semáforos).
+- Nota: por avanzar sin bloquearme, las Fases 3 y 4 ya usan el catálogo sin validar; las correcciones se aplican en
+  scripts/construir_catalogo.py y los tests vuelven a correr.
 
 ## Bloqueos
-- 11:00 — La carpeta de trabajo no traía fuentes/LFPPI.pdf. Le pedí a Daniel el archivo; mientras tanto avanzo con lo que no depende de la Ley.
+- 11:00 — La carpeta de trabajo no traía fuentes/LFPPI.pdf. 11:22 — Daniel indicó su carpeta del proyecto; trae además
+  README, archivos de planeación y casos/real. No se usó nada de ahí salvo LFPPI.pdf. Pendiente su decisión.
+- Remoto de git: pendiente la URL (sin push todavía).

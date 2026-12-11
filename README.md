@@ -1,12 +1,34 @@
 # Del oficio a la contestación
 
-App local, sin IA en tiempo de ejecución, para que una persona sin formación jurídica entienda un
-requerimiento del IMPI en el trámite de registro de su marca y salga con su escrito de contestación.
+App local, **sin IA en tiempo de ejecución**, para que una persona sin formación jurídica entienda un requerimiento
+del IMPI durante el registro de su marca y salga con el escrito de contestación que sólo tiene que firmar y presentar.
+Cuando el caso lo amerita, entrega además un paquete para su abogado.
 
-> Esto no es asesoría legal. Los oficios de ejemplo son ficticios.
+> **Esto no es asesoría legal.** Los oficios de ejemplo son ficticios: «DOCUMENTO FICTICIO — NO EMITIDO POR EL IMPI».
 
 ## Qué hace y para quién
-(pendiente)
+Piensa en la dueña de una panadería que registró su marca sola en el portal del IMPI y recibe un oficio que no
+entiende. La app tiene un solo flujo:
+
+1. **Sube tu oficio** (PDF o texto pegado), o prueba con uno de los 4 ejemplos ficticios.
+2. **Qué te piden**, en lenguaje claro.
+3. **Cuánto tiempo tienes**: una sola fecha, los días que te quedan y la fecha con plazo adicional.
+4. **Qué puedes hacer**: las rutas de respuesta del catálogo; tú eliges una.
+5. **¿Necesitas abogado?** Un semáforo: verde, puedes hacerlo tú; amarillo, conviene asesoría; rojo, busca abogado ya.
+6. **Responde unas preguntas** para llenar los datos del escrito.
+7. **Tu escrito** en .docx:
+   - en verde, listo para firmar;
+   - en amarillo o rojo, como borrador con marca de agua y un paquete para tu abogado.
+
+Cada afirmación sobre la ley tiene debajo un desplegable **«¿En qué se basa esto?»**. Trae el artículo, la fracción, la
+cita textual tomada de la Ley o del Reglamento y la página del PDF.
+
+Para el abogado, el paquete incluye:
+- el resumen del expediente;
+- los requerimientos, con su id y su fundamento;
+- la cadena completa del cómputo del plazo;
+- las anterioridades citadas;
+- las rutas posibles y la ruta elegida.
 
 ## Cómo correrlo
 ```powershell
@@ -14,19 +36,108 @@ py -3.14 -m venv .venv
 .venv\Scripts\python -m pip install -r requirements.txt
 .venv\Scripts\python -m streamlit run app.py
 ```
-Python: en el equipo de desarrollo sólo estaba instalado Python 3.14 (la versión ≥ 3.11 más cercana disponible).
+Pruebas: `.venv\Scripts\python -m pytest`
+
+Python: en el equipo de desarrollo sólo estaba instalado Python 3.14, la versión ≥ 3.11 más cercana disponible.
 
 ## Arquitectura
-(pendiente)
+**Código determinista + catálogo validado + verificador.** No hay IA en tiempo de ejecución: un plazo mal calculado o un
+artículo mal citado es inaceptable, así que todo lo que no puede fallar lo decide código revisable y probado.
+
+```
+app.py                     Streamlit, una página
+motor/lector.py            PDF/texto → requerimientos (frases del catálogo) + expediente, oficio, fechas, anterioridades (regex)
+motor/plazos.py            surtimiento (arts. 25-27 Reg.), inicio (art. 28 Reg.), meses de fecha a fecha (art. 21 Ley),
+                           ajuste (art. 7 Reg.), plazo adicional (art. 8 Reg.), lecturas A/B → la más temprana
+motor/catalogo.py          esquema pydantic del catálogo
+motor/rutas.py             rutas de respuesta por id de requerimiento
+motor/escrito.py           escrito: modelo de texto → .docx (estructura fija + párrafos-plantilla del catálogo)
+motor/verificador.py       artículos existen en el catálogo · citas literales en fuentes/ · fechas del motor o del
+                           documento · cero [[huecos]]
+motor/flujo.py             orquesta todo (la app y las pruebas usan lo mismo)
+catalogo/requerimientos.json   12 requerimientos, 137 citas literales (generado por scripts/construir_catalogo.py)
+catalogo/escrito_base.json     requisitos de toda promoción (arts. 11 y 14 del Reglamento)
+catalogo/inhabiles.json        días inhábiles del IMPI con su fuente
+fuentes/                       LFPPI (DOF 13-11-2026) y Reglamento (DOF 28-04-2026), PDF y .txt con <<<PÁG N>>>
+```
+
+Reglas que impone el código:
+- El escrito sólo sale «listo para firmar» si:
+  - el semáforo es verde;
+  - el verificador pasa completo;
+  - no queda ningún `[[hueco]]` sin llenar.
+- En cualquier otro caso sale como borrador.
+- Si hay varios requerimientos, manda el color más alto.
+- Un pedido del oficio que no encaja en el catálogo se muestra como «Requerimiento no reconocido → consulta a un
+  abogado», en rojo.
+- El documento subido se procesa en memoria y no se guarda en disco.
 
 ## Cómo se usó la IA para construirlo
-(pendiente)
+La IA trabajó **en la construcción, no en la ejecución**. La hizo Claude, en una sesión con el autor:
+- **Leyó la Ley y el Reglamento** con un método rastreable:
+  - un índice artículo → página;
+  - un barrido de palabras clave;
+  - lectura íntegra de las disposiciones generales y de marcas (ver `docs/cobertura.md`).
+- **Extrajo el catálogo** de requerimientos. Cada uno trae fundamento, plazo, consecuencia, rutas, documentos, frases
+  típicas del oficio y semáforo.
+- **Redactó los párrafos-plantilla** del escrito y las preguntas en lenguaje claro.
+- **Generó los 4 oficios ficticios** de ejemplo, con redacción distinta de las frases del catálogo.
+- **Escribió el código y las pruebas.**
+
+Todo lo jurídico queda **verificado por código**:
+- `tests/test_citas.py` comprueba que cada una de las 137 citas existe literal en `fuentes/` y en la página citada;
+- el verificador revisa cada escrito antes de exportarlo.
+
+Lo que no se encontró textual se marca «sin fundamento localizado»; nada se completó de memoria. El criterio jurídico
+del catálogo lo valida el autor; el estado está en `docs/estado.md`.
+
+## Datos de ejemplo
+Los oficios de `ejemplos/` son **ficticios**:
+- denominaciones, titulares y números inventados (expedientes de la serie 99xxxxx);
+- sin logos, firmas, sellos ni QR;
+- cada página lleva la leyenda «DOCUMENTO FICTICIO — NO EMITIDO POR EL IMPI».
+
+Se generan con `scripts/generar_oficios.py`. Los domicilios y correos de las respuestas de ejemplo también son
+inventados.
+
+## No es asesoría legal
+La app informa y prepara un borrador a partir de tus respuestas. No sustituye a un abogado. El semáforo te dice cuándo
+conviene buscar uno. Consulta siempre en el IMPI la tarifa vigente de cualquier pago.
 
 ## Librerías (pip)
-streamlit, pypdf, pydantic v2, python-docx, fpdf2, pytest.
+streamlit, pypdf, pydantic v2, python-docx, fpdf2 (sólo para generar los PDFs de ejemplo), pytest.
 
 ## Decisiones técnicas
-(pendiente)
+- **Página citada** = página del PDF en base 1. Los .txt llevan el marcador `<<<PÁG N>>>`.
+- **Búsqueda literal de citas.** Sólo normaliza espacios y saltos de línea, y quita el encabezado que la Cámara de
+  Diputados repite en cada hoja. No ignora acentos ni puntuación.
+- **Catálogo como código fuente.** Se edita en `scripts/construir_catalogo.py`. La página de cada cita la calcula el
+  código buscándola en la fuente; si la cita no aparece literal, el script falla.
+- **Plazos, lecturas A y B.**
+  - A: día de inicio + N meses.
+  - B: surtimiento + N meses.
+  - En ambas aplica el ajuste del art. 7 del Reglamento, y el plazo adicional según el art. 8.
+  - Se muestra la fecha más temprana (criterio prudente) y la cadena completa va en el desplegable.
+  - Los plazos en días (pago y alegatos) cuentan sólo hábiles (art. 21 de la Ley).
+- **Inhábiles en JSON** con su fuente. Hay alerta si el cómputo toca un año sin acuerdo publicado (2028 en adelante).
+  También la hay si la solicitud se presentó antes del 4-abr-2026 (transitorio segundo del decreto DOF 03-04-2026).
+- **Lector sin IA.**
+  - Frases normalizadas (sin acentos, minúsculas) con «…» como comodín.
+  - Expresiones regulares para el expediente, el oficio, las fechas, el titular, la denominación y las anterioridades.
+  - Las anterioridades sólo se toman si aparecen literal en el texto.
+- **Verificador de artículos.** Cada «artículo N» debe decir si es de la Ley o del Reglamento, y existir (con su
+  fracción) entre las citas del catálogo.
+- **Marca de agua.** Va en el encabezado de cada página y al inicio del documento, porque python-docx no trae marca de
+  agua nativa.
+- **Paquete para abogado.** Es una sección del mismo .docx: recorte 1, aplicado por tiempo.
+- **Límites de entrada:** PDF de 5 MB como máximo y 60,000 caracteres de texto. Si el PDF no trae texto (escaneado), la
+  app lo dice y pide pegar el texto.
 
 ## Limitaciones conocidas
-(pendiente)
+- **PDFs escaneados:** no hay OCR. La app pide pegar el texto.
+- **Oficios con redacción atípica:** el lector reconoce las frases del catálogo y sus variantes. Lo que no reconoce lo
+  marca en rojo y sugiere abogado, pero puede no detectar un pedido redactado de forma muy distinta.
+- **Inhábiles desde 2028:** no hay acuerdo publicado; la app lo advierte.
+- **Alcance:** sólo el trámite de registro de marca, de la presentación a la resolución. Quedan fuera la declaración de
+  uso, la renovación y los medios de defensa contra una negativa (ver «Fuera de alcance» en
+  `catalogo/requerimientos.md`).
