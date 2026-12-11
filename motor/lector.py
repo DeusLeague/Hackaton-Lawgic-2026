@@ -188,7 +188,7 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
                 break
     m = re.search(r"(?:denominacion|signo|marca)\s+(?:solicitad[oa]\s*)?:?\s*[\"“«]([^\"”»]{1,60})[\"”»]", norm)
     if m:
-        lec.denominacion = orig(m.start(1), m.end(1)).strip()
+        lec.denominacion = " ".join(orig(m.start(1), m.end(1)).split())
     vistos = set()
     for m in re.finditer(r"\b(registro|solicitud|expediente)\s*(?:de marca\s*)?(?:n(?:um|o)?\.?|numero)?\s*:?\s*"
                          r"(\d{5,9})\s*[,;:\-–]?\s*(?:correspondiente a la marca|de la marca|marca|denominacion)?\s*:?\s*"
@@ -196,8 +196,8 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
         if m.group(2) == lec.expediente or m.group(2) in vistos:
             continue
         vistos.add(m.group(2))
-        lec.anterioridades.append(Anterioridad(m.group(1), m.group(2), orig(m.start(3), m.end(3)).strip(),
-                                               orig(m.start(), m.end())))
+        lec.anterioridades.append(Anterioridad(m.group(1), m.group(2), " ".join(orig(m.start(3), m.end(3)).split()),
+                                               " ".join(orig(m.start(), m.end()).split())))
 
 
 def _parrafos(norm: str) -> list[tuple[int, int]]:
@@ -218,22 +218,26 @@ def leer(texto: str, catalogo: Optional[Catalogo] = None) -> Lectura:
     for req in catalogo.requerimientos:
         mejor = None
         for frase in req.frases:
-            m = patron_de_frase(frase).search(norm)
-            if m and (mejor is None or m.start() < mejor.start()):
-                mejor = m
+            for m in patron_de_frase(frase).finditer(norm):
+                cubiertos.append((m.start(), m.end()))
+                if mejor is None or m.start() < mejor.start():
+                    mejor = m
         if mejor:
             lec.hallazgos.append(Hallazgo(req.id, texto[mapa[mejor.start()]: mapa[mejor.end() - 1] + 1],
                                           mejor.start()))
-            cubiertos.append((mejor.start(), mejor.end()))
     lec.hallazgos.sort(key=lambda h: h.posicion)
 
-    for a, b in _parrafos(norm):
+    # Un pedido ("deberá…", "se le requiere…") se considera explicado si en esa oración o en las dos
+    # anteriores hay una frase del catálogo. Si no, se reporta como no reconocido.
+    oraciones = _parrafos(norm)
+    for i, (a, b) in enumerate(oraciones):
         frag = norm[a:b]
         if not any(re.search(s, frag) for s in SENALES):
             continue
         if any(re.search(t, frag) for t in TRAMITE):
             continue
-        if any(x < b and a < y for x, y in cubiertos):
+        desde = oraciones[max(0, i - 2)][0]
+        if any(x < b and desde < y for x, y in cubiertos):
             continue
         lec.no_reconocidos.append(texto[mapa[a]: mapa[b - 1] + 1].strip())
 

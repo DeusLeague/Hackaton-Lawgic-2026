@@ -346,7 +346,7 @@ REQS.append(Requerimiento(
     consecuencia=CONSEC_ABANDONO + " Si contestas y el IMPI no te da la razón, puede negar el registro.",
     consecuencia_fundamento=[L225_ABANDONO, L230_NIEGA],
     frases=["uso comun", "generic", "enganar al publico", "inducir a error", "mala fe", "fraccion i bis",
-            "fraccion xv del articulo 173", "articulo 173, fraccion xv", "notoriamente conocida", "famosa"],
+            "fraccion xv del articulo 173", "articulo 173, fraccion xv,", "notoriamente conocida", "famosa"],
     semaforo=Semaforo(color="rojo", regla="Son prohibiciones difíciles de superar y cada una tiene su propia "
                                           "defensa. Busca abogado ya."),
     rutas=[Ruta(id="manifestar_con_abogado",
@@ -362,7 +362,7 @@ REQS.append(Requerimiento(
 REQS.append(Requerimiento(
     id="oposicion",
     nombre_claro="Otra persona se opuso a que registres tu marca",
-    nombre_tecnico="Oposición a la solicitud de registro (arts. 221 a 225 de la Ley)",
+    nombre_tecnico="Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley)",
     momento="Durante el mes siguiente a la publicación de tu solicitud en la Gaceta; se te comunica con el examen.",
     que_te_piden=("Alguien presentó una oposición contra tu solicitud. Puedes responder sus argumentos y presentar "
                   "pruebas. La oposición no decide sola: el IMPI hace su propio examen."),

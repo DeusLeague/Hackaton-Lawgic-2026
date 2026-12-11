@@ -12,7 +12,7 @@ Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban l
 | 4 | `impedimento_descriptivo_173_iv` | El IMPI dice que tu marca sólo describe tu producto | Impedimento absoluto: signo descriptivo (art. 173, fracción IV, de la Ley) | 2 meses + 2 adicionales | amarillo | sí | pendiente |
 | 5 | `resultado_examen_figurativo` | Te informan cómo clasificaron el dibujo de tu marca | Resultado de la clasificación de elementos figurativos | — | verde |  | pendiente |
 | 6 | `impedimento_absoluto_otro` | El IMPI dice que tu marca no se puede registrar por otra razón de la ley | Impedimento absoluto distinto del signo descriptivo (art. 173 de la Ley) | 2 meses + 2 adicionales | rojo |  | pendiente |
-| 7 | `oposicion` | Otra persona se opuso a que registres tu marca | Oposición a la solicitud de registro (arts. 221 a 225 de la Ley) | 2 meses + 2 adicionales | rojo |  | pendiente |
+| 7 | `oposicion` | Otra persona se opuso a que registres tu marca | Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley) | 2 meses + 2 adicionales | rojo |  | pendiente |
 | 8 | `falta_pago` | Te pidieron el comprobante de pago | Requerimiento de pago de tarifa (art. 16 de la Ley; art. 11, fracción VII, del Reglamento) | 5 días hábiles | verde |  | pendiente |
 | 9 | `personalidad` | Te pidieron demostrar que quien firma puede actuar por el solicitante | Requerimiento de acreditación de personalidad (art. 27 de la Ley; art. 11, fracción X, del Reglamento) | 2 meses + 2 adicionales | verde |  | pendiente |
 | 10 | `prioridad` | Te pidieron datos de la solicitud que hiciste antes en otro país | Requerimiento sobre la prioridad reclamada (arts. 218 y 219 de la Ley; art. 111 del Reglamento) | 2 meses + 2 adicionales | amarillo |  | pendiente |
@@ -235,7 +235,7 @@ Si usas tu marca desde hace años y la gente la identifica contigo, puedes proba
 - **Pide respuesta:** sí
 - **Consecuencia:** Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite). Si contestas y el IMPI no te da la razón, puede negar el registro.
 - **Semáforo:** rojo — Son prohibiciones difíciles de superar y cada una tiene su propia defensa. Busca abogado ya.
-- **Frases que lo reconocen:** `uso comun`, `generic`, `enganar al publico`, `inducir a error`, `mala fe`, `fraccion i bis`, `fraccion xv del articulo 173`, `articulo 173, fraccion xv`, `notoriamente conocida`, `famosa`
+- **Frases que lo reconocen:** `uso comun`, `generic`, `enganar al publico`, `inducir a error`, `mala fe`, `fraccion i bis`, `fraccion xv del articulo 173`, `articulo 173, fraccion xv,`, `notoriamente conocida`, `famosa`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
   - artículo 173 del Ley (pág. 47): “No serán registrables como marca:”
@@ -262,7 +262,7 @@ Tu abogado redacta los argumentos. Aquí sólo dejamos el escrito listo para com
 **Preguntas:**
 - `[[manifestacion_libre]]` — Escribe (o pide a tu abogado) los argumentos de tu respuesta.
 
-## `oposicion` — Oposición a la solicitud de registro (arts. 221 a 225 de la Ley)
+## `oposicion` — Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley)
 
 - **En claro:** Alguien presentó una oposición contra tu solicitud. Puedes responder sus argumentos y presentar pruebas. La oposición no decide sola: el IMPI hace su propio examen.
 - **Momento:** Durante el mes siguiente a la publicación de tu solicitud en la Gaceta; se te comunica con el examen.

@@ -106,21 +106,21 @@ def calcular_surtimiento(medio: str, fecha: date, fecha_indicada_gaceta: date | 
     - personal / correo: `fecha` = día en que se practicó (art. 27).
     """
     if medio == "electronica_consultada":
-        return fecha, "Surte efectos el mismo día en que abriste el oficio en el portal.", "Reglamento, art. 26"
+        return fecha, "Surte efectos el mismo día en que abriste el oficio en el portal.", "art. 26 del Reglamento"
     if medio == "electronica_no_consultada":
         ultimo = calendar.monthrange(fecha.year, fecha.month)[1]
         corte = date(fecha.year, fecha.month, 15 if fecha.day <= 15 else ultimo)
         corte = recorrer_a_habil(corte)
         surte = habil_siguiente(corte)
         return (surte, f"Como no lo abriste, se tiene por notificado el día hábil siguiente al corte del "
-                       f"{fecha_corta(corte)}.", "Reglamento, art. 26")
+                       f"{fecha_corta(corte)}.", "art. 26 del Reglamento")
     if medio == "gaceta":
         if fecha_indicada_gaceta:
-            return fecha_indicada_gaceta, "Surte efectos en la fecha que indica la Gaceta.", "Reglamento, art. 25"
+            return fecha_indicada_gaceta, "Surte efectos en la fecha que indica la Gaceta.", "art. 25 del Reglamento"
         return (habil_siguiente(fecha), "Surte efectos el día hábil siguiente a que circuló la Gaceta.",
-                "Reglamento, art. 25")
+                "art. 25 del Reglamento")
     if medio in ("personal", "correo"):
-        return fecha, "Surte efectos el mismo día en que te lo entregaron.", "Reglamento, art. 27"
+        return fecha, "Surte efectos el mismo día en que te lo entregaron.", "art. 27 del Reglamento"
     raise ValueError(f"Medio de notificación desconocido: {medio}")
 
 
@@ -156,8 +156,10 @@ class ResultadoPlazo:
 
     def fechas(self) -> set[date]:
         """Todas las fechas que produce el motor (para el verificador)."""
+        from motor.verificador import fechas_en  # fechas que el propio motor escribe en sus notas
+        notas = {d for p in self.cadena for d in fechas_en(p.texto)}
         return {self.surte, self.inicio, self.inicial_a, self.inicial_b, self.adicional_a,
-                self.adicional_b} | {p.fecha for p in self.cadena}
+                self.adicional_b} | {p.fecha for p in self.cadena} | notas
 
 
 def calcular_plazo(surte: date, meses: int, fecha_solicitud: date | None = None) -> ResultadoPlazo:
@@ -172,25 +174,30 @@ def calcular_plazo(surte: date, meses: int, fecha_solicitud: date | None = None)
         return f"{t} ({n})" if n else t
 
     cadena = [
-        Paso("La notificación surte efectos", surte, "Reglamento, arts. 25 a 27"),
-        Paso("El plazo empieza a correr el día hábil siguiente", inicio, "Reglamento, art. 28"),
+        Paso("La notificación surte efectos", surte, "arts. 25, 26 y 27 del Reglamento"),
+        Paso("El plazo empieza a correr el día hábil siguiente", inicio, "art. 28 del Reglamento"),
         Paso(con_nota(f"Lectura A: inicio + {meses} meses de fecha a fecha", nota_ia), ini_a,
-             "Ley, art. 21; Reglamento, art. 7"),
+             "art. 21 de la Ley y art. 7 del Reglamento"),
         Paso(con_nota(f"Lectura B: surtimiento + {meses} meses de fecha a fecha", nota_ib), ini_b,
-             "Ley, art. 21; Reglamento, art. 7"),
+             "art. 21 de la Ley y art. 7 del Reglamento"),
         Paso("Plazo adicional A: corre desde el hábil siguiente al vencimiento inicial A", sig_a,
-             "Reglamento, art. 8"),
-        Paso(con_nota("Plazo adicional A: + 2 meses", nota_aa), adic_a, "Reglamento, arts. 7 y 8"),
+             "art. 8 del Reglamento"),
+        Paso(con_nota("Plazo adicional A: + 2 meses", nota_aa), adic_a, "arts. 7 y 8 del Reglamento"),
         Paso(con_nota("Plazo adicional B: vencimiento inicial B + 2 meses", nota_ab), adic_b,
-             "Reglamento, arts. 7 y 8"),
+             "arts. 7 y 8 del Reglamento"),
         Paso("Fecha que te damos (la más temprana de A y B)", min(ini_a, ini_b), "Criterio prudente"),
         Paso("Fecha con plazo adicional (la más temprana de A y B)", min(adic_a, adic_b),
              "Criterio prudente"),
     ]
 
+    alertas = _alertas((surte, inicio, ini_a, ini_b, adic_a, adic_b), fecha_solicitud)
+    return ResultadoPlazo(surte, inicio, meses, ini_a, ini_b, adic_a, adic_b, cadena, alertas)
+
+
+def _alertas(fechas, fecha_solicitud: date | None) -> list[str]:
     _, anios = _cargar_inhabiles()
     alertas = []
-    fuera = sorted({d.year for d in (surte, inicio, ini_a, ini_b, adic_a, adic_b)} - set(anios))
+    fuera = sorted({d.year for d in fechas} - set(anios))
     if fuera:
         alertas.append(
             "El cómputo toca " + ", ".join(map(str, fuera)) +
@@ -199,5 +206,20 @@ def calcular_plazo(surte: date, meses: int, fecha_solicitud: date | None = None)
         alertas.append(
             "Tu solicitud se presentó antes del 4 de abril de 2026. Puede aplicarle el régimen anterior "
             "(transitorio segundo del decreto DOF 03-04-2026). Revisa el plazo con un abogado.")
+    return alertas
 
-    return ResultadoPlazo(surte, inicio, meses, ini_a, ini_b, adic_a, adic_b, cadena, alertas)
+
+def calcular_plazo_dias(surte: date, dias: int, fecha_solicitud: date | None = None) -> ResultadoPlazo:
+    """Plazos en días: sólo cuentan los hábiles (art. 21 de la Ley). No admiten plazo adicional."""
+    inicio = habil_siguiente(surte)
+    vence, contados = inicio, 1
+    while contados < dias:
+        vence = habil_siguiente(vence)
+        contados += 1
+    cadena = [
+        Paso("La notificación surte efectos", surte, "arts. 25, 26 y 27 del Reglamento"),
+        Paso("El plazo empieza a correr el día hábil siguiente (día 1)", inicio, "art. 28 del Reglamento"),
+        Paso(f"Día hábil número {dias}: vence el plazo", vence, "art. 21 de la Ley"),
+    ]
+    alertas = _alertas((surte, inicio, vence), fecha_solicitud)
+    return ResultadoPlazo(surte, inicio, 0, vence, vence, vence, vence, cadena, alertas)
