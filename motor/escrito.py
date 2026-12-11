@@ -256,7 +256,7 @@ def _derecho(selecciones: list[Seleccion], respuestas: dict[str, str], con_pago:
     def lista(arts: dict[str, list[str]]) -> str:
         xs = []
         for a in sorted(arts, key=lambda a: int(a.split()[0])):
-            fr = arts[a]
+            fr = sorted(arts[a], key=lambda f: ROMANOS.index(f) if f in ROMANOS else len(ROMANOS))
             xs.append(a if not fr else f"{a}, fracción {fr[0]}" if len(fr) == 1
                       else f"{a}, fracciones {', '.join(fr[:-1])} y {fr[-1]}")
         return xs[0] if len(xs) == 1 else "; ".join(xs[:-1]) + " y " + xs[-1]
@@ -368,7 +368,8 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
                           "Industrial.")
     if pruebas:
         petitorios.append("Tener por ofrecidas y, en su caso, exhibidas las pruebas relacionadas en el presente escrito.")
-    if documentos(selecciones, r):
+    # El comprobante por contestar tiene su propio petitorio: no se pide dos veces.
+    if [d for d in documentos(selecciones, r) if paga_aparte or not d.startswith("Comprobante de pago")]:
         petitorios.append("Tener por exhibidos los documentos que se acompañan al presente escrito.")
     if not paga_aparte:
         petitorios.append("Tener por exhibido el comprobante de pago de la tarifa correspondiente al análisis del "
@@ -409,6 +410,7 @@ def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optio
              "Si lo presentas en papel, lleva dos tantos (original y copia)."]
     docs = documentos(selecciones, respuestas or {})
     if pide_pago:
+        docs = [d for d in docs if not d.startswith("Comprobante de pago")]
         docs.append("el comprobante de pago de la tarifa por contestar el oficio (consulta la vigente en el IMPI y págala antes de presentar)")
     if docs:
         pasos.append("Anexa: " + "; ".join(dict.fromkeys(docs)) + ".")

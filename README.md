@@ -164,8 +164,9 @@ streamlit, pypdf, pydantic v2, python-docx, fpdf2 (sólo para generar los PDFs d
 - **Pago.** La app siempre recuerda pagar la tarifa y anexar el comprobante (art. 11, fr. VII, del Reglamento). El
   escrito lo anexa y lo pide en el petitorio, salvo que el requerimiento sea justamente la falta de pago. La guía de qué
   tarifa pagar queda para después.
-- **Anterioridad (art. 173, fr. XVIII).** Tres rutas: argumentar que no hay confusión (signos y productos, con los
-  factores de análisis), limitar los productos o servicios, o presentar el consentimiento del titular.
+- **Anterioridad (art. 173, fr. XVIII).** Cuatro rutas: argumentar que no hay confusión (signos y productos, con los
+  factores de análisis), limitar los productos o servicios, presentar el consentimiento del titular o pedir
+  la suspensión si ya se inició una acción contra la otra marca.
 - **Plazo adicional.** El motor lo calcula (art. 226 de la Ley, art. 8 del Reglamento), pero la app no lo muestra: la
   persona debe contestar dentro de los 2 meses.
 - **Lector probado contra oficios reales.** Se probó en local contra oficios y escritos reales del IMPI; ninguno está en

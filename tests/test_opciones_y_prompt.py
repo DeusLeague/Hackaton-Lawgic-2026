@@ -159,3 +159,12 @@ def test_solo_pregunta_por_anexos_si_los_hay():
     _, sel, resp = _caso("forma_productos_servicios", "precisar_productos", quien_firma="rep_fisica",
                          acredita_representacion="carta_poder")
     assert resp["anexos_listos"] == "si"
+
+
+def test_el_comprobante_de_pago_se_menciona_una_sola_vez():
+    s, _, _ = _caso("forma_productos_servicios", "precisar_productos")
+    anexa = next(b.texto for b in s.escrito.bloques if "Anexa: " in b.texto)
+    assert anexa.lower().count("comprobante de pago") == 1
+    assert "Tener por exhibidos los documentos" not in _txt(s) and "Tener por exhibido el comprobante" in _txt(s)
+    s, _, _ = _caso("falta_pago", "exhibir_pago")
+    assert "Tener por exhibidos los documentos" in _txt(s)
