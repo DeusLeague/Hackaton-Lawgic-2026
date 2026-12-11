@@ -1,0 +1,7 @@
+# Requerimientos validados por Daniel en el chat (11-dic-2026), con sus correcciones aplicadas.
+# anterioridad_173_xviii validado por Daniel en el chat tras aclarar arts. 88-90 del Reglamento.
+# argumento rehecho con sus 10 factores y ruta nueva limitar_productos.
+forma_productos_servicios
+forma_datos_solicitud
+impedimento_descriptivo_173_iv
+anterioridad_173_xviii

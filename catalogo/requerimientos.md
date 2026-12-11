@@ -1,6 +1,6 @@
 # Catálogo de requerimientos del IMPI (marcas) — v1.0
 
-Estado de validación: **validado por Daniel: forma_datos_solicitud, forma_productos_servicios, impedimento_descriptivo_173_iv**
+Estado de validación: **validado por Daniel: anterioridad_173_xviii, forma_datos_solicitud, forma_productos_servicios, impedimento_descriptivo_173_iv**
 
 Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban literal en tests/test_citas.py.
 
@@ -8,7 +8,7 @@ Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban l
 |---|---|---|---|---|---|---|---|
 | 1 | `forma_productos_servicios` | Te pidieron aclarar qué productos o servicios cubre tu marca | Requerimiento de forma: precisión de productos o servicios | 2 meses | verde | sí | sí |
 | 2 | `forma_datos_solicitud` | Te pidieron corregir o completar un dato de tu solicitud | Requerimiento de forma: datos o documentos de la solicitud | 2 meses | verde | sí | sí |
-| 3 | `anterioridad_173_xviii` | Tu marca se parece a otra que ya está registrada o en trámite | Impedimento relativo: anterioridad (art. 173, fracción XVIII, de la Ley) | 2 meses | amarillo | sí | pendiente |
+| 3 | `anterioridad_173_xviii` | Tu marca se parece a otra que ya está registrada o en trámite | Impedimento relativo: anterioridad (art. 173, fracción XVIII, de la Ley) | 2 meses | amarillo | sí | sí |
 | 4 | `impedimento_descriptivo_173_iv` | El IMPI dice que tu marca sólo describe tu producto | Impedimento absoluto: signo descriptivo (art. 173, fracción IV, de la Ley) | 2 meses | amarillo | sí | sí |
 | 5 | `resultado_examen_figurativo` | Te informan cómo clasificaron el dibujo de tu marca | Resultado de la clasificación de elementos figurativos | — | verde |  | pendiente |
 | 6 | `impedimento_absoluto_otro` | El IMPI dice que tu marca no se puede registrar por otra razón de la ley | Impedimento absoluto distinto del signo descriptivo (art. 173 de la Ley) | 2 meses | rojo |  | pendiente |

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "estado_validacion": "validado por Daniel: forma_datos_solicitud, forma_productos_servicios, impedimento_descriptivo_173_iv",
+  "estado_validacion": "validado por Daniel: anterioridad_173_xviii, forma_datos_solicitud, forma_productos_servicios, impedimento_descriptivo_173_iv",
   "requerimientos": [
     {
       "id": "forma_productos_servicios",
@@ -751,7 +751,7 @@
       ],
       "en_ejemplos": true,
       "dudoso": null,
-      "validado": false
+      "validado": true
     },
     {
       "id": "impedimento_descriptivo_173_iv",
