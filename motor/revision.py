@@ -191,7 +191,7 @@ def quitar_afirmaciones_sin_respaldo(e: E.Escrito, sel: list[E.Seleccion], respu
                              "cambian productos o servicios.]", b.texto)
         if sin_pago and re.search(r"acompaño al presente el comprobante de pago|Tener por exhibido el comprobante de pago",
                                   b.texto):
-            b.texto = "[PENDIENTE: pagar la tarifa y anexar el comprobante antes de declarar que se acompaña.]"
+            b.texto = E.PENDIENTE_PAGO
 
 
 def bloqueos(lec: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str], plazo: Optional[ResultadoPlazo],

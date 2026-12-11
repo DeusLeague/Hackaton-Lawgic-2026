@@ -131,6 +131,31 @@ def parrafos(plantilla: str, huecos: list[Hueco], respuestas: dict[str, str]) ->
     return out
 
 
+def anexos_por_confirmar(selecciones: list[Seleccion], huecos: list[Hueco], respuestas: dict[str, str]) -> bool:
+    """¿El escrito dice que acompaña algo además del pago por contestar (que tiene su propia pregunta)?"""
+    docs = [d for s in selecciones for d in s.req.documentos + s.ruta.documentos
+            if s.req.id == "falta_pago" or not d.startswith("Comprobante de pago")]
+    elegidas = [h.opcion(respuestas.get(h.id)) for h in huecos_activos(huecos, respuestas) if h.tipo == "opcion"]
+    return bool(docs or [d for o in elegidas if o for d in o.documentos])
+
+
+PENDIENTE_PAGO = "[PENDIENTE: pagar la tarifa y anexar el comprobante antes de declarar que se acompaña.]"
+PENDIENTE_ANEXO = " [PENDIENTE: confirmar que ya se tiene y se anexa lo que aquí se menciona.]"
+RE_ANEXA = re.compile(r"acompañ[oa]n? al presente|\bexhibo\b|que acompaño|Tener por exhibidos los documentos")
+
+
+def marcar_pendientes(e: Escrito, respuestas: dict[str, str]) -> None:
+    """Lo que la persona dijo que todavía no tiene no se afirma, ni siquiera en el borrador."""
+    for b in e.bloques:
+        if b.seccion != "escrito":
+            continue
+        if re.search(r"(?:acompaño al presente|Tener por exhibido) el comprobante de pago", b.texto):
+            if respuestas.get("pago_contestacion") == "no":
+                b.texto = PENDIENTE_PAGO
+        elif respuestas.get("anexos_listos") == "no" and RE_ANEXA.search(b.texto):
+            b.texto += PENDIENTE_ANEXO
+
+
 def huecos_requeridos(selecciones: list[Seleccion], base: Optional[EscritoBase] = None,
                       respuestas: Optional[dict[str, str]] = None) -> list[Hueco]:
     """Preguntas que sí aplican a lo elegido. Sin respuestas, supone las de ejemplo."""
@@ -141,6 +166,8 @@ def huecos_requeridos(selecciones: list[Seleccion], base: Optional[EscritoBase] 
     ids = {s.req.id for s in selecciones}
     sobran = ({"pago_contestacion"} if "falta_pago" in ids else set()) | (
         {"acredita_representacion"} if "personalidad" in ids else set())
+    if not anexos_por_confirmar(selecciones, todos, respuestas):
+        sobran.add("anexos_listos")
     vistos, out = set(), []
     for h in huecos_activos(todos, respuestas):
         if h.id not in vistos and h.id not in sobran:
@@ -271,6 +298,8 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
             h = next(h for h in cargar_escrito_base().huecos() if h.id == "acredita_representacion")
             o = h.opcion(r.get("acredita_representacion"))
             personalidad = o.texto if o else "[[acredita_representacion]]"
+            # Persona física: fracción I; empresa: fracción II (facultades e instrumento en la carta).
+            personalidad = personalidad.replace("[[fraccion_carta_poder]]", "II" if r.get("quien_firma") == "rep_moral" else "I")
         quien = ("[[nombre_representante]], en representación de [[nombre_promovente]], solicitante de la marca citada "
                  f"al rubro, {personalidad}, ")
     else:
@@ -359,6 +388,7 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
     B("centrado", rellenar("[[lugar_firma]], a la fecha de su presentación.", r))
     B("firma", rellenar("[[nombre_representante]], en representación de [[nombre_promovente]]"
                         if hay_representante(r) else "[[nombre_promovente]]", r))
+    marcar_pendientes(e, r)
     return e
 
 

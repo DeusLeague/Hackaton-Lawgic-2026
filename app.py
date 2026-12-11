@@ -221,6 +221,7 @@ for r in con_respuesta:
 st.header("4. Responde unas preguntas")
 auto = respuestas_automaticas(lec)
 todos = {h.id: h for h in base.huecos() + [h for s in selecciones for h in s.ruta.huecos]}
+todos["anexos_listos"] = todos.pop("anexos_listos")  # al final: depende de las demás respuestas
 
 
 def llenar_ejemplo():

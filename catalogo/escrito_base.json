@@ -89,7 +89,7 @@
             {
               "valor": "carta_poder",
               "etiqueta": "Con una carta poder firmada ante dos testigos, que voy a anexar",
-              "texto": "personalidad que acredito con la carta poder simple suscrita ante dos personas testigos que acompaño al presente, en términos del artículo 27 de la Ley Federal de Protección a la Propiedad Industrial",
+              "texto": "personalidad que acredito con la carta poder simple suscrita ante dos personas testigos que acompaño al presente, en términos del artículo 27, fracción [[fraccion_carta_poder]], de la Ley Federal de Protección a la Propiedad Industrial",
               "fundamento": [
                 {
                   "fuente": "LFPPI",
@@ -294,7 +294,27 @@
             "impide": "Falta pagar la tarifa y anexar el comprobante (art. 11, fracción VII, del Reglamento)."
           }
         ]
-      }
+      },
+      "otros_huecos": [
+        {
+          "id": "anexos_listos",
+          "pregunta": "¿Ya tienes los demás documentos que el escrito dice que anexas?",
+          "tipo": "opcion",
+          "ejemplo": "si",
+          "ayuda": "La lista está en «Qué debes anexar». El escrito declara que los acompañas: no lo firmes si te falta alguno.",
+          "opciones": [
+            {
+              "valor": "si",
+              "etiqueta": "Sí, los tengo todos y los voy a anexar"
+            },
+            {
+              "valor": "no",
+              "etiqueta": "Me falta alguno",
+              "impide": "Te falta al menos uno de los documentos que el escrito dice que anexas. Consíguelo antes de firmar."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "representante",

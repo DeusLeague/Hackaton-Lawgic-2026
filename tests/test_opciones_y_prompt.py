@@ -134,3 +134,28 @@ def test_lee_la_respuesta_aunque_la_ia_cambie_el_formato(texto):
 def test_un_ejemplo_sin_sustituir_no_sale_para_firma():
     s, _, _ = _caso("alegatos_229", "formular_alegatos", alegatos="(resumen de argumentos)")
     assert s.verificacion.relleno and not s.listo_para_firmar
+
+
+def test_carta_poder_cita_la_fraccion_de_quien_la_otorga():
+    for firma, fr in (("rep_fisica", "I"), ("rep_moral", "II")):
+        s, _, _ = _caso("alegatos_229", "formular_alegatos", quien_firma=firma, acredita_representacion="carta_poder")
+        assert f"en términos del artículo 27, fracción {fr}, de la Ley" in _txt(s)
+        assert "por mi propio derecho" not in _txt(s)
+
+
+def test_no_afirma_que_acompana_lo_que_falta():
+    s, _, _ = _caso("anterioridad_173_xviii", "consentimiento", pago_contestacion="no", anexos_listos="no")
+    cuerpo = s.escrito.texto("escrito")
+    assert "acompaño al presente el comprobante" not in cuerpo and "Tener por exhibido el comprobante" not in cuerpo
+    assert E.PENDIENTE_PAGO in cuerpo and E.PENDIENTE_ANEXO in cuerpo
+    assert not s.listo_para_firmar and len(s.impide) >= 2
+    s, _, _ = _caso("falta_pago", "exhibir_pago", anexos_listos="no")
+    assert not s.listo_para_firmar and E.PENDIENTE_ANEXO in s.escrito.texto("escrito")
+
+
+def test_solo_pregunta_por_anexos_si_los_hay():
+    _, sel, resp = _caso("forma_productos_servicios", "precisar_productos")
+    assert "anexos_listos" not in resp
+    _, sel, resp = _caso("forma_productos_servicios", "precisar_productos", quien_firma="rep_fisica",
+                         acredita_representacion="carta_poder")
+    assert resp["anexos_listos"] == "si"

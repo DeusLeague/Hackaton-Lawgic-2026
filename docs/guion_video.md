@@ -34,9 +34,9 @@ nada más» antes de bajar a las preguntas.
 > catálogo; el código no inventa nada en tiempo de ejecución.»
 
 ## 4 · Tecnología (2:05–2:25)
-**Pantalla:** el diagrama de arquitectura del README y `pytest` en verde (292 pruebas).
+**Pantalla:** el diagrama de arquitectura del README y `pytest` en verde (295 pruebas).
 
-> «Python, Streamlit, pypdf, pydantic, python-docx. Sin base de datos ni servidores: corre local. Doscientas noventa y dos
+> «Python, Streamlit, pypdf, pydantic, python-docx. Sin base de datos ni servidores: corre local. Doscientas noventa y cinco
 > pruebas: plazos, citas literales, lector y verificador.»
 
 ## 5 · Cómo se usó la IA (2:25–2:45)
