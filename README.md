@@ -17,7 +17,9 @@ entiende. La app tiene un solo flujo:
 3. **Cuánto tiempo tienes**: una sola fecha y los días que te quedan.
 4. **Qué puedes hacer**: las rutas de respuesta del catálogo; tú eliges una.
 5. **¿Necesitas abogado?** Un semáforo: verde, puedes hacerlo tú; amarillo, conviene asesoría; rojo, busca abogado ya.
-6. **Responde unas preguntas** para llenar los datos del escrito.
+6. **Responde unas preguntas** para llenar los datos del escrito. Algunas son de opción: según lo que elijas cambian
+   el texto, los artículos, los anexos y los petitorios, y la app te avisa si algo impide firmar.
+   Si quieres, un botón te da un **prompt listo para pegar en la IA que prefieras** y mejorar tus respuestas.
 7. **Tu escrito** en .docx:
    - en verde, listo para firmar;
    - en amarillo o rojo, como borrador con marca de agua y un paquete para tu abogado.
@@ -48,6 +50,8 @@ artículo mal citado es inaceptable, así que todo lo que no puede fallar lo dec
 
 ```
 app.py                     Streamlit, una página
+vista.py                   piezas visuales propias: encabezado, semáforo, línea del plazo y ficha del caso
+estilo.css                 identidad visual; los colores base van en .streamlit/config.toml
 motor/lector.py            PDF/texto → requerimientos (frases del catálogo) + expediente, oficio, fechas, anterioridades (regex)
 motor/plazos.py            surtimiento (arts. 25-27 Reg.), inicio (art. 28 Reg.), meses de fecha a fecha (art. 21 Ley),
                            ajuste (art. 7 Reg.), lecturas A/B → la más temprana
@@ -56,8 +60,10 @@ motor/rutas.py             rutas de respuesta por id de requerimiento
 motor/escrito.py           escrito: modelo de texto → .docx (estructura fija + párrafos-plantilla del catálogo)
 motor/verificador.py       artículos existen en el catálogo · citas literales en fuentes/ · fechas del motor o del
                            documento · cero [[huecos]]
+motor/prompt_llm.py        prompt para la IA que elija la persona (sin datos personales) y lectura de lo que devuelve
+prompts/                   texto del prompt y guía argumentativa de cada opción, editables sin tocar código
 motor/flujo.py             orquesta todo (la app y las pruebas usan lo mismo)
-catalogo/requerimientos.json   12 requerimientos, 142 citas literales (generado por scripts/construir_catalogo.py)
+catalogo/requerimientos.json   12 requerimientos, 164 citas literales (generado por scripts/construir_catalogo.py)
 catalogo/escrito_base.json     requisitos de toda promoción (arts. 11 y 14 del Reglamento)
 catalogo/inhabiles.json        días inhábiles del IMPI con su fuente
 fuentes/                       LFPPI (DOF 13-11-2026) y Reglamento (DOF 28-04-2026), PDF y .txt con <<<PÁG N>>>
@@ -67,7 +73,9 @@ Reglas que impone el código:
 - El escrito sólo sale «listo para firmar» si:
   - el semáforo es verde;
   - el verificador pasa completo;
-  - no queda ningún `[[hueco]]` sin llenar.
+  - no queda ningún `[[hueco]]` sin llenar;
+  - ninguna respuesta lo impide (por ejemplo: falta el pago, se agregaron productos o una empresa firma «por propio
+    derecho»).
 - En cualquier otro caso sale como borrador.
 - Si hay varios requerimientos, manda el color más alto.
 - Un pedido del oficio que no encaja en el catálogo se muestra como «Requerimiento no reconocido → consulta a un
@@ -87,11 +95,23 @@ La IA trabajó **en la construcción, no en la ejecución**. La hizo Claude, en 
 - **Escribió el código y las pruebas.**
 
 Todo lo jurídico queda **verificado por código**:
-- `tests/test_citas.py` comprueba que cada una de las 142 citas existe literal en `fuentes/` y en la página citada;
+- `tests/test_citas.py` comprueba que cada una de las 164 citas existe literal en `fuentes/` y en la página citada;
 - el verificador revisa cada escrito antes de exportarlo.
 
 Lo que no se encontró textual se marca «sin fundamento localizado»; nada se completó de memoria. El criterio jurídico
 del catálogo lo valida el autor; el estado está en `docs/estado.md`.
+
+## El prompt para la IA que prefieras
+La app sigue sin llamar a ninguna IA. En el paso 4, la persona puede copiar un prompt armado con su caso y pegarlo en
+ChatGPT, Claude, Gemini u otra:
+- explica qué es el programa, qué busca y en qué lugar del escrito entra cada respuesta;
+- trae las citas literales de la Ley y el Reglamento, y prohíbe citar cualquier otra cosa (tampoco tesis de memoria);
+- pide argumentar con silogismo jurídico, subsunción elemento por elemento y refutación anticipada;
+- pide diagnóstico, texto por campo, tabla de validación y observaciones.
+
+El prompt no lleva nombre, domicilio, correo, expediente ni folios; sí lleva la marca, las marcas citadas y lo que la
+persona escribió. Lo que devuelve la IA se pega en la app, que sólo acepta los campos pedidos y lo pasa por el mismo
+verificador: un artículo fuera del catálogo deja el escrito como borrador.
 
 ## Datos de ejemplo
 Los oficios de `ejemplos/` son **ficticios**:

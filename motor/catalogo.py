@@ -36,12 +36,59 @@ class Cita(BaseModel):
         return ", ".join(partes) + f" {ley} (pág. {self.pagina})"
 
 
+class Opcion(BaseModel):
+    """Respuesta cerrada. Decide qué texto, qué fundamento y qué anexos entran al escrito."""
+    valor: str
+    etiqueta: str
+    texto: str = ""                   # lo que sustituye a [[hueco]] en la plantilla (puede traer otros [[huecos]])
+    fundamento: list[Cita] = Field(default_factory=list)
+    documentos: list[str] = Field(default_factory=list)
+    alerta: Optional[str] = None      # aviso que no impide firmar
+    impide: Optional[str] = None      # motivo por el que el escrito no puede salir listo para firmar
+
+
 class Hueco(BaseModel):
     id: str
     pregunta: str                     # en lenguaje claro, de "tú"
     ayuda: Optional[str] = None
-    tipo: Literal["texto", "texto_largo", "fecha"] = "texto"
-    ejemplo: Optional[str] = None     # respuesta de ejemplo para la demo
+    tipo: Literal["texto", "texto_largo", "fecha", "opcion"] = "texto"
+    ejemplo: Optional[str] = None     # respuesta de ejemplo para la demo (en "opcion": su valor)
+    opciones: list[Opcion] = Field(default_factory=list)
+    si: dict[str, list[str]] = Field(default_factory=dict)  # sólo se pregunta si otro hueco tiene uno de estos valores
+
+    @model_validator(mode="after")
+    def _opciones_validas(self):
+        if (self.tipo == "opcion") != bool(self.opciones):
+            raise ValueError(f"Hueco {self.id}: 'opciones' sólo va, y siempre va, en el tipo 'opcion'")
+        if self.tipo == "opcion" and self.ejemplo not in {o.valor for o in self.opciones}:
+            raise ValueError(f"Hueco {self.id}: el ejemplo debe ser una de sus opciones")
+        return self
+
+    def opcion(self, valor: Optional[str]) -> Optional[Opcion]:
+        return next((o for o in self.opciones if o.valor == valor), None)
+
+
+def cumple(si: dict[str, list[str]], respuestas: dict[str, str]) -> bool:
+    return all(respuestas.get(k) in v for k, v in si.items())
+
+
+# Párrafo condicionado: «{{si base_argumento=ambos|signos}}Texto…». Varias condiciones se separan con «;».
+RE_SI = re.compile(r"^\{\{si ([^}]+)\}\}")
+
+
+def condicion_de(parrafo: str) -> tuple[dict[str, list[str]], str]:
+    m = RE_SI.match(parrafo)
+    if not m:
+        return {}, parrafo
+    si = {}
+    for c in m.group(1).split(";"):
+        k, v = c.split("=")
+        si[k.strip()] = [x.strip() for x in v.split("|")]
+    return si, parrafo[m.end():]
+
+
+# Datos de todo escrito (catalogo/escrito_base.json) que una ruta puede usar sin volver a preguntarlos.
+HUECOS_BASE = {"nombre_promovente", "nombre_representante", "quien_firma"}
 
 
 class Ruta(BaseModel):
@@ -58,11 +105,22 @@ class Ruta(BaseModel):
 
     @model_validator(mode="after")
     def _huecos_declarados(self):
-        usados = set(RE_HUECO.findall(self.plantilla + " ".join(self.pruebas)))
-        declarados = {h.id for h in self.huecos}
+        partes = self.plantilla.split("\n\n") + self.pruebas
+        usados = set(RE_HUECO.findall(" ".join(partes + [o.texto for h in self.huecos for o in h.opciones])))
+        condiciones = [condicion_de(p)[0] for p in partes] + [h.si for h in self.huecos]
+        opciones = {h.id: {o.valor for o in h.opciones} for h in self.huecos}
+        for si in condiciones:
+            usados |= set(si)
+            for k, v in si.items():
+                if k in opciones and set(v) - opciones[k]:
+                    raise ValueError(f"Ruta {self.id}: condición con valor inexistente {k}={v}")
+        declarados = {h.id for h in self.huecos} | HUECOS_BASE
         if usados - declarados:
             raise ValueError(f"Ruta {self.id}: huecos sin pregunta {sorted(usados - declarados)}")
         return self
+
+    def citas(self) -> list[Cita]:
+        return list(self.fundamento) + [c for h in self.huecos for o in h.opciones for c in o.fundamento]
 
 
 class Plazo(BaseModel):
@@ -104,7 +162,7 @@ class Requerimiento(BaseModel):
         if self.plazo:
             out += self.plazo.fundamento + self.plazo.fundamento_adicional
         for r in self.rutas:
-            out += r.fundamento
+            out += r.citas()
         return out
 
 
@@ -144,16 +202,18 @@ class Requisito(BaseModel):
     descripcion: str
     fundamento: list[Cita]
     hueco: Optional[Hueco] = None
+    otros_huecos: list[Hueco] = Field(default_factory=list)
 
 
 class EscritoBase(BaseModel):
     requisitos: list[Requisito]
 
     def huecos(self) -> list[Hueco]:
-        return [r.hueco for r in self.requisitos if r.hueco]
+        return [h for r in self.requisitos for h in ([r.hueco] if r.hueco else []) + r.otros_huecos]
 
     def citas(self) -> list[Cita]:
-        return [c for r in self.requisitos for c in r.fundamento]
+        return ([c for r in self.requisitos for c in r.fundamento]
+                + [c for h in self.huecos() for o in h.opciones for c in o.fundamento])
 
 
 @lru_cache(maxsize=1)

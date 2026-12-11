@@ -9,7 +9,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from motor.catalogo import (Catalogo, Cita, FueraDeAlcance, Hueco, Plazo, Requerimiento, Ruta,  # noqa: E402
+from motor.catalogo import (Catalogo, Cita, FueraDeAlcance, Hueco, Opcion, Plazo, Requerimiento, Ruta,  # noqa: E402
                             Semaforo, exportar_json)
 from motor.fuentes import cargar  # noqa: E402
 
@@ -85,6 +85,23 @@ L173_ADQUIRIDA = L("173", "Lo dispuesto por las fracciones I, II, III, IV, V y V
                    "territorio nacional, de conformidad con lo dispuesto por el Reglamento de esta Ley.",
                    parrafo="antepenúltimo")
 
+L214 = lambda fr, texto: L("214", texto, fraccion=fr)
+R105 = lambda fr, texto: R("105", texto, fraccion=fr)
+R105_IV = R105("IV", "En caso de que la marca solicitada haya adquirido un carácter distintivo derivado del uso en el "
+                     "comercio en México, deberá señalarlo expresamente en la solicitud, acompañando las pruebas que lo "
+                     "acrediten;")
+R107 = R("107", "podrá señalarse un sitio de Internet, siempre y cuando se manifieste bajo protesta de decir verdad "
+                "por escrito que no se cuenta con un establecimiento físico.")
+R108_II = R("108", "Referirse a los productos o servicios con los nombres o denominaciones con que aparecen en "
+                   "la Lista Alfabética de la Clasificación Internacional Vigente, en la Lista Complementaria "
+                   "de Productos y Servicios publicadas en la Gaceta o utilizar descripciones análogas a las "
+                   "indicadas en la Lista Alfabética.", fraccion="II")
+L27_I = L("27", "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la "
+                "mandante es persona física nacional o extranjera;", fraccion="I")
+L27_II = L("27", "En este caso, en la carta poder deberá manifestarse que quien la otorga cuenta con facultades para ello "
+                 "y citarse el instrumento en el que consten dichas facultades.", fraccion="II")
+L27_TESTIGOS = L("27", "deberá contener el nombre y firma de las personas testigos;", fraccion="II")
+
 PLAZO_225 = Plazo(meses=2, desde="El día hábil siguiente a que surte efectos la notificación del oficio.",
                   admite_adicional=True, fundamento=[L225_PLAZO], fundamento_adicional=[L226_ADICIONAL, L226_DESDE, R8])
 CONSEC_ABANDONO = "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite)."
@@ -104,8 +121,24 @@ PRUEBAS_EXP = ["DOCUMENTAL PÚBLICA. Consistente en las constancias que integran
                "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."]
 
 
-def H(id, pregunta, ejemplo=None, ayuda=None, tipo="texto"):
-    return Hueco(id=id, pregunta=pregunta, ejemplo=ejemplo, ayuda=ayuda, tipo=tipo)
+def H(id, pregunta, ejemplo=None, ayuda=None, tipo="texto", si=None):
+    return Hueco(id=id, pregunta=pregunta, ejemplo=ejemplo, ayuda=ayuda, tipo=tipo, si=si or {})
+
+
+def O(valor, etiqueta, texto="", fundamento=(), documentos=(), alerta=None, impide=None):
+    return Opcion(valor=valor, etiqueta=etiqueta, texto=texto, fundamento=list(fundamento),
+                  documentos=list(documentos), alerta=alerta, impide=impide)
+
+
+def HO(id, pregunta, *opciones, ayuda=None, si=None):
+    """Pregunta cerrada: la opción elegida decide el texto del escrito."""
+    return Hueco(id=id, pregunta=pregunta, ayuda=ayuda, tipo="opcion", opciones=list(opciones),
+                 ejemplo=opciones[0].valor, si=si or {})
+
+
+def HC(id, pregunta, si_es="Sí", no_es="No", impide=None, alerta=None, ayuda=None):
+    """Confirmación de un hecho que el escrito afirma. Con «impide», si la respuesta es «no» no sale para firma."""
+    return HO(id, pregunta, O("si", si_es), O("no", no_es, impide=impide, alerta=alerta), ayuda=ayuda)
 
 
 # ------------------------------------------------------------------ requerimientos
@@ -152,7 +185,7 @@ REQS.append(Requerimiento(
                      "Ojo: el IMPI anuncia que ClasNiza deja de operar el 31 de diciembre de 2026; después, la "
                      "búsqueda se hace en Marcanet 2.0 (https://marcanet2.impi.gob.mx)."),
         fundamento=[R("108", "Indicar los productos o servicios específicos pertenecientes a una misma clase",
-                      fraccion="I"), L227],
+                      fraccion="I"), R108_II, L227],
         plantilla=("En atención al requerimiento formulado respecto de los productos señalados en la solicitud, con "
                    "fundamento en el artículo 225 " + LEY_TXT + " y en el artículo 108 " + REG_TXT + ", preciso que "
                    "los productos para los que solicito el registro son los siguientes: "
@@ -164,7 +197,11 @@ REQS.append(Requerimiento(
                   ejemplo="pan; pasteles; galletas; bollería; tortillas de harina",
                   ayuda="Copia los nombres tal como aparecen en ClasNiza (https://clasniza.impi.gob.mx/clases): "
                         "busca por palabra en «Buscador» o revisa la lista de tu clase en «Clases». No agregues productos "
-                        "nuevos.", tipo="texto_largo")])],
+                        "nuevos.", tipo="texto_largo"),
+                HC("solo_precisa", "¿Todo lo que escribiste ya estaba cubierto por la lista de tu solicitud?",
+                   "Sí, sólo aclaré o quité", "No, agregué o cambié algo",
+                   impide="Agregaste o cambiaste productos o servicios: eso es un trámite nuevo, con nueva fecha y nuevo "
+                          "pago (art. 227 de la Ley). Quítalos o consulta a un abogado.")])],
     en_ejemplos=True))
 
 # 2 · Forma: otros datos de la solicitud -------------------------------------------------
@@ -181,7 +218,7 @@ REQS.append(Requerimiento(
     plazo=PLAZO_225,
     consecuencia=CONSEC_FORMA,
     consecuencia_fundamento=[L225_ABANDONO, R11_DESECHA],
-    documentos=["El documento o dato que te pidan en el oficio"],
+    documentos=[],
     frases=["ubicacion del establecimiento", "domicilio del establecimiento", "fecha de primer uso",
             "traduccion", "transliteracion", "idioma distinto",
             "caracteres estandar", "representacion del signo … legible", "datos de la persona solicitante",
@@ -191,14 +228,67 @@ REQS.append(Requerimiento(
         id="subsanar_dato",
         nombre="Dar o corregir el dato que te piden",
         explicacion="Escribe el dato correcto, tal como te lo piden. Si te piden un documento, anéxalo.",
-        fundamento=[R11_FINAL],
-        plantilla=("En atención al requerimiento de forma contenido en el oficio que se contesta, con fundamento en "
-                   "el artículo 225 " + LEY_TXT + " y en el artículo 11 " + REG_TXT + ", subsano la omisión "
-                   "señalada en los siguientes términos: [[dato_corregido]]."),
-        huecos=[H("dato_corregido", "Escribe el dato correcto que te piden.",
+        fundamento=[L225_COMUNICA],
+        plantilla=("{{si forma_entrega=dato}}En atención al requerimiento de forma contenido en el oficio que se "
+                   "contesta, con fundamento en el artículo 225 " + LEY_TXT + " y en [[que_te_pidieron]], subsano la "
+                   "omisión señalada en los siguientes términos: [[dato_corregido]].\n\n"
+                   "{{si forma_entrega=documento}}En atención al requerimiento de forma contenido en el oficio que se "
+                   "contesta, con fundamento en el artículo 225 " + LEY_TXT + " y en [[que_te_pidieron]], subsano la "
+                   "omisión señalada mediante la exhibición del siguiente documento, que acompaño al presente: "
+                   "[[documento_entregado]].\n\n"
+                   "{{si forma_entrega=ambos}}En atención al requerimiento de forma contenido en el oficio que se "
+                   "contesta, con fundamento en el artículo 225 " + LEY_TXT + " y en [[que_te_pidieron]], subsano la "
+                   "omisión señalada en los siguientes términos: [[dato_corregido]]; y, para acreditarlo, acompaño al "
+                   "presente el siguiente documento: [[documento_entregado]].\n\n"
+                   "{{si que_te_pidieron=sitio_internet}}Al efecto, manifiesto bajo protesta de decir verdad que no se "
+                   "cuenta con un establecimiento físico, por lo que se señala un sitio de Internet como ubicación de la "
+                   "negociación relacionada con la marca, en términos del artículo 107 " + REG_TXT + "."),
+        huecos=[HO("que_te_pidieron", "¿Qué te pidieron exactamente?",
+                   O("establecimiento", "La dirección de tu establecimiento", "el artículo 214, fracción VII, " + LEY_TXT,
+                     [L214("VII", "La ubicación de uno o más establecimientos o negociaciones relacionados con la marca")]),
+                   O("sitio_internet", "La dirección de tu establecimiento, pero sólo vendes por internet",
+                     "el artículo 214, fracción VII, " + LEY_TXT,
+                     [L214("VII", "La ubicación de uno o más establecimientos o negociaciones relacionados con la marca"),
+                      R107],
+                     alerta="El escrito dirá, bajo protesta de decir verdad, que no tienes un establecimiento físico. "
+                            "Si sí lo tienes, elige la opción anterior."),
+                   O("traduccion_signo", "La traducción al español de palabras de tu marca",
+                     "el artículo 105, fracción V, " + REG_TXT,
+                     [R105("V", "La traducción, cuando el signo se presente en idioma o lengua indígena distinta al "
+                                "español")]),
+                   O("transliteracion", "Cómo se escriben en nuestro alfabeto los caracteres de tu marca",
+                     "el artículo 105, fracción VI, " + REG_TXT,
+                     [R105("VI", "La transliteración del signo cuando se indique en caracteres no latinos, glifos o "
+                                 "números no arábigos.")]),
+                   O("caracteres_estandar", "Decir que tu marca usa caracteres estándar",
+                     "el artículo 214, fracción VIII, " + LEY_TXT,
+                     [L214("VIII", "se deberá incluir la manifestación expresa de que en la representación del signo se "
+                                   "han usado caracteres estándar.")]),
+                   O("primer_uso", "La fecha en que usaste tu marca por primera vez",
+                     "el artículo 214, fracción III, " + LEY_TXT,
+                     [L214("III", "La fecha de primer uso de la marca, la que no podrá ser modificada ulteriormente, o en "
+                                  "su caso, la mención de que no se ha usado.")],
+                     alerta="Revisa bien la fecha: después no se puede modificar (art. 214, fracción III, de la Ley)."),
+                   O("datos_solicitante", "El nombre, domicilio o correo del solicitante",
+                     "el artículo 214, fracción I, " + LEY_TXT,
+                     [L214("I", "El nombre, domicilio y correo electrónico de la persona solicitante;")]),
+                   O("documento_traducido", "La traducción de un documento en otro idioma",
+                     "el artículo 11, fracción VIII, " + REG_TXT,
+                     [R("11", "Presentar la traducción de los documentos escritos en idioma distinto al español que se "
+                              "acompañen con la solicitud o promoción respectiva.", fraccion="VIII")]),
+                   O("otro", "Otro dato o documento", "el artículo 11 " + REG_TXT, [R11_FINAL]),
+                   ayuda="Búscalo en el oficio. De esto depende el artículo que citará tu escrito."),
+                HO("forma_entrega", "¿Cómo lo vas a responder?",
+                   O("dato", "Escribo el dato"),
+                   O("documento", "Entrego un documento", documentos=["El documento que pide el oficio"]),
+                   O("ambos", "Escribo el dato y entrego un documento", documentos=["El documento que pide el oficio"])),
+                H("dato_corregido", "Escribe el dato correcto que te piden.",
                   ejemplo="la ubicación del establecimiento relacionado con la marca es Calle Ficticia 123, "
                           "Col. Centro, C.P. 00000, Ciudad Ejemplo, Estado Ejemplo",
-                  tipo="texto_largo")])],
+                  tipo="texto_largo", si={"forma_entrega": ["dato", "ambos"]}),
+                H("documento_entregado", "¿Qué documento entregas? Descríbelo.",
+                  ejemplo="traducción al español del documento presentado con la solicitud",
+                  si={"forma_entrega": ["documento", "ambos"]})])],
     en_ejemplos=True))
 
 # 3 · Impedimento relativo: anterioridad (art. 173 fr. XVIII) ------------------------------
@@ -230,23 +320,34 @@ REQS.append(Requerimiento(
                         "semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o "
                         "servicios. La apreciación debe ser global e interdependiente: atender a la impresión de "
                         "conjunto que los signos dejan en el consumidor y, a la vez, a la relación concreta entre los "
-                        "productos. Ninguno de los dos elementos concurre de manera suficiente en el caso, como se "
-                        "expone a continuación.\n\n"
-                        "I. Los signos, apreciados en su conjunto, producen impresiones distintas.\n\n"
-                        "a) Aspectos fonético y ortográfico. [[diferencias_escritura_sonido]]. Aun si existiera "
+                        "productos. [[base_argumento]], como se expone a continuación.\n\n"
+                        "{{si base_argumento=ambos}}I. Los signos, apreciados en su conjunto, producen impresiones "
+                        "distintas.\n\n"
+                        "{{si base_argumento=signos}}Los signos, apreciados en su conjunto, producen impresiones "
+                        "distintas.\n\n"
+                        "{{si base_argumento=ambos|signos}}a) Aspectos fonético y ortográfico. [[diferencias_escritura_sonido]]. Aun si existiera "
                         "alguna proximidad sonora, ésta no puede analizarse de forma aislada, sino junto con los demás "
                         "elementos del signo.\n\n"
-                        "b) Aspecto gráfico. [[diferencias_graficas]].\n\n"
-                        "c) Aspecto conceptual. [[diferencias_conceptuales]]. Una evocación aproximada, en su caso, es "
+                        "{{si base_argumento=ambos|signos;tiene_diseno=si}}b) Aspecto gráfico. "
+                        "[[diferencias_graficas]].\n\n"
+                        "{{si base_argumento=ambos|signos;tiene_diseno=no}}b) Aspecto gráfico. El signo solicitado se "
+                        "integra únicamente por palabras, sin diseño, por lo que su comparación visual se limita a la "
+                        "forma en que se escribe, conforme a lo expuesto en el inciso anterior.\n\n"
+                        "{{si base_argumento=ambos|signos}}c) Aspecto conceptual. [[diferencias_conceptuales]]. Una evocación aproximada, en su caso, es "
                         "sólo uno de los componentes del cotejo y no basta por sí misma para concluir que existe "
                         "confusión.\n\n"
-                        "II. Los productos no son iguales ni similares en grado de generar confusión. La coincidencia "
-                        "en una misma clase no implica similitud automática: la comparación debe hacerse producto "
+                        "{{si base_argumento=ambos}}II. Los productos no son iguales ni similares en grado de "
+                        "generar confusión.\n\n"
+                        "{{si base_argumento=productos}}Los productos no son iguales ni similares en grado de generar "
+                        "confusión.\n\n"
+                        "{{si base_argumento=ambos|productos}}La coincidencia en una misma clase no implica similitud automática: la comparación debe hacerse producto "
                         "contra producto, atendiendo a los productos expresamente señalados en cada solicitud o "
                         "registro.\n\n"
-                        "a) Naturaleza y finalidad. [[naturaleza_finalidad]].\n\n"
-                        "b) Sustituibilidad y complementariedad. [[sustitucion_complementariedad]].\n\n"
-                        "c) Consumidor, mercado y canales de comercialización. [[consumidor_canales]]. Estas "
+                        "{{si base_argumento=ambos|productos}}a) Naturaleza y finalidad. [[naturaleza_finalidad]].\n\n"
+                        "{{si base_argumento=ambos|productos}}b) Sustituibilidad y complementariedad. "
+                        "[[sustitucion_complementariedad]].\n\n"
+                        "{{si base_argumento=ambos|productos}}c) Consumidor, mercado y canales de "
+                        "comercialización. [[consumidor_canales]]. Estas "
                         "consideraciones se formulan a partir de las características objetivas de los productos y se "
                         "acreditarán, en su caso, con los elementos que obran en el expediente.\n\n"
                         "En consecuencia, valorados conjuntamente los elementos anteriores, no existe un riesgo de que "
@@ -255,6 +356,22 @@ REQS.append(Requerimiento(
                         "términos del artículo 225 " + LEY_TXT + "."),
              huecos=[H("anterioridades_citadas", "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
                        ejemplo="las marcas citadas en el oficio", tipo="texto_largo"),
+                     HO("base_argumento", "¿En qué te distingues de las marcas citadas?",
+                        O("ambos", "En las dos cosas: la marca y lo que vendemos son distintos",
+                          "Ninguno de los dos elementos concurre de manera suficiente en el caso"),
+                        O("signos", "Sólo en la marca: vendemos cosas iguales o parecidas",
+                          "Como la ley exige ambos elementos, basta que falte uno para que el impedimento no se actualice; "
+                          "en el caso, no concurre el primero, porque los signos no son idénticos ni semejantes en grado "
+                          "de confusión"),
+                        O("productos", "Sólo en lo que vendemos: las marcas sí se parecen",
+                          "Como la ley exige ambos elementos, basta que falte uno para que el impedimento no se actualice; "
+                          "en el caso, no concurre el segundo, porque los signos no se aplican a los mismos o similares "
+                          "productos o servicios"),
+                        ayuda="Elige sólo lo que puedas sostener. Basta con uno de los dos, pero negar un parecido "
+                              "evidente debilita tu respuesta."),
+                     HO("tiene_diseno", "¿Cómo es tu marca?",
+                        O("si", "Lleva dibujo, colores o un tipo de letra propio"), O("no", "Es sólo palabras"),
+                        si={"base_argumento": ["ambos", "signos"]}),
                      H("diferencias_escritura_sonido",
                        "¿En qué se escribe y se pronuncia distinto tu marca frente a las citadas?",
                        ayuda="Fíjate en las palabras completas, cuántas sílabas tienen, con qué letras empiezan y "
@@ -262,33 +379,31 @@ REQS.append(Requerimiento(
                        ejemplo="Mi marca se integra por dos palabras que, leídas y pronunciadas en conjunto, tienen "
                                "una estructura, un número de sílabas y una terminación distintos a los de las marcas "
                                "citadas, que se integran por una sola palabra o por un término en otro idioma",
-                       tipo="texto_largo"),
-                     H("diferencias_graficas", "¿Tu marca lleva dibujo, colores o un tipo de letra propio? ¿En qué "
-                                               "se ven distintas las marcas?",
-                       ayuda="Si tu marca es sólo de palabras, dilo: en ese caso explica cómo se ven escritas.",
+                       tipo="texto_largo", si={"base_argumento": ["ambos", "signos"]}),
+                     H("diferencias_graficas", "¿En qué se ven distintas las marcas (dibujo, colores, tipo de letra)?",
                        ejemplo="Mi marca se presenta con una composición visual propia que no reproduce ni imita la "
                                "presentación de las marcas citadas",
-                       tipo="texto_largo"),
+                       tipo="texto_largo", si={"base_argumento": ["ambos", "signos"], "tiene_diseno": ["si"]}),
                      H("diferencias_conceptuales", "¿Qué idea transmite tu marca y qué idea transmiten las otras?",
                        ejemplo="Mi marca evoca la idea de un producto horneado y dorado, mientras que las marcas "
                                "citadas no transmiten esa misma idea en su conjunto",
-                       tipo="texto_largo"),
+                       tipo="texto_largo", si={"base_argumento": ["ambos", "signos"]}),
                      H("naturaleza_finalidad", "¿Qué son y para qué sirven tus productos, comparados con los de "
                                                "esas marcas?",
                        ejemplo="Mis productos son pan y repostería elaborados de forma artesanal para su consumo "
                                "inmediato, mientras que las marcas citadas amparan productos de distinta naturaleza "
                                "y finalidad",
-                       tipo="texto_largo"),
+                       tipo="texto_largo", si={"base_argumento": ["ambos", "productos"]}),
                      H("sustitucion_complementariedad", "¿Se puede comprar uno en lugar del otro? ¿Se usan o se "
                                                         "compran necesariamente juntos?",
                        ejemplo="Los productos no se sustituyen entre sí ni son necesariamente complementarios: quien "
                                "adquiere uno no satisface con él la necesidad que cubre el otro",
-                       tipo="texto_largo"),
+                       tipo="texto_largo", si={"base_argumento": ["ambos", "productos"]}),
                      H("consumidor_canales", "¿Quién compra tus productos, cómo los elige y dónde se venden?",
                        ayuda="Por ejemplo: público en general en tu tienda, empresas por pedido, tiendas en línea.",
                        ejemplo="Mis productos se venden al público en mi propio establecimiento, mientras que los "
                                "de las marcas citadas se comercializan por canales y a destinatarios distintos",
-                       tipo="texto_largo")],
+                       tipo="texto_largo", si={"base_argumento": ["ambos", "productos"]})],
              pruebas=PRUEBAS_EXP,
              semaforo="amarillo", regla_semaforo="Argumentar la confusión es técnico: conviene asesoría."),
         Ruta(id="limitar_productos",
@@ -297,15 +412,13 @@ REQS.append(Requerimiento(
                           "de tu solicitud y conservar los demás. Sólo puedes quitar: si agregas o cambias "
                           "productos, el IMPI lo trata como un trámite nuevo."),
              fundamento=[L173_XVIII, L227, L225_COMUNICA],
-             documentos=["Comprobante de pago de la tarifa por contestar el oficio"],
              plantilla=("En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, "
                         + LEY_TXT + ", respecto de [[anterioridades_citadas]], y a efecto de superarlo, limito los "
                         "productos de la presente solicitud a los siguientes: [[productos_que_conservas]]; por lo que "
                         "excluyo expresamente: [[productos_excluidos]].\n\n"
                         "Esta limitación no aumenta el número de productos ni sustituye o cambia los señalados en la "
                         "solicitud inicial, por lo que no se ubica en ninguno de los supuestos del artículo 227 "
-                        + LEY_TXT + ". Con ella desaparece la coincidencia de productos que sustentó el impedimento, "
-                        "por lo que solicito que se tenga por superado y se continúe con el trámite respecto de los "
+                        + LEY_TXT + ". [[limitacion_basta]] y se continúe con el trámite respecto de los "
                         "productos que se conservan, en términos del artículo 225 " + LEY_TXT + "."),
              huecos=[H("anterioridades_citadas", "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
                        ejemplo="las marcas citadas en el oficio", tipo="texto_largo"),
@@ -313,7 +426,20 @@ REQS.append(Requerimiento(
                        ayuda="Sólo productos que ya estaban en tu solicitud. No agregues nuevos.",
                        ejemplo="pan; bollería; tortillas de harina", tipo="texto_largo"),
                      H("productos_excluidos", "¿Qué productos quitas para no chocar con la otra marca?",
-                       ejemplo="pasteles; galletas", tipo="texto_largo")],
+                       ejemplo="pasteles; galletas", tipo="texto_largo"),
+                     HC("limitacion_solo_quita", "¿Todo lo que conservas ya estaba en tu solicitud, tal cual?",
+                        "Sí, sólo quité", "No, agregué o cambié algo",
+                        impide="Agregaste o cambiaste productos o servicios: eso es un trámite nuevo (art. 227 de la "
+                               "Ley)."),
+                     HO("limitacion_basta", "Lo que conservas, ¿es distinto de lo que protege la marca citada?",
+                        O("si", "Sí, ya no coincidimos en nada",
+                          "Con ella desaparece la coincidencia de productos que sustentó el impedimento, por lo que "
+                          "solicito que se tenga por superado"),
+                        O("parcial", "No del todo, o no estoy seguro",
+                          "Con ella se reduce la coincidencia de productos que sustentó el impedimento, por lo que "
+                          "solicito que éste se reconsidere",
+                          alerta="Si todavía coinciden en algo, quitar productos puede no bastar: combínalo con "
+                                 "argumentos o con un permiso del dueño, con ayuda de un abogado."))],
              pruebas=PRUEBAS_EXP,
              semaforo="amarillo",
              regla_semaforo=("Quitar productos es definitivo y conviene revisarlo. Fundamento: el art. 227 de la Ley "
@@ -330,6 +456,10 @@ REQS.append(Requerimiento(
                          R("89", "La indicación sobre el origen empresarial de cada uno de los signos distintivos y "
                                  "los productos o servicios que los identifican, objeto del consentimiento;",
                            fraccion="I"),
+                         R("89", "Las limitaciones o exclusiones expresas sobre ciertos productos o servicios que "
+                                 "identifican los signos correspondientes, en su caso;", fraccion="II"),
+                         R("89", "La delimitación de los sectores comerciales o el público consumidor al cual se dirigen "
+                                 "los productos o servicios, en su caso", fraccion="III"),
                          R("90", "la persona solicitante podrá exhibir el consentimiento de manera voluntaria, al "
                                  "momento de presentar la solicitud o, en su caso, al dar respuesta a un "
                                  "requerimiento del Instituto, si como resultado del examen de la solicitud se "
@@ -340,12 +470,25 @@ REQS.append(Requerimiento(
                         + LEY_TXT + ", exhibo el consentimiento expreso y por escrito otorgado por "
                         "[[titular_anterioridad]], titular de [[anterioridad_consentida]], para la coexistencia de los "
                         "signos, en términos del penúltimo párrafo del artículo 173 " + LEY_TXT + " y de los "
-                        "artículos 88, 89 y 90 " + REG_TXT + ". Por lo anterior, solicito que se tenga por superado "
-                        "el impedimento y se continúe con el trámite."),
+                        "artículos 88, 89 y 90 " + REG_TXT + ". Dicho consentimiento contiene la indicación sobre el "
+                        "origen empresarial de cada uno de los signos y los productos o servicios que identifican, "
+                        "conforme al artículo 89, fracción I, " + REG_TXT + ". Por lo anterior, solicito que se tenga "
+                        "por superado el impedimento[[consentimiento_cubre]] y se continúe con el trámite."),
              huecos=[H("titular_anterioridad", "¿Quién es el dueño de la otra marca que firmó el permiso?",
                        ejemplo="Comercializadora Ficticia, S.A. de C.V."),
                      H("anterioridad_consentida", "¿Qué marca o registro cubre ese permiso?",
-                       ejemplo="el registro citado en el oficio")],
+                       ejemplo="el registro citado en el oficio"),
+                     HC("consentimiento_completo", "¿La carta ya está firmada y dice a qué empresa o persona pertenece "
+                        "cada marca y qué productos o servicios protege?",
+                        impide="La carta debe estar firmada e indicar el origen empresarial de cada marca y sus productos "
+                               "o servicios (art. 89, fracción I, del Reglamento).",
+                        ayuda="Si aplica, también debe decir qué productos quedan excluidos y a qué público o sector se "
+                              "dirige cada marca (art. 89, fracciones II y III, del Reglamento)."),
+                     HO("consentimiento_cubre", "¿Ese permiso cubre todas las marcas que te citaron?",
+                        O("si", "Sí, todas"),
+                        O("no", "No, falta alguna", " respecto de dicha anterioridad",
+                          impide="Falta responder por las demás marcas citadas: sin eso, el impedimento sigue en pie "
+                                 "para ellas."))],
              pruebas=["DOCUMENTAL PRIVADA. Consistente en el escrito de consentimiento otorgado por "
                       "[[titular_anterioridad]], que se acompaña al presente."] + PRUEBAS_EXP[1:],
              semaforo="amarillo", regla_semaforo="La carta debe cumplir el art. 89 del Reglamento: conviene revisarla."),
@@ -361,14 +504,26 @@ REQS.append(Requerimiento(
                          L("228", "La suspensión se ordenará de oficio o se solicitará a petición de cualquiera de "
                                   "las partes en el procedimiento de declaración administrativa correspondiente, "
                                   "dentro del plazo de dos meses o el adicional previstos en los artículos 225 y 226 "
-                                  "de esta Ley.", fraccion="I")],
+                                  "de esta Ley.", fraccion="I"),
+                         L("228", "En caso de que los procedimientos sean iniciados a petición de parte, la persona "
+                                  "solicitante deberá manifestarlo por escrito en el expediente de registro de marca en la "
+                                  "cual solicita la suspensión.", fraccion="I")],
              documentos=["Copia del escrito con el que iniciaste la acción contra la otra marca"],
              plantilla=("En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, "
                         + LEY_TXT + ", y con fundamento en el artículo 228, fracción I, " + LEY_TXT + ", solicito la "
-                        "suspensión del trámite de la presente solicitud, en virtud de que promoví "
-                        "[[accion_promovida]] en contra de [[anterioridad_atacada]]."),
-             huecos=[H("accion_promovida", "¿Qué acción iniciaste contra la otra marca y con qué número?",
-                       ejemplo="solicitud de declaración administrativa de caducidad, expediente ficticio 0000/2026"),
+                        "suspensión del trámite de la presente solicitud, en virtud de que promoví solicitud de "
+                        "declaración administrativa de [[tipo_accion]], con número de expediente o folio "
+                        "[[expediente_accion]], en contra de [[anterioridad_atacada]]. Lo anterior se manifiesta por "
+                        "escrito en este expediente para los efectos del artículo 228, fracción I, " + LEY_TXT + "."),
+             huecos=[HO("tipo_accion", "¿Qué pediste al IMPI contra la otra marca?",
+                        O("caducidad", "Caducidad (por ejemplo, porque no la usan)", "caducidad"),
+                        O("nulidad", "Nulidad (porque se otorgó mal)", "nulidad"),
+                        O("cancelacion", "Cancelación", "cancelación")),
+                     HC("accion_presentada", "¿Ya presentaste esa solicitud y la otra marca ya está registrada?",
+                        impide="La suspensión procede cuando ya presentaste la nulidad, caducidad o cancelación contra una "
+                               "marca registrada (art. 228, fracción I, de la Ley)."),
+                     H("expediente_accion", "¿Qué número de expediente o folio le dieron?",
+                       ejemplo="0000/2026 (ficticio)"),
                      H("anterioridad_atacada", "¿Contra qué registro la iniciaste?",
                        ejemplo="el registro citado en el oficio")],
              semaforo="rojo", regla_semaforo="Implica un litigio ante el IMPI: busca abogado ya.")],
@@ -430,6 +585,7 @@ REQS.append(Requerimiento(
                                  "las personas consumidoras;", fraccion="II"),
                          R("87", "Los medios de difusión de la marca en México, incluyendo el posicionamiento en "
                                  "plataformas electrónicas de resultados indexados, en su caso, y", fraccion="III"),
+                         R("87", "Los demás que estime pertinentes.", fraccion="IV"),
                          L("333", "para los efectos de esta Ley, se otorgará valor probatorio a las facturas "
                                   "expedidas y a los inventarios elaborados por la persona titular o la persona "
                                   "licenciataria, que estén relacionados con los hechos objeto de prueba.",
@@ -440,13 +596,15 @@ REQS.append(Requerimiento(
                         "173, fracción IV, " + LEY_TXT + ", manifiesto bajo protesta de decir verdad que resulta "
                         "aplicable el supuesto de excepción previsto en el antepenúltimo párrafo del artículo 173 "
                         + LEY_TXT + ", en correlación con los artículos 86 y 87 " + REG_TXT + ".\n\n"
+                        "{{si distintividad_senalada=si}}El carácter distintivo adquirido se señaló expresamente en la "
+                        "solicitud de registro, en términos del artículo 105, fracción IV, " + REG_TXT + ".\n\n"
                         "Derivado del uso constante, prolongado y exclusivo que he efectuado del signo en el comercio "
                         "dentro del territorio nacional durante [[tiempo_uso]], conforme a las prácticas comerciales "
                         "del sector, la marca ha adquirido carácter distintivo (secondary meaning). El público "
                         "consumidor no percibe el signo como una mera indicación descriptiva, sino que identifica "
                         "directamente los productos y los asocia de manera inequívoca con su origen empresarial.\n\n"
                         "Para acreditar ambos extremos del artículo 86 " + REG_TXT + ", exhibo, conforme al artículo "
-                        "87 " + REG_TXT + " y al artículo 333 " + LEY_TXT + ", las siguientes pruebas: "
+                        "87 " + REG_TXT + " y al artículo 333, párrafo segundo, " + LEY_TXT + ", las siguientes pruebas: "
                         "[[pruebas_uso]]."),
              huecos=[H("tiempo_uso", "¿Desde hace cuánto usas tu marca en México? (por ejemplo: más de cinco años)",
                        ejemplo="más de cinco años"),
@@ -458,7 +616,17 @@ REQS.append(Requerimiento(
                                "digitales en territorio nacional, y (iii) muestreo representativo de facturas de "
                                "venta (CFDI) emitidas de forma continua durante los últimos cinco años, donde consta "
                                "expresamente la marca aplicada a los productos solicitados",
-                       tipo="texto_largo")],
+                       tipo="texto_largo"),
+                     HC("uso_exclusivo", "¿Sólo tú (o quien tiene tu permiso) ha usado esa marca en México para esos "
+                        "productos o servicios?",
+                        impide="El escrito afirma un uso exclusivo porque la ley pide acreditarlo (art. 86, fracción I, "
+                               "del Reglamento). Si otros también la usan, revisa esta opción con un abogado."),
+                     HO("distintividad_senalada", "¿En tu solicitud dijiste que tu marca ya era reconocida por su uso?",
+                        O("si", "Sí, lo señalé", fundamento=[R105_IV]),
+                        O("no", "No, o no me acuerdo",
+                          alerta="El Reglamento pide decir desde la solicitud que la marca ya era reconocida por su uso, "
+                                 "con pruebas (art. 105, fracción IV, del Reglamento). Todavía puedes argumentarlo, pero el IMPI podría objetarlo: revísalo con un "
+                                 "abogado."))],
              pruebas=["DOCUMENTALES. Consistentes en [[pruebas_uso]], que se acompañan al presente."] + PRUEBAS_EXP[1:],
              semaforo="amarillo", regla_semaforo="Requiere pruebas: conviene asesoría.")],
     en_ejemplos=True))
@@ -499,7 +667,7 @@ REQS.append(Requerimiento(
 REQS.append(Requerimiento(
     id="oposicion",
     nombre_claro="Otra persona se opuso a que registres tu marca",
-    nombre_tecnico="Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley)",
+    nombre_tecnico="Oposición a la solicitud de registro (arts. 222, 224 y 225 de la Ley)",
     momento="Durante el mes siguiente a la publicación de tu solicitud en la Gaceta; se te comunica con el examen.",
     que_te_piden=("Alguien presentó una oposición contra tu solicitud. Puedes responder sus argumentos y presentar "
                   "pruebas. La oposición no decide sola: el IMPI hace su propio examen."),
@@ -508,7 +676,7 @@ REQS.append(Requerimiento(
                          "y 173 de esta Ley."),
                 L("224", "La oposición al registro o publicación solicitado no prejuzgará sobre el resultado del "
                          "examen de fondo que realice el Instituto sobre la solicitud."),
-                L225_COMUNICA],
+                L225_COMUNICA, R116],
     plazo=PLAZO_225,
     consecuencia=CONSEC_ABANDONO,
     consecuencia_fundamento=[L225_ABANDONO],
@@ -520,18 +688,30 @@ REQS.append(Requerimiento(
                 explicacion="Respondes los argumentos de quien se opuso y ofreces tus pruebas.",
                 fundamento=[L225_COMUNICA,
                             L("222", "Para el trámite de la oposición se admitirán toda clase de pruebas con "
-                                     "excepción de la confesional y testimonial")],
+                                     "excepción de la confesional y testimonial", parrafo="segundo"),
+                            L("230", "El Instituto dictará la resolución que corresponda a las oposiciones recibidas, "
+                                     "expresando los motivos y fundamentos legales de su resolución.",
+                              parrafo="tercero")],
                 plantilla=("En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente "
-                           "solicitud, con fundamento en los artículos 221, 224 y 225 " + LEY_TXT + ", manifiesto lo "
-                           "que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\n"
-                           "Asimismo, con fundamento en el artículo 222 " + LEY_TXT + ", ofrezco las pruebas que se "
-                           "relacionan en el capítulo respectivo."),
-                pruebas=["[[pruebas_oposicion]]"] + PRUEBAS_EXP,
+                           "solicitud, con fundamento en el artículo 225, párrafo tercero, " + LEY_TXT + " y en el "
+                           "artículo 116, párrafo segundo, " + REG_TXT + ", manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\n"
+                           "La oposición no prejuzga sobre el resultado del examen de fondo que corresponde a ese "
+                           "Instituto, en términos del artículo 224 " + LEY_TXT + ".\n\n"
+                           "Asimismo, con fundamento en los artículos 222, párrafo segundo, y 225, párrafo tercero, "
+                           + LEY_TXT + ", ofrezco las pruebas que se relacionan en el capítulo respectivo."),
+                pruebas=["{{si tiene_pruebas_oposicion=si}}DOCUMENTALES. Consistentes en [[pruebas_oposicion]], "
+                         "que se acompañan al presente."] + PRUEBAS_EXP,
                 huecos=[H("nombre_oponente", "¿Quién presentó la oposición?", ejemplo="Persona Oponente Ficticia"),
                         H("argumentos_oposicion", "¿Qué respondes a sus argumentos?",
                           ejemplo="(argumentos preparados con asesoría)", tipo="texto_largo"),
-                        H("pruebas_oposicion", "¿Qué pruebas ofreces?", ejemplo="(pruebas documentales)",
-                          tipo="texto_largo")])]))
+                        HO("tiene_pruebas_oposicion", "¿Vas a entregar pruebas propias?",
+                           O("si", "Sí", documentos=["Las pruebas que ofreces contra la oposición"]),
+                           O("no", "No, sólo lo que ya está en el expediente"),
+                           ayuda="No se admiten testimonios ni confesiones, salvo que estén en un documento (art. 222 de "
+                                 "la Ley)."),
+                        H("pruebas_oposicion", "¿Qué pruebas ofreces?",
+                          ejemplo="las pruebas documentales preparadas con asesoría", tipo="texto_largo",
+                          si={"tiene_pruebas_oposicion": ["si"]})])]))
 
 # 7 · Falta de pago ------------------------------------------------------------------------
 REQS.append(Requerimiento(
@@ -585,25 +765,40 @@ REQS.append(Requerimiento(
                         "apoderada, según corresponda", fraccion="X"),
                 R11_FINAL],
     plazo=PLAZO_225,
-    consecuencia=CONSEC_ABANDONO,
-    consecuencia_fundamento=[L225_ABANDONO],
-    documentos=["Carta poder simple firmada ante dos testigos (o el poder que corresponda)"],
+    consecuencia=CONSEC_FORMA,
+    consecuencia_fundamento=[L225_ABANDONO, R11_DESECHA],
+    documentos=[],
     frases=["acredite su personalidad", "acreditar la personalidad", "acreditamiento de personalidad",
             "carta poder", "facultades … representante"],
     semaforo=Semaforo(color="verde", regla="Es un documento que tú y tu representante pueden firmar."),
     rutas=[Ruta(id="carta_poder",
                 nombre="Anexar una carta poder",
                 explicacion="Firma una carta poder simple ante dos testigos, a favor de quien te representa, y anéxala.",
-                fundamento=[L("27", "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el "
-                                    "extranjero, si la mandante es persona física nacional o extranjera;", fraccion="I")],
+                fundamento=[L27_TESTIGOS],
                 documentos=["Carta poder simple con nombre y firma de dos testigos"],
-                plantilla=("En atención al requerimiento para acreditar la personalidad de quien actúa en "
-                           "representación de la persona solicitante, con fundamento en el artículo 27, fracción I, "
-                           + LEY_TXT + ", exhibo carta poder simple otorgada por [[nombre_mandante]] a favor de "
-                           "[[nombre_representante]], suscrita ante dos personas testigos."),
-                huecos=[H("nombre_mandante", "¿Quién da el poder (el solicitante)?", ejemplo="Rosa María Treviño Alcántara"),
-                        H("nombre_representante", "¿Quién recibe el poder (tu representante)?",
-                          ejemplo="Persona Representante Ficticia")])]))
+                plantilla=("{{si tipo_mandante=fisica}}En atención al requerimiento para acreditar la personalidad de "
+                           "quien actúa en representación de la persona solicitante, con fundamento en el artículo 27, "
+                           "fracción I, " + LEY_TXT + ", exhibo carta poder simple otorgada por [[nombre_promovente]] a "
+                           "favor de [[nombre_representante]], suscrita ante dos personas testigos.\n\n"
+                           "{{si tipo_mandante=moral}}En atención al requerimiento para acreditar la personalidad de "
+                           "quien actúa en representación de la persona solicitante, con fundamento en el artículo 27, "
+                           "fracción II, " + LEY_TXT + ", exhibo carta poder simple otorgada por [[nombre_promovente]], por "
+                           "conducto de [[otorgante_poder]], a favor de [[nombre_representante]], suscrita ante dos "
+                           "personas testigos, en la que se manifiesta que quien la otorga cuenta con facultades para "
+                           "ello y se cita el instrumento en el que constan: [[instrumento_facultades]]."),
+                huecos=[HO("tipo_mandante", "¿Quién solicitó la marca?",
+                           O("fisica", "Una persona", fundamento=[L27_I]),
+                           O("moral", "Una empresa u otra persona moral", fundamento=[L27_II])),
+                        H("nombre_representante", "¿Quién recibe el poder (el representante)?",
+                          ejemplo="Persona Representante Ficticia"),
+                        H("otorgante_poder", "¿Quién firma la carta poder a nombre de la empresa?",
+                          ejemplo="Persona Administradora Ficticia", si={"tipo_mandante": ["moral"]}),
+                        H("instrumento_facultades", "¿En qué escritura constan sus facultades?",
+                          ejemplo="la escritura pública ficticia número 000, otorgada ante la Notaría 00 de Ciudad Ejemplo",
+                          ayuda="La carta poder también debe citarla (art. 27, fracción II, de la Ley).",
+                          si={"tipo_mandante": ["moral"]}),
+                        HC("poder_firmado", "¿La carta poder ya está firmada, con nombre y firma de dos testigos?",
+                           impide="Falta la carta poder con nombre y firma de dos testigos (art. 27 de la Ley).")])]))
 
 # 9 · Prioridad ----------------------------------------------------------------------------
 REQS.append(Requerimiento(
@@ -620,6 +815,7 @@ REQS.append(Requerimiento(
                 R("111", "Señalar el país de origen, el número de la solicitud de registro y la fecha de presentación "
                          "de la solicitud en el país de origen, cuya fecha de presentación se reclame como fecha de "
                          "prioridad", fraccion="I"),
+                R("111", "Exhibir el comprobante de pago de la tarifa correspondiente.", fraccion="II"),
                 L225_COMUNICA],
     plazo=PLAZO_225,
     consecuencia=CONSEC_ABANDONO,
@@ -636,11 +832,15 @@ REQS.append(Requerimiento(
                 plantilla=("En atención al requerimiento relativo a la prioridad reclamada, con fundamento en los "
                            "artículos 218 y 219 " + LEY_TXT + " y en el artículo 111 " + REG_TXT + ", señalo como país "
                            "de origen [[pais_prioridad]], como número de la solicitud [[numero_prioridad]] y como fecha "
-                           "de presentación en el país de origen [[fecha_prioridad]]."),
+                           "de presentación en el país de origen [[fecha_prioridad]]. Dicha prioridad se reclamó al "
+                           "solicitar el registro, en términos del artículo 219, fracción I, " + LEY_TXT + "."),
                 huecos=[H("pais_prioridad", "¿En qué país presentaste primero?", ejemplo="País Ejemplo"),
                         H("numero_prioridad", "¿Qué número tenía esa solicitud?", ejemplo="EX-000000"),
                         H("fecha_prioridad", "¿Qué día la presentaste? (escríbela como 5 de marzo de 2026)",
-                          ejemplo="5 de marzo de 2026", tipo="fecha")])]))
+                          ejemplo="5 de marzo de 2026", tipo="fecha"),
+                        HC("prioridad_reclamada", "¿Pediste esa prioridad desde que presentaste tu solicitud en México?",
+                           impide="La prioridad se reclama al solicitar el registro (art. 219, fracción I, de la Ley y art. "
+                                  "111 del Reglamento). Si no la pediste entonces, consulta a un abogado.")])]))
 
 # 10 · Alegatos ----------------------------------------------------------------------------
 REQS.append(Requerimiento(
@@ -818,7 +1018,11 @@ def a_markdown(cat: Catalogo) -> str:
             for c in ru.fundamento:
                 md.append(f"- {c.referencia()}: “{c.texto}”")
             md += ["", "**Párrafo-plantilla:**", ""] + ["> " + p for p in ru.plantilla.split("\n\n")]
-            md += ["", "**Preguntas:**"] + [f"- `[[{h.id}]]` — {h.pregunta}" for h in ru.huecos]
+            md += ["", "**Preguntas:**"] + [f"- `[[{h.id}]]` — {h.pregunta}"
+                                                    + ("" if not h.opciones else " Opciones: "
+                                                       + "; ".join(f"«{o.etiqueta}»" + (" (impide firmar)" if o.impide else "")
+                                                                   for o in h.opciones))
+                                                    for h in ru.huecos]
     md += ["", "## Fundamentos generales (plazos, notificaciones, transitorio)", ""]
     for k, v in cat.fundamentos_generales.items():
         for c in v:

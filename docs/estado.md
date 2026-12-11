@@ -53,6 +53,21 @@ Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Dani
   indique la Gaceta o al día hábil siguiente a su circulación; el plazo corre desde el hábil siguiente. Así lo calcula
   el motor (medio "gaceta").
 
+## 11-dic, tarde · Textos de respuesta cotejados y preguntas de opción
+- Cada [bloque alternativo] del Word 07 es ahora una pregunta de opción en la app. Según la respuesta cambian el texto,
+  los artículos, los anexos y los petitorios. Algunas respuestas impiden el «listo para firmar».
+- Artículos corregidos o precisados contra fuentes/ (por validar por Daniel):
+  - Oposición: art. 225, párrafo tercero, de la Ley y art. 116, párrafo segundo, del Reglamento (antes 221, 224 y 225).
+  - Suspensión: art. 228, fracción I; ahora el petitorio pide expresamente la suspensión.
+  - Distintividad adquirida: se confirma «antepenúltimo párrafo» del art. 173; art. 333, párrafo segundo, de la Ley;
+    arts. 86 y 87 del Reglamento; alerta por el art. 105, fracción IV, del Reglamento (señalarlo desde la solicitud).
+  - Consentimiento: penúltimo párrafo del art. 173; arts. 88 a 90 del Reglamento; la carta del art. 89, fracción I,
+    va siempre, y las fracciones II y III sólo en su caso.
+  - Personalidad: art. 27, fracción I (persona física) o II (empresa); limitar por medio de representante pide poder
+    para actos de dominio (fracción V).
+  - Forma, datos de la solicitud: el artículo depende de lo que pidió el IMPI.
+- Prompt para la IA que elija la persona: prompts/ y motor/prompt_llm.py. La app sigue sin llamar a ninguna IA.
+
 ## Pendiente de validar (criterio jurídico de Daniel)
 - 11:50 · Escrito rehecho con la estructura de las contestaciones de muestra de Daniel (sólo se estudiaron; no se copió
   texto ni dato de ellas al repo): rubro, proemio con protesta de decir verdad, antecedentes, manifestaciones, pruebas

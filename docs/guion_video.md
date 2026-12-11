@@ -21,7 +21,7 @@ selector en «—» y Word listo para abrir el .docx descargado.
 6. (1:20) «Llenar con respuestas de ejemplo» → verificación ✅ → descarga. Abre el .docx en Word: escrito con
    expediente, manifestaciones y petitorios; marca de agua «BORRADOR — REVÍSALO CON UN ABOGADO»; última página: paquete
    para tu abogado con la cadena del plazo.
-7. (1:30) Cambio rápido al oficio 1 (forma) → 🟢 → «Descargar escrito listo para firmar».
+7. (1:30) Cambio rápido al oficio 1 (forma), con fecha de apertura 3 de noviembre de 2026 (la de ejemplo ya venció) → 🟢 → «Descargar escrito listo para firmar».
 
 ## 3 · Cómo se construyó (1:35–2:05)
 **Pantalla:** el repo en GitHub, `git log --oneline` y `catalogo/requerimientos.md`.
@@ -31,14 +31,15 @@ selector en «—» y Word listo para abrir el .docx descargado.
 > catálogo; el código no inventa nada en tiempo de ejecución.»
 
 ## 4 · Tecnología (2:05–2:25)
-**Pantalla:** el diagrama de arquitectura del README y `pytest` en verde (188 pruebas).
+**Pantalla:** el diagrama de arquitectura del README y `pytest` en verde (245 pruebas).
 
-> «Python, Streamlit, pypdf, pydantic, python-docx. Sin base de datos ni servidores: corre local. Ciento setenta y nueve
-> pruebas: plazos, citas literales, lector y verificador.»
+> «Python, Streamlit, pypdf, pydantic, python-docx. Sin base de datos ni servidores: corre local. Doscientas
+> cuarenta y cinco pruebas: plazos, citas literales, lector y verificador.»
 
 ## 5 · Cómo se usó la IA (2:25–2:45)
 **Pantalla:** `tests/test_citas.py` corriendo y una cita del JSON junto a la misma frase en `fuentes/LFPPI.txt`.
 
 > «La IA está en la construcción: Claude leyó la ley, extrajo el catálogo, redactó las plantillas y los oficios
-> ficticios. Y el código verifica cada una de las 142 citas, palabra por palabra, contra la fuente. Si no está en la
-> ley, no entra. Del oficio a la contestación.»
+> ficticios. Y el código verifica cada una de las 164 citas, palabra por palabra, contra la fuente. Si no está en la
+> ley, no entra. Y si quieres mejorar tus respuestas, la app te arma un prompt con tu caso, sin tus datos personales,
+> para la IA que prefieras. Del oficio a la contestación.»

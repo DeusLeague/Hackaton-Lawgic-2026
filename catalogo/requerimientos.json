@@ -170,6 +170,14 @@
               "pagina": 20
             },
             {
+              "fuente": "Reg_LFPPI",
+              "articulo": "108",
+              "fraccion": "II",
+              "parrafo": null,
+              "texto": "Referirse a los productos o servicios con los nombres o denominaciones con que aparecen en la Lista Alfabética de la Clasificación Internacional Vigente, en la Lista Complementaria de Productos y Servicios publicadas en la Gaceta o utilizar descripciones análogas a las indicadas en la Lista Alfabética.",
+              "pagina": 20
+            },
+            {
               "fuente": "LFPPI",
               "articulo": "227",
               "fraccion": null,
@@ -186,7 +194,37 @@
               "pregunta": "Escribe tus productos con nombres concretos, separados por punto y coma.",
               "ayuda": "Copia los nombres tal como aparecen en ClasNiza (https://clasniza.impi.gob.mx/clases): busca por palabra en «Buscador» o revisa la lista de tu clase en «Clases». No agregues productos nuevos.",
               "tipo": "texto_largo",
-              "ejemplo": "pan; pasteles; galletas; bollería; tortillas de harina"
+              "ejemplo": "pan; pasteles; galletas; bollería; tortillas de harina",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "solo_precisa",
+              "pregunta": "¿Todo lo que escribiste ya estaba cubierto por la lista de tu solicitud?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí, sólo aclaré o quité",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No, agregué o cambié algo",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "Agregaste o cambiaste productos o servicios: eso es un trámite nuevo, con nueva fecha y nuevo pago (art. 227 de la Ley). Quítalos o consulta a un abogado."
+                }
+              ],
+              "si": {}
             }
           ],
           "semaforo": null,
@@ -301,9 +339,7 @@
           "pagina": 4
         }
       ],
-      "documentos": [
-        "El documento o dato que te pidan en el oficio"
-      ],
+      "documentos": [],
       "frases": [
         "ubicacion del establecimiento",
         "domicilio del establecimiento",
@@ -328,23 +364,265 @@
           "explicacion": "Escribe el dato correcto, tal como te lo piden. Si te piden un documento, anéxalo.",
           "fundamento": [
             {
-              "fuente": "Reg_LFPPI",
-              "articulo": "11",
+              "fuente": "LFPPI",
+              "articulo": "225",
               "fraccion": null,
-              "parrafo": "penúltimo",
-              "texto": "Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.",
-              "pagina": 4
+              "parrafo": "tercero",
+              "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+              "pagina": 60
             }
           ],
           "documentos": [],
-          "plantilla": "En atención al requerimiento de forma contenido en el oficio que se contesta, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 11 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, subsano la omisión señalada en los siguientes términos: [[dato_corregido]].",
+          "plantilla": "{{si forma_entrega=dato}}En atención al requerimiento de forma contenido en el oficio que se contesta, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial y en [[que_te_pidieron]], subsano la omisión señalada en los siguientes términos: [[dato_corregido]].\n\n{{si forma_entrega=documento}}En atención al requerimiento de forma contenido en el oficio que se contesta, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial y en [[que_te_pidieron]], subsano la omisión señalada mediante la exhibición del siguiente documento, que acompaño al presente: [[documento_entregado]].\n\n{{si forma_entrega=ambos}}En atención al requerimiento de forma contenido en el oficio que se contesta, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial y en [[que_te_pidieron]], subsano la omisión señalada en los siguientes términos: [[dato_corregido]]; y, para acreditarlo, acompaño al presente el siguiente documento: [[documento_entregado]].\n\n{{si que_te_pidieron=sitio_internet}}Al efecto, manifiesto bajo protesta de decir verdad que no se cuenta con un establecimiento físico, por lo que se señala un sitio de Internet como ubicación de la negociación relacionada con la marca, en términos del artículo 107 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
+            {
+              "id": "que_te_pidieron",
+              "pregunta": "¿Qué te pidieron exactamente?",
+              "ayuda": "Búscalo en el oficio. De esto depende el artículo que citará tu escrito.",
+              "tipo": "opcion",
+              "ejemplo": "establecimiento",
+              "opciones": [
+                {
+                  "valor": "establecimiento",
+                  "etiqueta": "La dirección de tu establecimiento",
+                  "texto": "el artículo 214, fracción VII, de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "214",
+                      "fraccion": "VII",
+                      "parrafo": null,
+                      "texto": "La ubicación de uno o más establecimientos o negociaciones relacionados con la marca",
+                      "pagina": 58
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "sitio_internet",
+                  "etiqueta": "La dirección de tu establecimiento, pero sólo vendes por internet",
+                  "texto": "el artículo 214, fracción VII, de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "214",
+                      "fraccion": "VII",
+                      "parrafo": null,
+                      "texto": "La ubicación de uno o más establecimientos o negociaciones relacionados con la marca",
+                      "pagina": 58
+                    },
+                    {
+                      "fuente": "Reg_LFPPI",
+                      "articulo": "107",
+                      "fraccion": null,
+                      "parrafo": null,
+                      "texto": "podrá señalarse un sitio de Internet, siempre y cuando se manifieste bajo protesta de decir verdad por escrito que no se cuenta con un establecimiento físico.",
+                      "pagina": 20
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": "El escrito dirá, bajo protesta de decir verdad, que no tienes un establecimiento físico. Si sí lo tienes, elige la opción anterior.",
+                  "impide": null
+                },
+                {
+                  "valor": "traduccion_signo",
+                  "etiqueta": "La traducción al español de palabras de tu marca",
+                  "texto": "el artículo 105, fracción V, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "Reg_LFPPI",
+                      "articulo": "105",
+                      "fraccion": "V",
+                      "parrafo": null,
+                      "texto": "La traducción, cuando el signo se presente en idioma o lengua indígena distinta al español",
+                      "pagina": 19
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "transliteracion",
+                  "etiqueta": "Cómo se escriben en nuestro alfabeto los caracteres de tu marca",
+                  "texto": "el artículo 105, fracción VI, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "Reg_LFPPI",
+                      "articulo": "105",
+                      "fraccion": "VI",
+                      "parrafo": null,
+                      "texto": "La transliteración del signo cuando se indique en caracteres no latinos, glifos o números no arábigos.",
+                      "pagina": 19
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "caracteres_estandar",
+                  "etiqueta": "Decir que tu marca usa caracteres estándar",
+                  "texto": "el artículo 214, fracción VIII, de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "214",
+                      "fraccion": "VIII",
+                      "parrafo": null,
+                      "texto": "se deberá incluir la manifestación expresa de que en la representación del signo se han usado caracteres estándar.",
+                      "pagina": 58
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "primer_uso",
+                  "etiqueta": "La fecha en que usaste tu marca por primera vez",
+                  "texto": "el artículo 214, fracción III, de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "214",
+                      "fraccion": "III",
+                      "parrafo": null,
+                      "texto": "La fecha de primer uso de la marca, la que no podrá ser modificada ulteriormente, o en su caso, la mención de que no se ha usado.",
+                      "pagina": 58
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": "Revisa bien la fecha: después no se puede modificar (art. 214, fracción III, de la Ley).",
+                  "impide": null
+                },
+                {
+                  "valor": "datos_solicitante",
+                  "etiqueta": "El nombre, domicilio o correo del solicitante",
+                  "texto": "el artículo 214, fracción I, de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "214",
+                      "fraccion": "I",
+                      "parrafo": null,
+                      "texto": "El nombre, domicilio y correo electrónico de la persona solicitante;",
+                      "pagina": 58
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "documento_traducido",
+                  "etiqueta": "La traducción de un documento en otro idioma",
+                  "texto": "el artículo 11, fracción VIII, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "Reg_LFPPI",
+                      "articulo": "11",
+                      "fraccion": "VIII",
+                      "parrafo": null,
+                      "texto": "Presentar la traducción de los documentos escritos en idioma distinto al español que se acompañen con la solicitud o promoción respectiva.",
+                      "pagina": 4
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "otro",
+                  "etiqueta": "Otro dato o documento",
+                  "texto": "el artículo 11 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial",
+                  "fundamento": [
+                    {
+                      "fuente": "Reg_LFPPI",
+                      "articulo": "11",
+                      "fraccion": null,
+                      "parrafo": "penúltimo",
+                      "texto": "Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.",
+                      "pagina": 4
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "forma_entrega",
+              "pregunta": "¿Cómo lo vas a responder?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "dato",
+              "opciones": [
+                {
+                  "valor": "dato",
+                  "etiqueta": "Escribo el dato",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "documento",
+                  "etiqueta": "Entrego un documento",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [
+                    "El documento que pide el oficio"
+                  ],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "ambos",
+                  "etiqueta": "Escribo el dato y entrego un documento",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [
+                    "El documento que pide el oficio"
+                  ],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {}
+            },
             {
               "id": "dato_corregido",
               "pregunta": "Escribe el dato correcto que te piden.",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "la ubicación del establecimiento relacionado con la marca es Calle Ficticia 123, Col. Centro, C.P. 00000, Ciudad Ejemplo, Estado Ejemplo"
+              "ejemplo": "la ubicación del establecimiento relacionado con la marca es Calle Ficticia 123, Col. Centro, C.P. 00000, Ciudad Ejemplo, Estado Ejemplo",
+              "opciones": [],
+              "si": {
+                "forma_entrega": [
+                  "dato",
+                  "ambos"
+                ]
+              }
+            },
+            {
+              "id": "documento_entregado",
+              "pregunta": "¿Qué documento entregas? Descríbelo.",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "traducción al español del documento presentado con la solicitud",
+              "opciones": [],
+              "si": {
+                "forma_entrega": [
+                  "documento",
+                  "ambos"
+                ]
+              }
             }
           ],
           "semaforo": null,
@@ -487,56 +765,173 @@
             }
           ],
           "documentos": [],
-          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o servicios. La apreciación debe ser global e interdependiente: atender a la impresión de conjunto que los signos dejan en el consumidor y, a la vez, a la relación concreta entre los productos. Ninguno de los dos elementos concurre de manera suficiente en el caso, como se expone a continuación.\n\nI. Los signos, apreciados en su conjunto, producen impresiones distintas.\n\na) Aspectos fonético y ortográfico. [[diferencias_escritura_sonido]]. Aun si existiera alguna proximidad sonora, ésta no puede analizarse de forma aislada, sino junto con los demás elementos del signo.\n\nb) Aspecto gráfico. [[diferencias_graficas]].\n\nc) Aspecto conceptual. [[diferencias_conceptuales]]. Una evocación aproximada, en su caso, es sólo uno de los componentes del cotejo y no basta por sí misma para concluir que existe confusión.\n\nII. Los productos no son iguales ni similares en grado de generar confusión. La coincidencia en una misma clase no implica similitud automática: la comparación debe hacerse producto contra producto, atendiendo a los productos expresamente señalados en cada solicitud o registro.\n\na) Naturaleza y finalidad. [[naturaleza_finalidad]].\n\nb) Sustituibilidad y complementariedad. [[sustitucion_complementariedad]].\n\nc) Consumidor, mercado y canales de comercialización. [[consumidor_canales]]. Estas consideraciones se formulan a partir de las características objetivas de los productos y se acreditarán, en su caso, con los elementos que obran en el expediente.\n\nEn consecuencia, valorados conjuntamente los elementos anteriores, no existe un riesgo de que el público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o servicios. La apreciación debe ser global e interdependiente: atender a la impresión de conjunto que los signos dejan en el consumidor y, a la vez, a la relación concreta entre los productos. [[base_argumento]], como se expone a continuación.\n\n{{si base_argumento=ambos}}I. Los signos, apreciados en su conjunto, producen impresiones distintas.\n\n{{si base_argumento=signos}}Los signos, apreciados en su conjunto, producen impresiones distintas.\n\n{{si base_argumento=ambos|signos}}a) Aspectos fonético y ortográfico. [[diferencias_escritura_sonido]]. Aun si existiera alguna proximidad sonora, ésta no puede analizarse de forma aislada, sino junto con los demás elementos del signo.\n\n{{si base_argumento=ambos|signos;tiene_diseno=si}}b) Aspecto gráfico. [[diferencias_graficas]].\n\n{{si base_argumento=ambos|signos;tiene_diseno=no}}b) Aspecto gráfico. El signo solicitado se integra únicamente por palabras, sin diseño, por lo que su comparación visual se limita a la forma en que se escribe, conforme a lo expuesto en el inciso anterior.\n\n{{si base_argumento=ambos|signos}}c) Aspecto conceptual. [[diferencias_conceptuales]]. Una evocación aproximada, en su caso, es sólo uno de los componentes del cotejo y no basta por sí misma para concluir que existe confusión.\n\n{{si base_argumento=ambos}}II. Los productos no son iguales ni similares en grado de generar confusión.\n\n{{si base_argumento=productos}}Los productos no son iguales ni similares en grado de generar confusión.\n\n{{si base_argumento=ambos|productos}}La coincidencia en una misma clase no implica similitud automática: la comparación debe hacerse producto contra producto, atendiendo a los productos expresamente señalados en cada solicitud o registro.\n\n{{si base_argumento=ambos|productos}}a) Naturaleza y finalidad. [[naturaleza_finalidad]].\n\n{{si base_argumento=ambos|productos}}b) Sustituibilidad y complementariedad. [[sustitucion_complementariedad]].\n\n{{si base_argumento=ambos|productos}}c) Consumidor, mercado y canales de comercialización. [[consumidor_canales]]. Estas consideraciones se formulan a partir de las características objetivas de los productos y se acreditarán, en su caso, con los elementos que obran en el expediente.\n\nEn consecuencia, valorados conjuntamente los elementos anteriores, no existe un riesgo de que el público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
             {
               "id": "anterioridades_citadas",
               "pregunta": "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "las marcas citadas en el oficio"
+              "ejemplo": "las marcas citadas en el oficio",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "base_argumento",
+              "pregunta": "¿En qué te distingues de las marcas citadas?",
+              "ayuda": "Elige sólo lo que puedas sostener. Basta con uno de los dos, pero negar un parecido evidente debilita tu respuesta.",
+              "tipo": "opcion",
+              "ejemplo": "ambos",
+              "opciones": [
+                {
+                  "valor": "ambos",
+                  "etiqueta": "En las dos cosas: la marca y lo que vendemos son distintos",
+                  "texto": "Ninguno de los dos elementos concurre de manera suficiente en el caso",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "signos",
+                  "etiqueta": "Sólo en la marca: vendemos cosas iguales o parecidas",
+                  "texto": "Como la ley exige ambos elementos, basta que falte uno para que el impedimento no se actualice; en el caso, no concurre el primero, porque los signos no son idénticos ni semejantes en grado de confusión",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "productos",
+                  "etiqueta": "Sólo en lo que vendemos: las marcas sí se parecen",
+                  "texto": "Como la ley exige ambos elementos, basta que falte uno para que el impedimento no se actualice; en el caso, no concurre el segundo, porque los signos no se aplican a los mismos o similares productos o servicios",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "tiene_diseno",
+              "pregunta": "¿Cómo es tu marca?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Lleva dibujo, colores o un tipo de letra propio",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "Es sólo palabras",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "signos"
+                ]
+              }
             },
             {
               "id": "diferencias_escritura_sonido",
               "pregunta": "¿En qué se escribe y se pronuncia distinto tu marca frente a las citadas?",
               "ayuda": "Fíjate en las palabras completas, cuántas sílabas tienen, con qué letras empiezan y cómo suenan al decirlas en voz alta.",
               "tipo": "texto_largo",
-              "ejemplo": "Mi marca se integra por dos palabras que, leídas y pronunciadas en conjunto, tienen una estructura, un número de sílabas y una terminación distintos a los de las marcas citadas, que se integran por una sola palabra o por un término en otro idioma"
+              "ejemplo": "Mi marca se integra por dos palabras que, leídas y pronunciadas en conjunto, tienen una estructura, un número de sílabas y una terminación distintos a los de las marcas citadas, que se integran por una sola palabra o por un término en otro idioma",
+              "opciones": [],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "signos"
+                ]
+              }
             },
             {
               "id": "diferencias_graficas",
-              "pregunta": "¿Tu marca lleva dibujo, colores o un tipo de letra propio? ¿En qué se ven distintas las marcas?",
-              "ayuda": "Si tu marca es sólo de palabras, dilo: en ese caso explica cómo se ven escritas.",
+              "pregunta": "¿En qué se ven distintas las marcas (dibujo, colores, tipo de letra)?",
+              "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "Mi marca se presenta con una composición visual propia que no reproduce ni imita la presentación de las marcas citadas"
+              "ejemplo": "Mi marca se presenta con una composición visual propia que no reproduce ni imita la presentación de las marcas citadas",
+              "opciones": [],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "signos"
+                ],
+                "tiene_diseno": [
+                  "si"
+                ]
+              }
             },
             {
               "id": "diferencias_conceptuales",
               "pregunta": "¿Qué idea transmite tu marca y qué idea transmiten las otras?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "Mi marca evoca la idea de un producto horneado y dorado, mientras que las marcas citadas no transmiten esa misma idea en su conjunto"
+              "ejemplo": "Mi marca evoca la idea de un producto horneado y dorado, mientras que las marcas citadas no transmiten esa misma idea en su conjunto",
+              "opciones": [],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "signos"
+                ]
+              }
             },
             {
               "id": "naturaleza_finalidad",
               "pregunta": "¿Qué son y para qué sirven tus productos, comparados con los de esas marcas?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "Mis productos son pan y repostería elaborados de forma artesanal para su consumo inmediato, mientras que las marcas citadas amparan productos de distinta naturaleza y finalidad"
+              "ejemplo": "Mis productos son pan y repostería elaborados de forma artesanal para su consumo inmediato, mientras que las marcas citadas amparan productos de distinta naturaleza y finalidad",
+              "opciones": [],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "productos"
+                ]
+              }
             },
             {
               "id": "sustitucion_complementariedad",
               "pregunta": "¿Se puede comprar uno en lugar del otro? ¿Se usan o se compran necesariamente juntos?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "Los productos no se sustituyen entre sí ni son necesariamente complementarios: quien adquiere uno no satisface con él la necesidad que cubre el otro"
+              "ejemplo": "Los productos no se sustituyen entre sí ni son necesariamente complementarios: quien adquiere uno no satisface con él la necesidad que cubre el otro",
+              "opciones": [],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "productos"
+                ]
+              }
             },
             {
               "id": "consumidor_canales",
               "pregunta": "¿Quién compra tus productos, cómo los elige y dónde se venden?",
               "ayuda": "Por ejemplo: público en general en tu tienda, empresas por pedido, tiendas en línea.",
               "tipo": "texto_largo",
-              "ejemplo": "Mis productos se venden al público en mi propio establecimiento, mientras que los de las marcas citadas se comercializan por canales y a destinatarios distintos"
+              "ejemplo": "Mis productos se venden al público en mi propio establecimiento, mientras que los de las marcas citadas se comercializan por canales y a destinatarios distintos",
+              "opciones": [],
+              "si": {
+                "base_argumento": [
+                  "ambos",
+                  "productos"
+                ]
+              }
             }
           ],
           "semaforo": "amarillo",
@@ -577,31 +972,91 @@
               "pagina": 60
             }
           ],
-          "documentos": [
-            "Comprobante de pago de la tarifa por contestar el oficio"
-          ],
-          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], y a efecto de superarlo, limito los productos de la presente solicitud a los siguientes: [[productos_que_conservas]]; por lo que excluyo expresamente: [[productos_excluidos]].\n\nEsta limitación no aumenta el número de productos ni sustituye o cambia los señalados en la solicitud inicial, por lo que no se ubica en ninguno de los supuestos del artículo 227 de la Ley Federal de Protección a la Propiedad Industrial. Con ella desaparece la coincidencia de productos que sustentó el impedimento, por lo que solicito que se tenga por superado y se continúe con el trámite respecto de los productos que se conservan, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "documentos": [],
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], y a efecto de superarlo, limito los productos de la presente solicitud a los siguientes: [[productos_que_conservas]]; por lo que excluyo expresamente: [[productos_excluidos]].\n\nEsta limitación no aumenta el número de productos ni sustituye o cambia los señalados en la solicitud inicial, por lo que no se ubica en ninguno de los supuestos del artículo 227 de la Ley Federal de Protección a la Propiedad Industrial. [[limitacion_basta]] y se continúe con el trámite respecto de los productos que se conservan, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
             {
               "id": "anterioridades_citadas",
               "pregunta": "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "las marcas citadas en el oficio"
+              "ejemplo": "las marcas citadas en el oficio",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "productos_que_conservas",
               "pregunta": "¿Qué productos quieres conservar en tu solicitud?",
               "ayuda": "Sólo productos que ya estaban en tu solicitud. No agregues nuevos.",
               "tipo": "texto_largo",
-              "ejemplo": "pan; bollería; tortillas de harina"
+              "ejemplo": "pan; bollería; tortillas de harina",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "productos_excluidos",
               "pregunta": "¿Qué productos quitas para no chocar con la otra marca?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "pasteles; galletas"
+              "ejemplo": "pasteles; galletas",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "limitacion_solo_quita",
+              "pregunta": "¿Todo lo que conservas ya estaba en tu solicitud, tal cual?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí, sólo quité",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No, agregué o cambié algo",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "Agregaste o cambiaste productos o servicios: eso es un trámite nuevo (art. 227 de la Ley)."
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "limitacion_basta",
+              "pregunta": "Lo que conservas, ¿es distinto de lo que protege la marca citada?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí, ya no coincidimos en nada",
+                  "texto": "Con ella desaparece la coincidencia de productos que sustentó el impedimento, por lo que solicito que se tenga por superado",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "parcial",
+                  "etiqueta": "No del todo, o no estoy seguro",
+                  "texto": "Con ella se reduce la coincidencia de productos que sustentó el impedimento, por lo que solicito que éste se reconsidere",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": "Si todavía coinciden en algo, quitar productos puede no bastar: combínalo con argumentos o con un permiso del dueño, con ayuda de un abogado.",
+                  "impide": null
+                }
+              ],
+              "si": {}
             }
           ],
           "semaforo": "amarillo",
@@ -643,6 +1098,22 @@
             },
             {
               "fuente": "Reg_LFPPI",
+              "articulo": "89",
+              "fraccion": "II",
+              "parrafo": null,
+              "texto": "Las limitaciones o exclusiones expresas sobre ciertos productos o servicios que identifican los signos correspondientes, en su caso;",
+              "pagina": 17
+            },
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "89",
+              "fraccion": "III",
+              "parrafo": null,
+              "texto": "La delimitación de los sectores comerciales o el público consumidor al cual se dirigen los productos o servicios, en su caso",
+              "pagina": 17
+            },
+            {
+              "fuente": "Reg_LFPPI",
               "articulo": "90",
               "fraccion": null,
               "parrafo": null,
@@ -653,21 +1124,81 @@
           "documentos": [
             "Carta de consentimiento firmada por el dueño de cada marca citada, con lo que pide el art. 89 del Reglamento"
           ],
-          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, exhibo el consentimiento expreso y por escrito otorgado por [[titular_anterioridad]], titular de [[anterioridad_consentida]], para la coexistencia de los signos, en términos del penúltimo párrafo del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial y de los artículos 88, 89 y 90 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial. Por lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite.",
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, exhibo el consentimiento expreso y por escrito otorgado por [[titular_anterioridad]], titular de [[anterioridad_consentida]], para la coexistencia de los signos, en términos del penúltimo párrafo del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial y de los artículos 88, 89 y 90 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial. Dicho consentimiento contiene la indicación sobre el origen empresarial de cada uno de los signos y los productos o servicios que identifican, conforme al artículo 89, fracción I, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial. Por lo anterior, solicito que se tenga por superado el impedimento[[consentimiento_cubre]] y se continúe con el trámite.",
           "huecos": [
             {
               "id": "titular_anterioridad",
               "pregunta": "¿Quién es el dueño de la otra marca que firmó el permiso?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "Comercializadora Ficticia, S.A. de C.V."
+              "ejemplo": "Comercializadora Ficticia, S.A. de C.V.",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "anterioridad_consentida",
               "pregunta": "¿Qué marca o registro cubre ese permiso?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "el registro citado en el oficio"
+              "ejemplo": "el registro citado en el oficio",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "consentimiento_completo",
+              "pregunta": "¿La carta ya está firmada y dice a qué empresa o persona pertenece cada marca y qué productos o servicios protege?",
+              "ayuda": "Si aplica, también debe decir qué productos quedan excluidos y a qué público o sector se dirige cada marca (art. 89, fracciones II y III, del Reglamento).",
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "La carta debe estar firmada e indicar el origen empresarial de cada marca y sus productos o servicios (art. 89, fracción I, del Reglamento)."
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "consentimiento_cubre",
+              "pregunta": "¿Ese permiso cubre todas las marcas que te citaron?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí, todas",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No, falta alguna",
+                  "texto": " respecto de dicha anterioridad",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "Falta responder por las demás marcas citadas: sin eso, el impedimento sigue en pie para ellas."
+                }
+              ],
+              "si": {}
             }
           ],
           "semaforo": "amarillo",
@@ -698,26 +1229,103 @@
               "parrafo": null,
               "texto": "La suspensión se ordenará de oficio o se solicitará a petición de cualquiera de las partes en el procedimiento de declaración administrativa correspondiente, dentro del plazo de dos meses o el adicional previstos en los artículos 225 y 226 de esta Ley.",
               "pagina": 61
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "228",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "En caso de que los procedimientos sean iniciados a petición de parte, la persona solicitante deberá manifestarlo por escrito en el expediente de registro de marca en la cual solicita la suspensión.",
+              "pagina": 61
             }
           ],
           "documentos": [
             "Copia del escrito con el que iniciaste la acción contra la otra marca"
           ],
-          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, y con fundamento en el artículo 228, fracción I, de la Ley Federal de Protección a la Propiedad Industrial, solicito la suspensión del trámite de la presente solicitud, en virtud de que promoví [[accion_promovida]] en contra de [[anterioridad_atacada]].",
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, y con fundamento en el artículo 228, fracción I, de la Ley Federal de Protección a la Propiedad Industrial, solicito la suspensión del trámite de la presente solicitud, en virtud de que promoví solicitud de declaración administrativa de [[tipo_accion]], con número de expediente o folio [[expediente_accion]], en contra de [[anterioridad_atacada]]. Lo anterior se manifiesta por escrito en este expediente para los efectos del artículo 228, fracción I, de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
             {
-              "id": "accion_promovida",
-              "pregunta": "¿Qué acción iniciaste contra la otra marca y con qué número?",
+              "id": "tipo_accion",
+              "pregunta": "¿Qué pediste al IMPI contra la otra marca?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "caducidad",
+              "opciones": [
+                {
+                  "valor": "caducidad",
+                  "etiqueta": "Caducidad (por ejemplo, porque no la usan)",
+                  "texto": "caducidad",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "nulidad",
+                  "etiqueta": "Nulidad (porque se otorgó mal)",
+                  "texto": "nulidad",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "cancelacion",
+                  "etiqueta": "Cancelación",
+                  "texto": "cancelación",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "accion_presentada",
+              "pregunta": "¿Ya presentaste esa solicitud y la otra marca ya está registrada?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "La suspensión procede cuando ya presentaste la nulidad, caducidad o cancelación contra una marca registrada (art. 228, fracción I, de la Ley)."
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "expediente_accion",
+              "pregunta": "¿Qué número de expediente o folio le dieron?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "solicitud de declaración administrativa de caducidad, expediente ficticio 0000/2026"
+              "ejemplo": "0000/2026 (ficticio)",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "anterioridad_atacada",
               "pregunta": "¿Contra qué registro la iniciaste?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "el registro citado en el oficio"
+              "ejemplo": "el registro citado en el oficio",
+              "opciones": [],
+              "si": {}
             }
           ],
           "semaforo": "rojo",
@@ -869,7 +1477,9 @@
               "pregunta": "¿Qué hace única a tu marca, más allá de decir qué vendes?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "la marca combina palabras de manera evocativa y no indica directamente la especie, calidad ni composición de los productos, por lo que el consumidor requiere un esfuerzo de imaginación para relacionarla con ellos"
+              "ejemplo": "la marca combina palabras de manera evocativa y no indica directamente la especie, calidad ni composición de los productos, por lo que el consumidor requiere un esfuerzo de imaginación para relacionarla con ellos",
+              "opciones": [],
+              "si": {}
             }
           ],
           "semaforo": "amarillo",
@@ -942,6 +1552,14 @@
               "pagina": 17
             },
             {
+              "fuente": "Reg_LFPPI",
+              "articulo": "87",
+              "fraccion": "IV",
+              "parrafo": null,
+              "texto": "Los demás que estime pertinentes.",
+              "pagina": 17
+            },
+            {
               "fuente": "LFPPI",
               "articulo": "333",
               "fraccion": null,
@@ -953,21 +1571,90 @@
           "documentos": [
             "Pruebas del uso de tu marca: publicidad de los últimos tres años, métricas de difusión en internet, facturas de venta y, si los tienes, estudios o encuestas (art. 87 del Reglamento)"
           ],
-          "plantilla": "En atención al impedimento legal citado por ese H. Instituto con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto bajo protesta de decir verdad que resulta aplicable el supuesto de excepción previsto en el antepenúltimo párrafo del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial, en correlación con los artículos 86 y 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial.\n\nDerivado del uso constante, prolongado y exclusivo que he efectuado del signo en el comercio dentro del territorio nacional durante [[tiempo_uso]], conforme a las prácticas comerciales del sector, la marca ha adquirido carácter distintivo (secondary meaning). El público consumidor no percibe el signo como una mera indicación descriptiva, sino que identifica directamente los productos y los asocia de manera inequívoca con su origen empresarial.\n\nPara acreditar ambos extremos del artículo 86 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, exhibo, conforme al artículo 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial y al artículo 333 de la Ley Federal de Protección a la Propiedad Industrial, las siguientes pruebas: [[pruebas_uso]].",
+          "plantilla": "En atención al impedimento legal citado por ese H. Instituto con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto bajo protesta de decir verdad que resulta aplicable el supuesto de excepción previsto en el antepenúltimo párrafo del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial, en correlación con los artículos 86 y 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial.\n\n{{si distintividad_senalada=si}}El carácter distintivo adquirido se señaló expresamente en la solicitud de registro, en términos del artículo 105, fracción IV, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial.\n\nDerivado del uso constante, prolongado y exclusivo que he efectuado del signo en el comercio dentro del territorio nacional durante [[tiempo_uso]], conforme a las prácticas comerciales del sector, la marca ha adquirido carácter distintivo (secondary meaning). El público consumidor no percibe el signo como una mera indicación descriptiva, sino que identifica directamente los productos y los asocia de manera inequívoca con su origen empresarial.\n\nPara acreditar ambos extremos del artículo 86 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, exhibo, conforme al artículo 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial y al artículo 333, párrafo segundo, de la Ley Federal de Protección a la Propiedad Industrial, las siguientes pruebas: [[pruebas_uso]].",
           "huecos": [
             {
               "id": "tiempo_uso",
               "pregunta": "¿Desde hace cuánto usas tu marca en México? (por ejemplo: más de cinco años)",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "más de cinco años"
+              "ejemplo": "más de cinco años",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "pruebas_uso",
               "pregunta": "¿Qué pruebas tienes de que la gente reconoce tu marca?",
               "ayuda": "Publicidad de los últimos tres años, métricas en redes o buscadores, facturas (CFDI) donde aparezca la marca y, si las tienes, encuestas o estudios de mercado.",
               "tipo": "texto_largo",
-              "ejemplo": "(i) pautas e inversión en publicidad impresa y redes sociales en México durante los últimos tres años; (ii) métricas de difusión y posicionamiento indexado en plataformas digitales en territorio nacional, y (iii) muestreo representativo de facturas de venta (CFDI) emitidas de forma continua durante los últimos cinco años, donde consta expresamente la marca aplicada a los productos solicitados"
+              "ejemplo": "(i) pautas e inversión en publicidad impresa y redes sociales en México durante los últimos tres años; (ii) métricas de difusión y posicionamiento indexado en plataformas digitales en territorio nacional, y (iii) muestreo representativo de facturas de venta (CFDI) emitidas de forma continua durante los últimos cinco años, donde consta expresamente la marca aplicada a los productos solicitados",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "uso_exclusivo",
+              "pregunta": "¿Sólo tú (o quien tiene tu permiso) ha usado esa marca en México para esos productos o servicios?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "El escrito afirma un uso exclusivo porque la ley pide acreditarlo (art. 86, fracción I, del Reglamento). Si otros también la usan, revisa esta opción con un abogado."
+                }
+              ],
+              "si": {}
+            },
+            {
+              "id": "distintividad_senalada",
+              "pregunta": "¿En tu solicitud dijiste que tu marca ya era reconocida por su uso?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí, lo señalé",
+                  "texto": "",
+                  "fundamento": [
+                    {
+                      "fuente": "Reg_LFPPI",
+                      "articulo": "105",
+                      "fraccion": "IV",
+                      "parrafo": null,
+                      "texto": "En caso de que la marca solicitada haya adquirido un carácter distintivo derivado del uso en el comercio en México, deberá señalarlo expresamente en la solicitud, acompañando las pruebas que lo acrediten;",
+                      "pagina": 19
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No, o no me acuerdo",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": "El Reglamento pide decir desde la solicitud que la marca ya era reconocida por su uso, con pruebas (art. 105, fracción IV, del Reglamento). Todavía puedes argumentarlo, pero el IMPI podría objetarlo: revísalo con un abogado.",
+                  "impide": null
+                }
+              ],
+              "si": {}
             }
           ],
           "semaforo": "amarillo",
@@ -1126,7 +1813,9 @@
               "pregunta": "Escribe (o pide a tu abogado) los argumentos de tu respuesta.",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "(argumentos preparados con asesoría)"
+              "ejemplo": "(argumentos preparados con asesoría)",
+              "opciones": [],
+              "si": {}
             }
           ],
           "semaforo": null,
@@ -1141,7 +1830,7 @@
     {
       "id": "oposicion",
       "nombre_claro": "Otra persona se opuso a que registres tu marca",
-      "nombre_tecnico": "Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley)",
+      "nombre_tecnico": "Oposición a la solicitud de registro (arts. 222, 224 y 225 de la Ley)",
       "momento": "Durante el mes siguiente a la publicación de tu solicitud en la Gaceta; se te comunica con el examen.",
       "que_te_piden": "Alguien presentó una oposición contra tu solicitud. Puedes responder sus argumentos y presentar pruebas. La oposición no decide sola: el IMPI hace su propio examen.",
       "pide_respuesta": true,
@@ -1169,6 +1858,14 @@
           "parrafo": "tercero",
           "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
           "pagina": 60
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "116",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Si la marca no es registrable, existe algún impedimento legal o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante, para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 21
         }
       ],
       "sin_fundamento_localizado": [],
@@ -1256,40 +1953,88 @@
               "fuente": "LFPPI",
               "articulo": "222",
               "fraccion": null,
-              "parrafo": null,
+              "parrafo": "segundo",
               "texto": "Para el trámite de la oposición se admitirán toda clase de pruebas con excepción de la confesional y testimonial",
               "pagina": 60
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "230",
+              "fraccion": null,
+              "parrafo": "tercero",
+              "texto": "El Instituto dictará la resolución que corresponda a las oposiciones recibidas, expresando los motivos y fundamentos legales de su resolución.",
+              "pagina": 62
             }
           ],
           "documentos": [],
-          "plantilla": "En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente solicitud, con fundamento en los artículos 221, 224 y 225 de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\nAsimismo, con fundamento en el artículo 222 de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las pruebas que se relacionan en el capítulo respectivo.",
+          "plantilla": "En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente solicitud, con fundamento en el artículo 225, párrafo tercero, de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 116, párrafo segundo, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\nLa oposición no prejuzga sobre el resultado del examen de fondo que corresponde a ese Instituto, en términos del artículo 224 de la Ley Federal de Protección a la Propiedad Industrial.\n\nAsimismo, con fundamento en los artículos 222, párrafo segundo, y 225, párrafo tercero, de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las pruebas que se relacionan en el capítulo respectivo.",
           "huecos": [
             {
               "id": "nombre_oponente",
               "pregunta": "¿Quién presentó la oposición?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "Persona Oponente Ficticia"
+              "ejemplo": "Persona Oponente Ficticia",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "argumentos_oposicion",
               "pregunta": "¿Qué respondes a sus argumentos?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "(argumentos preparados con asesoría)"
+              "ejemplo": "(argumentos preparados con asesoría)",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "tiene_pruebas_oposicion",
+              "pregunta": "¿Vas a entregar pruebas propias?",
+              "ayuda": "No se admiten testimonios ni confesiones, salvo que estén en un documento (art. 222 de la Ley).",
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [
+                    "Las pruebas que ofreces contra la oposición"
+                  ],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No, sólo lo que ya está en el expediente",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {}
             },
             {
               "id": "pruebas_oposicion",
               "pregunta": "¿Qué pruebas ofreces?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "(pruebas documentales)"
+              "ejemplo": "las pruebas documentales preparadas con asesoría",
+              "opciones": [],
+              "si": {
+                "tiene_pruebas_oposicion": [
+                  "si"
+                ]
+              }
             }
           ],
           "semaforo": null,
           "regla_semaforo": null,
           "pruebas": [
-            "[[pruebas_oposicion]]",
+            "{{si tiene_pruebas_oposicion=si}}DOCUMENTALES. Consistentes en [[pruebas_oposicion]], que se acompañan al presente.",
             "DOCUMENTAL PÚBLICA. Consistente en las constancias que integran el expediente citado al rubro, incluidas la solicitud y la representación del signo solicitado.",
             "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto favorezca mis intereses.",
             "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."
@@ -1402,7 +2147,9 @@
               "pregunta": "¿Qué número de referencia o folio trae tu comprobante de pago?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "REF-FICTICIA-000123"
+              "ejemplo": "REF-FICTICIA-000123",
+              "opciones": [],
+              "si": {}
             }
           ],
           "semaforo": null,
@@ -1490,7 +2237,7 @@
           }
         ]
       },
-      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).",
+      "consecuencia": "Si no contestas a tiempo, o contestas sólo una parte, tu solicitud se tiene por abandonada y se desecha de plano (se pierde el trámite).",
       "consecuencia_fundamento": [
         {
           "fuente": "LFPPI",
@@ -1499,11 +2246,17 @@
           "parrafo": "quinto",
           "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
           "pagina": 60
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": null,
+          "parrafo": "penúltimo",
+          "texto": "En caso de no cumplir con el requerimiento dentro del plazo señalado o efectuarlo de manera parcial, la solicitud o promoción será desechada de plano.",
+          "pagina": 4
         }
       ],
-      "documentos": [
-        "Carta poder simple firmada ante dos testigos (o el poder que corresponda)"
-      ],
+      "documentos": [],
       "frases": [
         "acredite su personalidad",
         "acreditar la personalidad",
@@ -1524,30 +2277,125 @@
             {
               "fuente": "LFPPI",
               "articulo": "27",
-              "fraccion": "I",
+              "fraccion": "II",
               "parrafo": null,
-              "texto": "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;",
+              "texto": "deberá contener el nombre y firma de las personas testigos;",
               "pagina": 10
             }
           ],
           "documentos": [
             "Carta poder simple con nombre y firma de dos testigos"
           ],
-          "plantilla": "En atención al requerimiento para acreditar la personalidad de quien actúa en representación de la persona solicitante, con fundamento en el artículo 27, fracción I, de la Ley Federal de Protección a la Propiedad Industrial, exhibo carta poder simple otorgada por [[nombre_mandante]] a favor de [[nombre_representante]], suscrita ante dos personas testigos.",
+          "plantilla": "{{si tipo_mandante=fisica}}En atención al requerimiento para acreditar la personalidad de quien actúa en representación de la persona solicitante, con fundamento en el artículo 27, fracción I, de la Ley Federal de Protección a la Propiedad Industrial, exhibo carta poder simple otorgada por [[nombre_promovente]] a favor de [[nombre_representante]], suscrita ante dos personas testigos.\n\n{{si tipo_mandante=moral}}En atención al requerimiento para acreditar la personalidad de quien actúa en representación de la persona solicitante, con fundamento en el artículo 27, fracción II, de la Ley Federal de Protección a la Propiedad Industrial, exhibo carta poder simple otorgada por [[nombre_promovente]], por conducto de [[otorgante_poder]], a favor de [[nombre_representante]], suscrita ante dos personas testigos, en la que se manifiesta que quien la otorga cuenta con facultades para ello y se cita el instrumento en el que constan: [[instrumento_facultades]].",
           "huecos": [
             {
-              "id": "nombre_mandante",
-              "pregunta": "¿Quién da el poder (el solicitante)?",
+              "id": "tipo_mandante",
+              "pregunta": "¿Quién solicitó la marca?",
               "ayuda": null,
-              "tipo": "texto",
-              "ejemplo": "Rosa María Treviño Alcántara"
+              "tipo": "opcion",
+              "ejemplo": "fisica",
+              "opciones": [
+                {
+                  "valor": "fisica",
+                  "etiqueta": "Una persona",
+                  "texto": "",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "27",
+                      "fraccion": "I",
+                      "parrafo": null,
+                      "texto": "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;",
+                      "pagina": 10
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "moral",
+                  "etiqueta": "Una empresa u otra persona moral",
+                  "texto": "",
+                  "fundamento": [
+                    {
+                      "fuente": "LFPPI",
+                      "articulo": "27",
+                      "fraccion": "II",
+                      "parrafo": null,
+                      "texto": "En este caso, en la carta poder deberá manifestarse que quien la otorga cuenta con facultades para ello y citarse el instrumento en el que consten dichas facultades.",
+                      "pagina": 10
+                    }
+                  ],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                }
+              ],
+              "si": {}
             },
             {
               "id": "nombre_representante",
-              "pregunta": "¿Quién recibe el poder (tu representante)?",
+              "pregunta": "¿Quién recibe el poder (el representante)?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "Persona Representante Ficticia"
+              "ejemplo": "Persona Representante Ficticia",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "otorgante_poder",
+              "pregunta": "¿Quién firma la carta poder a nombre de la empresa?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "Persona Administradora Ficticia",
+              "opciones": [],
+              "si": {
+                "tipo_mandante": [
+                  "moral"
+                ]
+              }
+            },
+            {
+              "id": "instrumento_facultades",
+              "pregunta": "¿En qué escritura constan sus facultades?",
+              "ayuda": "La carta poder también debe citarla (art. 27, fracción II, de la Ley).",
+              "tipo": "texto",
+              "ejemplo": "la escritura pública ficticia número 000, otorgada ante la Notaría 00 de Ciudad Ejemplo",
+              "opciones": [],
+              "si": {
+                "tipo_mandante": [
+                  "moral"
+                ]
+              }
+            },
+            {
+              "id": "poder_firmado",
+              "pregunta": "¿La carta poder ya está firmada, con nombre y firma de dos testigos?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "Falta la carta poder con nombre y firma de dos testigos (art. 27 de la Ley)."
+                }
+              ],
+              "si": {}
             }
           ],
           "semaforo": null,
@@ -1589,6 +2437,14 @@
           "fraccion": "I",
           "parrafo": null,
           "texto": "Señalar el país de origen, el número de la solicitud de registro y la fecha de presentación de la solicitud en el país de origen, cuya fecha de presentación se reclame como fecha de prioridad",
+          "pagina": 20
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "111",
+          "fraccion": "II",
+          "parrafo": null,
+          "texto": "Exhibir el comprobante de pago de la tarifa correspondiente.",
           "pagina": 20
         },
         {
@@ -1681,28 +2537,62 @@
             }
           ],
           "documentos": [],
-          "plantilla": "En atención al requerimiento relativo a la prioridad reclamada, con fundamento en los artículos 218 y 219 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 111 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, señalo como país de origen [[pais_prioridad]], como número de la solicitud [[numero_prioridad]] y como fecha de presentación en el país de origen [[fecha_prioridad]].",
+          "plantilla": "En atención al requerimiento relativo a la prioridad reclamada, con fundamento en los artículos 218 y 219 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 111 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, señalo como país de origen [[pais_prioridad]], como número de la solicitud [[numero_prioridad]] y como fecha de presentación en el país de origen [[fecha_prioridad]]. Dicha prioridad se reclamó al solicitar el registro, en términos del artículo 219, fracción I, de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
             {
               "id": "pais_prioridad",
               "pregunta": "¿En qué país presentaste primero?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "País Ejemplo"
+              "ejemplo": "País Ejemplo",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "numero_prioridad",
               "pregunta": "¿Qué número tenía esa solicitud?",
               "ayuda": null,
               "tipo": "texto",
-              "ejemplo": "EX-000000"
+              "ejemplo": "EX-000000",
+              "opciones": [],
+              "si": {}
             },
             {
               "id": "fecha_prioridad",
               "pregunta": "¿Qué día la presentaste? (escríbela como 5 de marzo de 2026)",
               "ayuda": null,
               "tipo": "fecha",
-              "ejemplo": "5 de marzo de 2026"
+              "ejemplo": "5 de marzo de 2026",
+              "opciones": [],
+              "si": {}
+            },
+            {
+              "id": "prioridad_reclamada",
+              "pregunta": "¿Pediste esa prioridad desde que presentaste tu solicitud en México?",
+              "ayuda": null,
+              "tipo": "opcion",
+              "ejemplo": "si",
+              "opciones": [
+                {
+                  "valor": "si",
+                  "etiqueta": "Sí",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": null
+                },
+                {
+                  "valor": "no",
+                  "etiqueta": "No",
+                  "texto": "",
+                  "fundamento": [],
+                  "documentos": [],
+                  "alerta": null,
+                  "impide": "La prioridad se reclama al solicitar el registro (art. 219, fracción I, de la Ley y art. 111 del Reglamento). Si no la pediste entonces, consulta a un abogado."
+                }
+              ],
+              "si": {}
             }
           ],
           "semaforo": null,
@@ -1803,7 +2693,9 @@
               "pregunta": "¿Qué argumentos finales quieres que el IMPI tome en cuenta?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "(resumen de argumentos)"
+              "ejemplo": "(resumen de argumentos)",
+              "opciones": [],
+              "si": {}
             }
           ],
           "semaforo": null,
