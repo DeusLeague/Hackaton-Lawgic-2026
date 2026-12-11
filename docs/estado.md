@@ -46,6 +46,16 @@ Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Dani
 - Nota: por avanzar sin bloquearme, las Fases 3 y 4 ya usan el catálogo sin validar; las correcciones se aplican en
   scripts/construir_catalogo.py y los tests vuelven a correr.
 
+## Prueba contra oficios reales (sólo local, nada entra al repo)
+- 11:46 · Daniel compartió 7 oficios reales del IMPI y 2 escritos de oposición. Se corrió el lector sobre ellos en local.
+  Antes: expediente y marca no se leían, los pedidos en infinitivo tras "se le requiere:" se perdían y el párrafo
+  estándar de pago se confundía con "falta de pago". Después: los 9 se clasifican bien (requisitos de forma,
+  anterioridad, alegatos, oposición; marcas de certificación → "no reconocido", correcto porque están fuera de alcance).
+- Cambios: bloques "se le requiere:" (cada pedido numerado es una unidad), "Expediente (de marca)", "SIGNO DISTINTIVO",
+  código de barras como número de oficio, anterioridades "EL REGISTRO DE MARCA N NOMBRE", aviso de pago de tarifa con la
+  contestación (va al escrito y a los anexos), y detección del escrito de oposición de un tercero (rojo + abogado).
+- Pendiente de validar: frases nuevas de forma_datos_solicitud (traducción) y alegatos; frases de falta_pago más estrictas.
+
 ## Bloqueos
 - 11:00 — La carpeta de trabajo no traía fuentes/LFPPI.pdf. 11:22 — Daniel indicó su carpeta del proyecto; trae además
   README, archivos de planeación y casos/real. No se usó nada de ahí salvo LFPPI.pdf. Pendiente su decisión.
