@@ -1,0 +1,1984 @@
+{
+  "version": "1.0",
+  "estado_validacion": "pendiente de validar por Daniel",
+  "requerimientos": [
+    {
+      "id": "forma_productos_servicios",
+      "nombre_claro": "Te pidieron aclarar qué productos o servicios cubre tu marca",
+      "nombre_tecnico": "Requerimiento de forma: precisión de productos o servicios",
+      "momento": "Examen de forma, después del mes de publicación de la solicitud.",
+      "que_te_piden": "Te pidieron corregir datos (requerimiento de forma). Algunos productos o servicios de tu solicitud son muy generales. Debes nombrarlos de forma concreta, como en la lista oficial de Niza.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "115",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "consistirá en un examen de forma de la solicitud, en donde el Instituto analizará si ésta y la documentación exhibida cumplen con los requisitos legales y reglamentarios.",
+          "pagina": 20
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "176",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Las marcas se registrarán en relación con productos o servicios específicos determinados conforme a la clasificación y reglas que establezca el Reglamento de esta Ley.",
+          "pagina": 51
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "108",
+          "fraccion": "I",
+          "parrafo": null,
+          "texto": "Indicar los productos o servicios específicos pertenecientes a una misma clase",
+          "pagina": 20
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "108",
+          "fraccion": "II",
+          "parrafo": null,
+          "texto": "Referirse a los productos o servicios con los nombres o denominaciones con que aparecen en la Lista Alfabética de la Clasificación Internacional Vigente, en la Lista Complementaria de Productos y Servicios publicadas en la Gaceta o utilizar descripciones análogas a las indicadas en la Lista Alfabética.",
+          "pagina": 20
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        }
+      ],
+      "documentos": [
+        "Ninguno adicional: basta tu escrito con la lista corregida"
+      ],
+      "frases": [
+        "productos especificos",
+        "no son especificos",
+        "imprecis",
+        "lista alfabetica",
+        "clasificacion internacional … precis",
+        "terminos vagos",
+        "no permite identificar … productos",
+        "articulo 108 del reglamento",
+        "descripcion de los productos … no"
+      ],
+      "semaforo": {
+        "color": "verde",
+        "regla": "Sólo aclaras o reduces tu lista, sin agregar ni cambiar productos. Si necesitas agregar o cambiar productos, es un nuevo trámite: pide asesoría."
+      },
+      "rutas": [
+        {
+          "id": "precisar_productos",
+          "nombre": "Precisar tus productos o servicios",
+          "explicacion": "Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar o quitar. Si agregas o cambias productos, el IMPI lo trata como un trámite nuevo.",
+          "fundamento": [
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "108",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "Indicar los productos o servicios específicos pertenecientes a una misma clase",
+              "pagina": 20
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "227",
+              "fraccion": null,
+              "parrafo": "primero",
+              "texto": "Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.",
+              "pagina": 61
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En atención al requerimiento formulado respecto de los productos señalados en la solicitud, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 108 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, preciso que los productos para los que solicito el registro son los siguientes: [[descripcion_correcta_productos]].\n\nManifiesto que esta precisión no aumenta el número de productos ni sustituye los señalados en la solicitud inicial, por lo que no implica un nuevo trámite en términos del artículo 227 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "huecos": [
+            {
+              "id": "descripcion_correcta_productos",
+              "pregunta": "Escribe tus productos con nombres concretos, separados por punto y coma.",
+              "ayuda": "Usa los nombres de la lista de Niza (por ejemplo: pan, pasteles, galletas). No agregues productos nuevos.",
+              "tipo": "texto_largo",
+              "ejemplo": "pan; pasteles; galletas; bollería; tortillas de harina"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": true,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "forma_datos_solicitud",
+      "nombre_claro": "Te pidieron corregir o completar un dato de tu solicitud",
+      "nombre_tecnico": "Requerimiento de forma: datos o documentos de la solicitud",
+      "momento": "Examen de forma, después del mes de publicación de la solicitud.",
+      "que_te_piden": "Te pidieron corregir datos (requerimiento de forma). A tu solicitud le falta un dato o un documento, o alguno está mal. Debes darlo o corregirlo.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "115",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "consistirá en un examen de forma de la solicitud, en donde el Instituto analizará si ésta y la documentación exhibida cumplen con los requisitos legales y reglamentarios.",
+          "pagina": 20
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": null,
+          "parrafo": "penúltimo",
+          "texto": "Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.",
+          "pagina": 4
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "214",
+          "fraccion": "VII",
+          "parrafo": null,
+          "texto": "La ubicación de uno o más establecimientos o negociaciones relacionados con la marca, siempre y cuando, se haya señalado fecha de primer uso;",
+          "pagina": 58
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        }
+      ],
+      "documentos": [
+        "El documento o dato que te pidan en el oficio"
+      ],
+      "frases": [
+        "ubicacion del establecimiento",
+        "domicilio del establecimiento",
+        "fecha de primer uso",
+        "caracteres estandar",
+        "representacion del signo … legible",
+        "datos de la persona solicitante",
+        "traduccion del signo",
+        "transliteracion"
+      ],
+      "semaforo": {
+        "color": "verde",
+        "regla": "Es un dato que tú conoces o un documento que tú tienes."
+      },
+      "rutas": [
+        {
+          "id": "subsanar_dato",
+          "nombre": "Dar o corregir el dato que te piden",
+          "explicacion": "Escribe el dato correcto, tal como te lo piden. Si te piden un documento, anéxalo.",
+          "fundamento": [
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "11",
+              "fraccion": null,
+              "parrafo": "penúltimo",
+              "texto": "Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.",
+              "pagina": 4
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En atención al requerimiento de forma contenido en el oficio que se contesta, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 11 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, subsano la omisión señalada en los siguientes términos: [[dato_corregido]].",
+          "huecos": [
+            {
+              "id": "dato_corregido",
+              "pregunta": "Escribe el dato correcto que te piden.",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "la ubicación del establecimiento relacionado con la marca es Calle Ficticia 123, Col. Centro, C.P. 00000, Ciudad Ejemplo, Estado Ejemplo"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": true,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "anterioridad_173_xviii",
+      "nombre_claro": "Tu marca se parece a otra que ya está registrada o en trámite",
+      "nombre_tecnico": "Impedimento relativo: anterioridad (art. 173, fracción XVIII, de la Ley)",
+      "momento": "Examen de fondo, después del examen de forma.",
+      "que_te_piden": "El IMPI encontró marcas parecidas a la tuya (anterioridades). Dice que pueden confundir a la gente. Puedes explicar por qué no se confunden o presentar un permiso del dueño.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "173",
+          "fraccion": "XVIII",
+          "parrafo": null,
+          "texto": "Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.",
+          "pagina": 49
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "116",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Si la marca no es registrable, existe algún impedimento legal o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante, para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 21
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite). Si contestas y el IMPI no te da la razón, puede negar el registro.",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "230",
+          "fraccion": null,
+          "parrafo": "segundo",
+          "texto": "En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.",
+          "pagina": 62
+        }
+      ],
+      "documentos": [],
+      "frases": [
+        "fraccion xviii",
+        "anterioridad",
+        "semejanza en grado de confusion",
+        "previamente registrad",
+        "riesgo de confusion … marca"
+      ],
+      "semaforo": {
+        "color": "amarillo",
+        "regla": "Hay marcas de otras personas en juego. Conviene asesoría para argumentar o negociar un permiso."
+      },
+      "rutas": [
+        {
+          "id": "argumentar_no_confusion",
+          "nombre": "Explicar por qué tu marca no se confunde",
+          "explicacion": "Explicas en qué se distingue tu marca: cómo se ve, cómo suena, qué significa y a qué productos se aplica.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "173",
+              "fraccion": "XVIII",
+              "parrafo": null,
+              "texto": "Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.",
+              "pagina": 49
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "225",
+              "fraccion": null,
+              "parrafo": "tercero",
+              "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+              "pagina": 60
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que la marca que solicito no es idéntica ni semejante en grado de confusión a dichas marcas, por las razones siguientes:\n\nEn cuanto a los signos: [[diferencias_signos]].\n\nEn cuanto a los productos o servicios: [[diferencias_productos]].\n\nPor lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "huecos": [
+            {
+              "id": "anterioridades_citadas",
+              "pregunta": "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "las marcas citadas en el oficio"
+            },
+            {
+              "id": "diferencias_signos",
+              "pregunta": "¿En qué se ve, suena o significa distinto tu marca?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "mi marca se compone de dos palabras que, en conjunto, se leen y pronuncian de forma distinta y evocan una idea diferente a la de las marcas citadas"
+            },
+            {
+              "id": "diferencias_productos",
+              "pregunta": "¿En qué son distintos tus productos y los de esas marcas?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "mis productos son pan y repostería que vendo en mi propio establecimiento, mientras que las marcas citadas amparan productos de otra naturaleza y canal de venta"
+            }
+          ],
+          "semaforo": "amarillo",
+          "regla_semaforo": "Argumentar la confusión es técnico: conviene asesoría."
+        },
+        {
+          "id": "consentimiento",
+          "nombre": "Presentar un permiso por escrito del dueño de la otra marca",
+          "explicacion": "Si el dueño de la otra marca acepta que convivan, firma una carta (consentimiento). Tú la anexas a tu respuesta.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "173",
+              "fraccion": null,
+              "parrafo": "penúltimo",
+              "texto": "Lo dispuesto por las fracciones XVIII, XIX y XX del presente artículo no resultará aplicable respecto a las marcas semejantes en grado de confusión o idénticas para productos o servicios similares, cuando se exhiba el consentimiento expreso y por escrito, en términos del Reglamento de esta Ley.",
+              "pagina": 50
+            },
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "88",
+              "fraccion": null,
+              "parrafo": null,
+              "texto": "se aceptará el consentimiento expreso y por escrito de la persona titular del expediente en trámite previo o el registro marcario, relacionado con la coexistencia de signos distintivos",
+              "pagina": 17
+            },
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "89",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "La indicación sobre el origen empresarial de cada uno de los signos distintivos y los productos o servicios que los identifican, objeto del consentimiento;",
+              "pagina": 17
+            },
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "90",
+              "fraccion": null,
+              "parrafo": null,
+              "texto": "la persona solicitante podrá exhibir el consentimiento de manera voluntaria, al momento de presentar la solicitud o, en su caso, al dar respuesta a un requerimiento del Instituto, si como resultado del examen de la solicitud se desprende la existencia de una anterioridad o un impedimento al registro.",
+              "pagina": 17
+            }
+          ],
+          "documentos": [
+            "Carta de consentimiento firmada por el dueño de cada marca citada, con lo que pide el art. 89 del Reglamento"
+          ],
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, exhibo el consentimiento expreso y por escrito otorgado por [[titular_anterioridad]], titular de [[anterioridad_consentida]], para la coexistencia de los signos, en términos del penúltimo párrafo del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial y de los artículos 88, 89 y 90 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial. Por lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite.",
+          "huecos": [
+            {
+              "id": "titular_anterioridad",
+              "pregunta": "¿Quién es el dueño de la otra marca que firmó el permiso?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "Comercializadora Ficticia, S.A. de C.V."
+            },
+            {
+              "id": "anterioridad_consentida",
+              "pregunta": "¿Qué marca o registro cubre ese permiso?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "el registro citado en el oficio"
+            }
+          ],
+          "semaforo": "amarillo",
+          "regla_semaforo": "La carta debe cumplir el art. 89 del Reglamento: conviene revisarla."
+        },
+        {
+          "id": "suspension_228",
+          "nombre": "Pedir que se pause tu trámite porque demandaste la otra marca",
+          "explicacion": "Si ya iniciaste un juicio ante el IMPI para anular, cancelar o declarar la caducidad de la otra marca, puedes pedir que pausen tu trámite mientras se resuelve.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "228",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "Cuando la solicitud se encuentre en alguno de los impedimentos relativos a la existencia de uno o varios registros o publicaciones de uno o varios nombres comerciales, idénticos o similares en grado de confusión y se presente una solicitud de declaración administrativa de nulidad, caducidad o cancelación sobre la marca o aviso comercial registrado",
+              "pagina": 61
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "228",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "La suspensión se ordenará de oficio o se solicitará a petición de cualquiera de las partes en el procedimiento de declaración administrativa correspondiente, dentro del plazo de dos meses o el adicional previstos en los artículos 225 y 226 de esta Ley.",
+              "pagina": 61
+            }
+          ],
+          "documentos": [
+            "Copia del escrito con el que iniciaste la acción contra la otra marca"
+          ],
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, y con fundamento en el artículo 228, fracción I, de la Ley Federal de Protección a la Propiedad Industrial, solicito la suspensión del trámite de la presente solicitud, en virtud de que promoví [[accion_promovida]] en contra de [[anterioridad_atacada]].",
+          "huecos": [
+            {
+              "id": "accion_promovida",
+              "pregunta": "¿Qué acción iniciaste contra la otra marca y con qué número?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "solicitud de declaración administrativa de caducidad, expediente ficticio 0000/2026"
+            },
+            {
+              "id": "anterioridad_atacada",
+              "pregunta": "¿Contra qué registro la iniciaste?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "el registro citado en el oficio"
+            }
+          ],
+          "semaforo": "rojo",
+          "regla_semaforo": "Implica un litigio ante el IMPI: busca abogado ya."
+        }
+      ],
+      "en_ejemplos": true,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "impedimento_descriptivo_173_iv",
+      "nombre_claro": "El IMPI dice que tu marca sólo describe tu producto",
+      "nombre_tecnico": "Impedimento absoluto: signo descriptivo (art. 173, fracción IV, de la Ley)",
+      "momento": "Examen de fondo, después del examen de forma.",
+      "que_te_piden": "El IMPI dice que tu marca sólo describe lo que vendes (impedimento absoluto). Una marca así no distingue tu negocio. Puedes explicar por qué sí distingue, o probar que la gente ya la reconoce.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "173",
+          "fraccion": "IV",
+          "parrafo": null,
+          "texto": "Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.",
+          "pagina": 47
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "173",
+          "fraccion": "IV",
+          "parrafo": null,
+          "texto": "Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de los productos o servicios;",
+          "pagina": 47
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "116",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Si la marca no es registrable, existe algún impedimento legal o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante, para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 21
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite). Si contestas y el IMPI no te da la razón, puede negar el registro.",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "230",
+          "fraccion": null,
+          "parrafo": "segundo",
+          "texto": "En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.",
+          "pagina": 62
+        }
+      ],
+      "documentos": [],
+      "frases": [
+        "fraccion iv del articulo 173",
+        "articulo 173, fraccion iv",
+        "173 fraccion iv",
+        "descriptiv",
+        "designa la especie",
+        "carece de distintividad … caracteristicas",
+        "indica la calidad"
+      ],
+      "semaforo": {
+        "color": "amarillo",
+        "regla": "Defender que una marca no es descriptiva requiere argumentos y, a veces, pruebas. Conviene asesoría."
+      },
+      "rutas": [
+        {
+          "id": "argumentar_no_descriptiva",
+          "nombre": "Explicar por qué tu marca no sólo describe",
+          "explicacion": "Explicas qué tiene de original tu marca vista completa: palabras inventadas, juegos de palabras, dibujos o colores que no describen el producto.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "173",
+              "fraccion": "IV",
+              "parrafo": null,
+              "texto": "Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.",
+              "pagina": 47
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "225",
+              "fraccion": null,
+              "parrafo": "tercero",
+              "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+              "pagina": 60
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que la marca que solicito, considerada en el conjunto de sus características, no es descriptiva de los productos que pretende distinguir, por las razones siguientes: [[razones_no_descriptiva]].\n\nPor lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "huecos": [
+            {
+              "id": "razones_no_descriptiva",
+              "pregunta": "¿Qué hace única a tu marca, más allá de decir qué vendes?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "la marca combina palabras de manera evocativa y no indica directamente la especie, calidad ni composición de los productos, por lo que el consumidor requiere un esfuerzo de imaginación para relacionarla con ellos"
+            }
+          ],
+          "semaforo": "amarillo",
+          "regla_semaforo": "Argumento técnico: conviene asesoría."
+        },
+        {
+          "id": "distintividad_adquirida",
+          "nombre": "Probar que la gente ya reconoce tu marca por su uso",
+          "explicacion": "Si usas tu marca desde hace años y la gente la identifica contigo, puedes probarlo con publicidad, ventas o encuestas.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "173",
+              "fraccion": null,
+              "parrafo": "antepenúltimo",
+              "texto": "Lo dispuesto por las fracciones I, II, III, IV, V y VI del presente artículo no resultará aplicable, cuando derivado del uso que se hubiese hecho en el comercio en los productos o servicios para los cuales se solicita la marca, ésta haya adquirido un carácter distintivo en territorio nacional, de conformidad con lo dispuesto por el Reglamento de esta Ley.",
+              "pagina": 50
+            },
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "86",
+              "fraccion": null,
+              "parrafo": null,
+              "texto": "se entenderá que una marca ha adquirido un carácter distintivo en territorio nacional, cuando se acredite:",
+              "pagina": 16
+            },
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "87",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "La publicidad de los productos o servicios en territorio nacional, durante los últimos tres años;",
+              "pagina": 16
+            }
+          ],
+          "documentos": [
+            "Pruebas del uso de tu marca: publicidad de los últimos tres años, encuestas, presencia en internet (art. 87 del Reglamento)"
+          ],
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que, derivado del uso que he hecho de la marca en el comercio en México durante [[tiempo_uso]], ésta ha adquirido un carácter distintivo en territorio nacional, en términos del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial y de los artículos 86 y 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial. Para acreditarlo, exhibo las siguientes pruebas: [[pruebas_uso]].",
+          "huecos": [
+            {
+              "id": "tiempo_uso",
+              "pregunta": "¿Desde hace cuánto usas tu marca? (por ejemplo: más de cinco años)",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "más de cinco años"
+            },
+            {
+              "id": "pruebas_uso",
+              "pregunta": "¿Qué pruebas tienes de que la gente reconoce tu marca?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "publicidad impresa y en redes sociales de los últimos tres años y facturas de venta"
+            }
+          ],
+          "semaforo": "amarillo",
+          "regla_semaforo": "Requiere pruebas: conviene asesoría."
+        }
+      ],
+      "en_ejemplos": true,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "impedimento_absoluto_otro",
+      "nombre_claro": "El IMPI dice que tu marca no se puede registrar por otra razón de la ley",
+      "nombre_tecnico": "Impedimento absoluto distinto del signo descriptivo (art. 173 de la Ley)",
+      "momento": "Examen de fondo.",
+      "que_te_piden": "El IMPI dice que tu marca cae en una prohibición de la ley (impedimento absoluto). Por ejemplo: es un nombre de uso común, engaña al público o imita un emblema.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "173",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "No serán registrables como marca:",
+          "pagina": 47
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "173",
+          "fraccion": "I",
+          "parrafo": null,
+          "texto": "Los nombres técnicos o de uso común de los productos o servicios que pretenden distinguirse con la marca, así como aquellas palabras, denominaciones, frases, o elementos figurativos que, en el lenguaje corriente o en las prácticas comerciales, se hayan convertido en elementos usuales o genéricos de los mismos;",
+          "pagina": 47
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "173",
+          "fraccion": "XV",
+          "parrafo": null,
+          "texto": "Los signos, frases, elementos de imagen, oraciones, avisos o nombres comerciales, susceptibles de engañar al público o inducir a error.",
+          "pagina": 49
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite). Si contestas y el IMPI no te da la razón, puede negar el registro.",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "230",
+          "fraccion": null,
+          "parrafo": "segundo",
+          "texto": "En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.",
+          "pagina": 62
+        }
+      ],
+      "documentos": [],
+      "frases": [
+        "uso comun",
+        "generic",
+        "enganar al publico",
+        "inducir a error",
+        "mala fe",
+        "fraccion i bis",
+        "fraccion xv del articulo 173",
+        "articulo 173, fraccion xv",
+        "notoriamente conocida",
+        "famosa"
+      ],
+      "semaforo": {
+        "color": "rojo",
+        "regla": "Son prohibiciones difíciles de superar y cada una tiene su propia defensa. Busca abogado ya."
+      },
+      "rutas": [
+        {
+          "id": "manifestar_con_abogado",
+          "nombre": "Contestar con ayuda de un abogado",
+          "explicacion": "Tu abogado redacta los argumentos. Aquí sólo dejamos el escrito listo para completar.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "225",
+              "fraccion": null,
+              "parrafo": "tercero",
+              "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+              "pagina": 60
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En relación con el impedimento señalado en el oficio que se contesta, con fundamento en el artículo 225 de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo siguiente: [[manifestacion_libre]].",
+          "huecos": [
+            {
+              "id": "manifestacion_libre",
+              "pregunta": "Escribe (o pide a tu abogado) los argumentos de tu respuesta.",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "(argumentos preparados con asesoría)"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "oposicion",
+      "nombre_claro": "Otra persona se opuso a que registres tu marca",
+      "nombre_tecnico": "Oposición a la solicitud de registro (arts. 221 a 225 de la Ley)",
+      "momento": "Durante el mes siguiente a la publicación de tu solicitud en la Gaceta; se te comunica con el examen.",
+      "que_te_piden": "Alguien presentó una oposición contra tu solicitud. Puedes responder sus argumentos y presentar pruebas. La oposición no decide sola: el IMPI hace su propio examen.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "221",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "para que cualquier persona que tenga interés, se oponga a la solicitud de registro o publicación por considerar que ésta incurre en los supuestos previstos en los artículos 12 y 173 de esta Ley.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "224",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "La oposición al registro o publicación solicitado no prejuzgará sobre el resultado del examen de fondo que realice el Instituto sobre la solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        }
+      ],
+      "documentos": [],
+      "frases": [
+        "oposicion presentada",
+        "se presento oposicion",
+        "escrito de oposicion",
+        "persona oponente",
+        "se ha recibido oposicion",
+        "promovio oposicion"
+      ],
+      "semaforo": {
+        "color": "rojo",
+        "regla": "Hay otra parte que defiende sus derechos. Busca abogado ya."
+      },
+      "rutas": [
+        {
+          "id": "contestar_oposicion",
+          "nombre": "Responder a la oposición",
+          "explicacion": "Respondes los argumentos de quien se opuso y ofreces tus pruebas.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "225",
+              "fraccion": null,
+              "parrafo": "tercero",
+              "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+              "pagina": 60
+            },
+            {
+              "fuente": "LFPPI",
+              "articulo": "222",
+              "fraccion": null,
+              "parrafo": null,
+              "texto": "Para el trámite de la oposición se admitirán toda clase de pruebas con excepción de la confesional y testimonial",
+              "pagina": 60
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente solicitud, con fundamento en los artículos 221, 224 y 225 de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\nAsimismo, con fundamento en el artículo 222 de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las siguientes pruebas: [[pruebas_oposicion]].",
+          "huecos": [
+            {
+              "id": "nombre_oponente",
+              "pregunta": "¿Quién presentó la oposición?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "Persona Oponente Ficticia"
+            },
+            {
+              "id": "argumentos_oposicion",
+              "pregunta": "¿Qué respondes a sus argumentos?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "(argumentos preparados con asesoría)"
+            },
+            {
+              "id": "pruebas_oposicion",
+              "pregunta": "¿Qué pruebas ofreces?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "(pruebas documentales)"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "falta_pago",
+      "nombre_claro": "Te pidieron el comprobante de pago",
+      "nombre_tecnico": "Requerimiento de pago de tarifa (art. 16 de la Ley; art. 11, fracción VII, del Reglamento)",
+      "momento": "Al recibir tu solicitud o una promoción sin el pago.",
+      "que_te_piden": "Falta el comprobante de pago de la tarifa. Debes presentarlo. Este plazo es muy corto: cinco días hábiles.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "16",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Ante la falta de pago de las tarifas que correspondan el Instituto requerirá a la persona solicitante, por única ocasión, para que exhiba el comprobante respectivo en un plazo de cinco días.",
+          "pagina": 8
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "VII",
+          "parrafo": null,
+          "texto": "el Instituto requerirá a la persona solicitante, por única ocasión, que exhiba los comprobantes de pago respectivos en un plazo de cinco días hábiles, contado a partir del día hábil siguiente al que surta efectos la notificación del acto administrativo en el que se le requiera que exhiba el pago.",
+          "pagina": 3
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": null,
+        "dias_habiles": 5,
+        "desde": "El día hábil siguiente a que surte efectos la notificación.",
+        "admite_adicional": false,
+        "fundamento": [
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "11",
+            "fraccion": "VII",
+            "parrafo": null,
+            "texto": "el Instituto requerirá a la persona solicitante, por única ocasión, que exhiba los comprobantes de pago respectivos en un plazo de cinco días hábiles",
+            "pagina": 3
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "21",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.",
+            "pagina": 9
+          }
+        ],
+        "fundamento_adicional": []
+      },
+      "consecuencia": "Si no lo presentas a tiempo, tu solicitud o tu escrito se desecha (no se tramita).",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "16",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "En caso de no cumplir con el requerimiento dentro del plazo señalado, la solicitud o promoción será desechada de plano.",
+          "pagina": 8
+        }
+      ],
+      "documentos": [
+        "Comprobante de pago de la tarifa vigente del IMPI"
+      ],
+      "frases": [
+        "comprobante de pago",
+        "pago de la tarifa",
+        "falta de pago",
+        "no se acompano el pago"
+      ],
+      "semaforo": {
+        "color": "verde",
+        "regla": "Sólo debes pagar y anexar el comprobante."
+      },
+      "rutas": [
+        {
+          "id": "exhibir_pago",
+          "nombre": "Anexar el comprobante de pago",
+          "explicacion": "Paga la tarifa vigente del IMPI y anexa el comprobante a tu escrito.",
+          "fundamento": [
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "11",
+              "fraccion": "VII",
+              "parrafo": null,
+              "texto": "Presentar el comprobante de pago de la tarifa correspondiente.",
+              "pagina": 3
+            }
+          ],
+          "documentos": [
+            "Comprobante de pago de la tarifa vigente del IMPI"
+          ],
+          "plantilla": "En atención al requerimiento de pago, con fundamento en el artículo 16 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 11, fracción VII, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, exhibo el comprobante de pago de la tarifa correspondiente, con número de referencia [[referencia_pago]].",
+          "huecos": [
+            {
+              "id": "referencia_pago",
+              "pregunta": "¿Qué número de referencia o folio trae tu comprobante de pago?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "REF-FICTICIA-000123"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "personalidad",
+      "nombre_claro": "Te pidieron demostrar que quien firma puede actuar por el solicitante",
+      "nombre_tecnico": "Requerimiento de acreditación de personalidad (art. 27 de la Ley; art. 11, fracción X, del Reglamento)",
+      "momento": "En el examen de forma, si actúas por medio de un representante.",
+      "que_te_piden": "Quien firmó por ti debe probar que te representa (acreditar personalidad). Se hace con una carta poder u otro documento.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "27",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Cuando las solicitudes o promociones se presenten por conducto de la persona representante legal, ésta deberá acreditar su personalidad:",
+          "pagina": 10
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "X",
+          "parrafo": null,
+          "texto": "Presentar los documentos que acrediten el carácter de persona representante legal o apoderada, según corresponda",
+          "pagina": 4
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": null,
+          "parrafo": "penúltimo",
+          "texto": "Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.",
+          "pagina": 4
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        }
+      ],
+      "documentos": [
+        "Carta poder simple firmada ante dos testigos (o el poder que corresponda)"
+      ],
+      "frases": [
+        "acredite su personalidad",
+        "acreditar la personalidad",
+        "acreditamiento de personalidad",
+        "carta poder",
+        "facultades … representante"
+      ],
+      "semaforo": {
+        "color": "verde",
+        "regla": "Es un documento que tú y tu representante pueden firmar."
+      },
+      "rutas": [
+        {
+          "id": "carta_poder",
+          "nombre": "Anexar una carta poder",
+          "explicacion": "Firma una carta poder simple ante dos testigos, a favor de quien te representa, y anéxala.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "27",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;",
+              "pagina": 10
+            }
+          ],
+          "documentos": [
+            "Carta poder simple con nombre y firma de dos testigos"
+          ],
+          "plantilla": "En atención al requerimiento para acreditar la personalidad de quien actúa en representación de la persona solicitante, con fundamento en el artículo 27, fracción I, de la Ley Federal de Protección a la Propiedad Industrial, exhibo carta poder simple otorgada por [[nombre_mandante]] a favor de [[nombre_representante]], suscrita ante dos personas testigos.",
+          "huecos": [
+            {
+              "id": "nombre_mandante",
+              "pregunta": "¿Quién da el poder (el solicitante)?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "Rosa María Treviño Alcántara"
+            },
+            {
+              "id": "nombre_representante",
+              "pregunta": "¿Quién recibe el poder (tu representante)?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "Persona Representante Ficticia"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "prioridad",
+      "nombre_claro": "Te pidieron datos de la solicitud que hiciste antes en otro país",
+      "nombre_tecnico": "Requerimiento sobre la prioridad reclamada (arts. 218 y 219 de la Ley; art. 111 del Reglamento)",
+      "momento": "Examen de forma, si reclamaste prioridad extranjera.",
+      "que_te_piden": "Pediste que se respete la fecha de una solicitud que hiciste antes en otro país (prioridad). Faltan o no cuadran datos de esa solicitud.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "218",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "dentro de los seis meses siguientes de haberlo hecho en otros países, podrá reconocerse como fecha de prioridad la de presentación de la solicitud en que lo fue primero.",
+          "pagina": 59
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "219",
+          "fraccion": "I",
+          "parrafo": null,
+          "texto": "Que al solicitar el registro se reclame la prioridad y se haga constar el país de origen y la fecha de presentación de la solicitud en ese país",
+          "pagina": 59
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "111",
+          "fraccion": "I",
+          "parrafo": null,
+          "texto": "Señalar el país de origen, el número de la solicitud de registro y la fecha de presentación de la solicitud en el país de origen, cuya fecha de presentación se reclame como fecha de prioridad",
+          "pagina": 20
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.",
+          "pagina": 60
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": 2,
+        "dias_habiles": null,
+        "desde": "El día hábil siguiente a que surte efectos la notificación del oficio.",
+        "admite_adicional": true,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "225",
+            "fraccion": null,
+            "parrafo": "cuarto",
+            "texto": "El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.",
+            "pagina": 60
+          }
+        ],
+        "fundamento_adicional": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "primero",
+            "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+            "pagina": 61
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "226",
+            "fraccion": null,
+            "parrafo": "segundo",
+            "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+            "pagina": 61
+          },
+          {
+            "fuente": "Reg_LFPPI",
+            "articulo": "8",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+            "pagina": 2
+          }
+        ]
+      },
+      "consecuencia": "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "225",
+          "fraccion": null,
+          "parrafo": "quinto",
+          "texto": "Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.",
+          "pagina": 60
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "226",
+          "fraccion": null,
+          "parrafo": "tercero",
+          "texto": "La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.",
+          "pagina": 61
+        }
+      ],
+      "documentos": [],
+      "frases": [
+        "prioridad reclamada",
+        "fecha de prioridad",
+        "derecho de prioridad",
+        "pais de origen"
+      ],
+      "semaforo": {
+        "color": "amarillo",
+        "regla": "Involucra plazos de tratados y otra oficina extranjera: conviene asesoría."
+      },
+      "rutas": [
+        {
+          "id": "datos_prioridad",
+          "nombre": "Dar los datos de la solicitud extranjera",
+          "explicacion": "Indica el país, el número y la fecha de tu primera solicitud en el extranjero.",
+          "fundamento": [
+            {
+              "fuente": "Reg_LFPPI",
+              "articulo": "111",
+              "fraccion": "I",
+              "parrafo": null,
+              "texto": "Señalar el país de origen, el número de la solicitud de registro y la fecha de presentación de la solicitud en el país de origen, cuya fecha de presentación se reclame como fecha de prioridad",
+              "pagina": 20
+            }
+          ],
+          "documentos": [],
+          "plantilla": "En atención al requerimiento relativo a la prioridad reclamada, con fundamento en los artículos 218 y 219 de la Ley Federal de Protección a la Propiedad Industrial y en el artículo 111 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, señalo como país de origen [[pais_prioridad]], como número de la solicitud [[numero_prioridad]] y como fecha de presentación en el país de origen [[fecha_prioridad]].",
+          "huecos": [
+            {
+              "id": "pais_prioridad",
+              "pregunta": "¿En qué país presentaste primero?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "País Ejemplo"
+            },
+            {
+              "id": "numero_prioridad",
+              "pregunta": "¿Qué número tenía esa solicitud?",
+              "ayuda": null,
+              "tipo": "texto",
+              "ejemplo": "EX-000000"
+            },
+            {
+              "id": "fecha_prioridad",
+              "pregunta": "¿Qué día la presentaste? (escríbela como 5 de marzo de 2026)",
+              "ayuda": null,
+              "tipo": "fecha",
+              "ejemplo": "5 de marzo de 2026"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "alegatos_229",
+      "nombre_claro": "Puedes dar tus últimos argumentos antes de que el IMPI decida",
+      "nombre_tecnico": "Puesta a disposición para alegatos (art. 229 de la Ley)",
+      "momento": "Al terminar el plazo de dos meses y desahogadas las pruebas, antes de la resolución.",
+      "que_te_piden": "No es obligatorio. El IMPI te avisa que puedes presentar tus argumentos finales (alegatos). El plazo es de cinco días hábiles.",
+      "pide_respuesta": true,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "229",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "las actuaciones se pondrán a disposición de la persona solicitante y de las personas que hubieren presentado oposiciones para que, en su caso, formulen alegatos en un plazo de cinco días, los cuales serán tomados en cuenta por el Instituto.",
+          "pagina": 62
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": {
+        "meses": null,
+        "dias_habiles": 5,
+        "desde": "El día hábil siguiente a que surte efectos la notificación.",
+        "admite_adicional": false,
+        "fundamento": [
+          {
+            "fuente": "LFPPI",
+            "articulo": "229",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "formulen alegatos en un plazo de cinco días",
+            "pagina": 62
+          },
+          {
+            "fuente": "LFPPI",
+            "articulo": "21",
+            "fraccion": null,
+            "parrafo": null,
+            "texto": "En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.",
+            "pagina": 9
+          }
+        ],
+        "fundamento_adicional": []
+      },
+      "consecuencia": "Si no presentas alegatos, el IMPI decide con lo que ya tiene.",
+      "consecuencia_fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "229",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Transcurrido dicho plazo se procederá sin mayor trámite a dictar la resolución que corresponda",
+          "pagina": 62
+        }
+      ],
+      "documentos": [],
+      "frases": [
+        "formule alegatos",
+        "formular alegatos",
+        "periodo de alegatos",
+        "plazo para alegatos"
+      ],
+      "semaforo": {
+        "color": "amarillo",
+        "regla": "Los alegatos resumen tu defensa: conviene asesoría."
+      },
+      "rutas": [
+        {
+          "id": "formular_alegatos",
+          "nombre": "Presentar tus alegatos",
+          "explicacion": "Resume por qué el IMPI debe registrar tu marca.",
+          "fundamento": [
+            {
+              "fuente": "LFPPI",
+              "articulo": "229",
+              "fraccion": null,
+              "parrafo": null,
+              "texto": "formulen alegatos en un plazo de cinco días",
+              "pagina": 62
+            }
+          ],
+          "documentos": [],
+          "plantilla": "Con fundamento en el artículo 229 de la Ley Federal de Protección a la Propiedad Industrial, formulo los siguientes alegatos: [[alegatos]].",
+          "huecos": [
+            {
+              "id": "alegatos",
+              "pregunta": "¿Qué argumentos finales quieres que el IMPI tome en cuenta?",
+              "ayuda": null,
+              "tipo": "texto_largo",
+              "ejemplo": "(resumen de argumentos)"
+            }
+          ],
+          "semaforo": null,
+          "regla_semaforo": null
+        }
+      ],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "aviso_suspension_228",
+      "nombre_claro": "Te avisan que tu trámite quedó en pausa",
+      "nombre_tecnico": "Suspensión del trámite (art. 228 de la Ley)",
+      "momento": "Cuando la marca que te impide registrar está en un juicio de nulidad, caducidad o cancelación.",
+      "que_te_piden": "No te piden nada por ahora. Tu trámite queda en pausa hasta que se resuelva el otro juicio.",
+      "pide_respuesta": false,
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "228",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "El Instituto suspenderá el trámite de una solicitud de registro o publicación, en los siguientes casos:",
+          "pagina": 61
+        }
+      ],
+      "sin_fundamento_localizado": [],
+      "plazo": null,
+      "consecuencia": "Ninguna por ahora. Revisa tu expediente para saber cuándo se reanuda.",
+      "consecuencia_fundamento": [],
+      "documentos": [],
+      "frases": [
+        "se suspende el tramite",
+        "suspension del tramite",
+        "queda suspendid"
+      ],
+      "semaforo": {
+        "color": "amarillo",
+        "regla": "Depende de otro juicio: conviene asesoría para darle seguimiento."
+      },
+      "rutas": [],
+      "en_ejemplos": false,
+      "dudoso": null,
+      "validado": false
+    },
+    {
+      "id": "resultado_examen_figurativo",
+      "nombre_claro": "Te informan cómo clasificaron el dibujo de tu marca",
+      "nombre_tecnico": "Resultado de la clasificación de elementos figurativos",
+      "momento": "Durante el examen, si tu marca tiene diseño.",
+      "que_te_piden": "No te piden nada. Es un aviso informativo sobre cómo se clasificó el diseño de tu marca.",
+      "pide_respuesta": false,
+      "fundamento": [],
+      "sin_fundamento_localizado": [
+        "No localicé en la Ley ni en el Reglamento una disposición sobre este aviso."
+      ],
+      "plazo": null,
+      "consecuencia": "Ninguna.",
+      "consecuencia_fundamento": [],
+      "documentos": [],
+      "frases": [
+        "elementos figurativos … clasificacion",
+        "clasificacion de viena",
+        "codificacion de elementos figurativos"
+      ],
+      "semaforo": {
+        "color": "verde",
+        "regla": "No pide respuesta."
+      },
+      "rutas": [],
+      "en_ejemplos": false,
+      "dudoso": "Sin fundamento localizado en fuentes/.",
+      "validado": false
+    }
+  ],
+  "fundamentos_generales": {
+    "computo_meses": [
+      {
+        "fuente": "LFPPI",
+        "articulo": "21",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Tratándose de términos referidos a meses o años, el cómputo se hará de fecha a fecha, considerando incluso los días inhábiles.",
+        "pagina": 9
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "7",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "se entenderá que el plazo concluye el mismo número de día del mes o año de calendario que corresponda.",
+        "pagina": 2
+      }
+    ],
+    "computo_dias": [
+      {
+        "fuente": "LFPPI",
+        "articulo": "21",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.",
+        "pagina": 9
+      }
+    ],
+    "inicio": [
+      {
+        "fuente": "LFPPI",
+        "articulo": "21",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Los plazos comenzarán a correr a partir del día hábil siguiente al que surta efectos la notificación respectiva.",
+        "pagina": 9
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "28",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Con independencia de la forma en que se practique la notificación, los plazos comenzarán a correr el día hábil siguiente al que ésta surta efectos.",
+        "pagina": 7
+      }
+    ],
+    "ajuste": [
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "7",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Los plazos que se fijen por mes o por año, cuando no exista el mismo número de día en el mes de calendario correspondiente, concluirán el primer día hábil del siguiente mes de calendario.",
+        "pagina": 2
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "7",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Si un plazo fijado en meses o años expira en un día inhábil, ese plazo expirará el primer día hábil siguiente.",
+        "pagina": 2
+      }
+    ],
+    "adicional": [
+      {
+        "fuente": "LFPPI",
+        "articulo": "226",
+        "fraccion": null,
+        "parrafo": "primero",
+        "texto": "La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.",
+        "pagina": 61
+      },
+      {
+        "fuente": "LFPPI",
+        "articulo": "226",
+        "fraccion": null,
+        "parrafo": "segundo",
+        "texto": "El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.",
+        "pagina": 61
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "8",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.",
+        "pagina": 2
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "8",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Los plazos adicionales señalados en el párrafo que antecede serán improrrogables.",
+        "pagina": 2
+      }
+    ],
+    "surtimiento_gaceta": [
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "25",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Las notificaciones efectuadas a través de la Gaceta surtirán efectos en la fecha que en la propia Gaceta lo indique o, en caso de no indicarse, al día hábil siguiente de aquél en que ésta se ponga en circulación",
+        "pagina": 7
+      }
+    ],
+    "surtimiento_electronica": [
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "26",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Las notificaciones efectuadas a través de medios electrónicos surtirán efectos el mismo día en que la persona usuaria se notifique a través del servicio electrónico del Instituto que corresponda.",
+        "pagina": 7
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "26",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "la notificación se tendrá por hecha el día hábil siguiente a los días quince y último de cada mes.",
+        "pagina": 7
+      }
+    ],
+    "surtimiento_personal": [
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "27",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Las notificaciones realizadas por correo certificado con acuse de recibo o servicios de mensajería especializada, así como las efectuadas de manera personal surtirán efectos el día en que éstas se practiquen.",
+        "pagina": 7
+      }
+    ],
+    "inhabiles": [
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "9",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "La persona Titular de la Dirección General del Instituto dará a conocer mediante Acuerdo los días que se considerarán como inhábiles",
+        "pagina": 2
+      }
+    ],
+    "transitorio_2026": [
+      {
+        "fuente": "LFPPI",
+        "articulo": "Segundo transitorio (DOF 03-04-2026)",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "Los asuntos que se encuentren pendientes de resolución a la entrada en vigor del presente Decreto se concluirán conforme a las disposiciones vigentes al momento de su inicio.",
+        "pagina": 116
+      }
+    ],
+    "nuevo_tramite": [
+      {
+        "fuente": "LFPPI",
+        "articulo": "227",
+        "fraccion": null,
+        "parrafo": "primero",
+        "texto": "Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.",
+        "pagina": 61
+      },
+      {
+        "fuente": "Reg_LFPPI",
+        "articulo": "117",
+        "fraccion": null,
+        "parrafo": null,
+        "texto": "se entenderá que la representación de la marca solicitada ha sido modificada y se considerará como un nuevo trámite cuando se modifique la proporción, diseño, color, disposición o adicione cualquier otro elemento que no coincida con el originalmente presentado en la solicitud inicial.",
+        "pagina": 21
+      }
+    ]
+  },
+  "fuera_de_alcance": [
+    {
+      "tema": "Declaración de uso (a los tres años del registro)",
+      "nota": "Obligación posterior al registro. Fuera de alcance hoy.",
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "233",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "La declaración se presentará ante el Instituto durante los tres meses posteriores, contados a partir de que se cumpla el tercer año de haberse otorgado el registro.",
+          "pagina": 63
+        }
+      ]
+    },
+    {
+      "tema": "Renovación del registro (cada diez años)",
+      "nota": "Obligación posterior al registro. Fuera de alcance hoy.",
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "178",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "El registro de marca tendrá una vigencia de diez años contados a partir de la fecha de su otorgamiento y podrá renovarse por períodos de la misma duración.",
+          "pagina": 52
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "237",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "La renovación del registro de una marca deberá solicitarse por la persona titular, dentro de los seis meses anteriores al vencimiento de su vigencia.",
+          "pagina": 64
+        }
+      ]
+    },
+    {
+      "tema": "Medios de defensa contra una negativa de registro",
+      "nota": "La negativa se comunica por escrito con sus motivos. Los medios de defensa (recurso o juicio) no están en la Ley ni en el Reglamento de fuentes/: sin fundamento localizado. Fuera de alcance hoy.",
+      "fundamento": [
+        {
+          "fuente": "LFPPI",
+          "articulo": "230",
+          "fraccion": null,
+          "parrafo": "segundo",
+          "texto": "En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.",
+          "pagina": 62
+        }
+      ]
+    },
+    {
+      "tema": "Requerimientos a la persona que se opone (oponente)",
+      "nota": "Se dirigen al oponente, no al solicitante. Fuera de alcance hoy.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "113",
+          "fraccion": null,
+          "parrafo": null,
+          "texto": "Si la oposición presentada o las promociones derivadas de ésta, no cumplieren con los requisitos previstos en la Ley y este Reglamento, el Instituto requerirá por única ocasión a la persona oponente",
+          "pagina": 20
+        }
+      ]
+    }
+  ],
+  "dudas": [
+    "Consecuencia del requerimiento de forma: la Ley (arts. 225 y 226) dice que la solicitud se tiene por abandonada; el art. 11 del Reglamento dice que se desecha de plano. El catálogo usa abandono (Ley).",
+    "Limitar productos para superar una anterioridad: no localicé fundamento expreso para limitar una solicitud en trámite (el art. 177 de la Ley habla del registro ya otorgado; el art. 227 sólo prohíbe aumentar o sustituir). No incluí esa ruta.",
+    "Notificación electrónica no consultada (art. 26 del Reglamento): el motor toma el corte del 15 o del último día del mes (recorrido a hábil si es inhábil) y fija el surtimiento al día hábil siguiente.",
+    "Semáforos propuestos: verde forma/pago/personalidad; amarillo anterioridad, descriptivo, prioridad, alegatos; rojo oposición, impedimento absoluto distinto del descriptivo, suspensión por litigio y todo lo no reconocido.",
+    "Cinco días de los arts. 16 y 229 de la Ley: se computan como hábiles por el art. 21 de la Ley (el art. 11 fr. VII del Reglamento lo dice expresamente para el pago)."
+  ]
+}

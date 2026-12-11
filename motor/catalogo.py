@@ -117,7 +117,9 @@ class Catalogo(BaseModel):
     version: str
     estado_validacion: str
     requerimientos: list[Requerimiento]
+    fundamentos_generales: dict[str, list[Cita]] = Field(default_factory=dict)  # plazos, notificaciones, transitorio
     fuera_de_alcance: list[FueraDeAlcance] = Field(default_factory=list)
+    dudas: list[str] = Field(default_factory=list)
 
     def por_id(self, rid: str) -> Requerimiento:
         for r in self.requerimientos:
@@ -131,6 +133,8 @@ class Catalogo(BaseModel):
             out += r.citas()
         for f in self.fuera_de_alcance:
             out += f.fundamento
+        for lista in self.fundamentos_generales.values():
+            out += lista
         return out
 
 

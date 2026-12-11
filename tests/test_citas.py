@@ -21,6 +21,7 @@ def _citas():
         for r in cat.requerimientos:
             citas += [(r.id, c) for c in r.citas()]
         citas += [("fuera_de_alcance", c) for f in cat.fuera_de_alcance for c in f.fundamento]
+        citas += [(f"general:{k}", c) for k, v in cat.fundamentos_generales.items() for c in v]
     return citas
 
 

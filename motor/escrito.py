@@ -1,0 +1,245 @@
+"""Arma el escrito de contestación. Estructura fija en código; el texto jurídico sale del catálogo.
+
+Primero se construye un modelo de texto (lista de bloques), que es lo que revisa el verificador.
+Después ese mismo modelo se convierte en .docx.
+"""
+from __future__ import annotations
+
+import io
+import re
+from dataclasses import dataclass, field
+from datetime import date
+from typing import Optional
+
+from docx import Document
+from docx.enum.text import WD_ALIGN_PARAGRAPH, WD_BREAK
+from docx.shared import Pt, RGBColor
+
+from motor.catalogo import RE_HUECO, EscritoBase, Requerimiento, Ruta, cargar_escrito_base, color_mayor
+from motor.lector import Lectura
+from motor.plazos import ResultadoPlazo, fecha_corta
+
+AVISO = ("Esto no es asesoría legal. Este documento se generó con una herramienta informativa a partir de "
+         "tus respuestas; revísalo antes de firmarlo.")
+MARCA_AGUA = "BORRADOR — REVÍSALO CON UN ABOGADO ANTES DE PRESENTAR"
+ORDINALES = ["PRIMERO", "SEGUNDO", "TERCERO", "CUARTO", "QUINTO", "SEXTO", "SÉPTIMO", "OCTAVO"]
+ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
+MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
+         "septiembre", "octubre", "noviembre", "diciembre"]
+
+
+def fecha_texto(d: date) -> str:
+    return f"{d.day} de {MESES[d.month - 1]} de {d.year}"
+
+
+@dataclass
+class Seleccion:
+    req: Requerimiento
+    ruta: Ruta
+
+
+@dataclass
+class Bloque:
+    tipo: str        # titulo, subtitulo, parrafo, centrado, salto, firma, lista
+    texto: str = ""
+    seccion: str = "escrito"   # escrito / instrucciones / abogado
+
+
+@dataclass
+class Escrito:
+    bloques: list[Bloque] = field(default_factory=list)
+    color: str = "verde"
+    borrador: bool = False
+    motivos_borrador: list[str] = field(default_factory=list)
+
+    def texto(self, seccion: Optional[str] = None) -> str:
+        return "\n".join(b.texto for b in self.bloques if seccion is None or b.seccion == seccion)
+
+
+def rellenar(plantilla: str, respuestas: dict[str, str]) -> str:
+    """Sustituye [[hueco]] por su respuesta; deja el hueco visible si falta."""
+    def sub(m):
+        v = (respuestas.get(m.group(1)) or "").strip()
+        return v if v else m.group(0)
+    return RE_HUECO.sub(sub, plantilla)
+
+
+def huecos_requeridos(selecciones: list[Seleccion], base: Optional[EscritoBase] = None) -> list:
+    base = base or cargar_escrito_base()
+    vistos, out = set(), []
+    for h in base.huecos() + [h for s in selecciones for h in s.ruta.huecos]:
+        if h.id not in vistos:
+            vistos.add(h.id)
+            out.append(h)
+    return out
+
+
+def huecos_faltantes(selecciones: list[Seleccion], respuestas: dict[str, str]) -> list:
+    return [h for h in huecos_requeridos(selecciones) if not (respuestas.get(h.id) or "").strip()]
+
+
+def color_de(selecciones: list[Seleccion], no_reconocidos: int = 0) -> str:
+    colores = [s.req.semaforo.color for s in selecciones] + [s.ruta.semaforo for s in selecciones if s.ruta.semaforo]
+    if no_reconocidos:
+        colores.append("rojo")
+    return color_mayor(colores)
+
+
+def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[str, str],
+              plazo: Optional[ResultadoPlazo], hoy: date, color: str) -> Escrito:
+    e = Escrito(color=color)
+    B = lambda tipo, texto="", seccion="escrito": e.bloques.append(Bloque(tipo, texto, seccion))
+    r = respuestas
+    denominacion = lectura.denominacion or "la marca solicitada"
+
+    # Encabezado
+    B("centrado", "INSTITUTO MEXICANO DE LA PROPIEDAD INDUSTRIAL")
+    B("derecha", f"Expediente: {rellenar('[[numero_expediente]]', r)}")
+    B("derecha", f"Marca: {denominacion}")
+    oficio = f"oficio {lectura.numero_oficio}" if lectura.numero_oficio else "oficio"
+    if lectura.fecha_oficio:
+        oficio += f" de fecha {fecha_texto(lectura.fecha_oficio)}"
+    B("derecha", f"Asunto: Se da contestación al {oficio}.")
+    # Promovente
+    B("parrafo", rellenar(
+        "[[nombre_promovente]], por mi propio derecho, en mi carácter de solicitante de la marca citada al rubro, "
+        "señalando como domicilio para oír y recibir notificaciones el ubicado en [[domicilio_notificaciones]] y "
+        "como correo electrónico [[correo_electronico]], ante ese Instituto respetuosamente comparezco para exponer:", r))
+    notif = f", notificado el {fecha_texto(plazo.surte)}" if plazo else ""
+    B("parrafo", f"Que por medio del presente escrito doy contestación al {oficio}{notif}, emitido dentro del "
+                 f"expediente citado al rubro, en los términos siguientes:")
+    # Manifestaciones
+    B("titulo", "MANIFESTACIONES")
+    for i, s in enumerate(selecciones):
+        B("subtitulo", f"{ROMANOS[i]}. Respecto de: {s.req.nombre_tecnico}.")
+        for parrafo in rellenar(s.ruta.plantilla, r).split("\n\n"):
+            B("parrafo", parrafo)
+    # Petitorios
+    B("titulo", "PUNTOS PETITORIOS")
+    petitorios = [f"Tenerme por presentado en tiempo y forma dando contestación al {oficio}.",
+                  "Tener por atendidos los requerimientos formulados y continuar con el trámite de registro de "
+                  f"la marca {denominacion}."]
+    for i, p in enumerate(petitorios):
+        B("parrafo", f"{ORDINALES[i]}.- {p}")
+    B("centrado", "PROTESTO LO NECESARIO")
+    B("centrado", rellenar(f"[[lugar_firma]], a {fecha_texto(hoy)}.", r))
+    B("firma", rellenar("[[nombre_promovente]]", r))
+    return e
+
+
+def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optional[ResultadoPlazo]) -> None:
+    S = "instrucciones"
+    e.bloques.append(Bloque("salto", "", S))
+    e.bloques.append(Bloque("titulo", "CÓMO PRESENTAR ESTE ESCRITO", S))
+    pasos = ["Lee todo el escrito. Si algo no es cierto, no lo firmes.",
+             "Fírmalo. Si lo presentas en papel, firma a mano en todos los ejemplares. Si lo presentas en línea, "
+             "usa una firma electrónica que acepte el IMPI.",
+             "Si lo presentas en papel, lleva dos tantos (original y copia)."]
+    docs = []
+    for s in selecciones:
+        docs += s.req.documentos + s.ruta.documentos
+    if docs:
+        pasos.append("Anexa: " + "; ".join(dict.fromkeys(docs)) + ".")
+    if plazo:
+        pasos.append(f"Preséntalo a más tardar el {fecha_texto(plazo.vence)}.")
+        if any(s.req.plazo and s.req.plazo.admite_adicional for s in selecciones):
+            pasos.append(f"Si ya no alcanzas, puedes presentarlo hasta el {fecha_texto(plazo.vence_adicional)} "
+                         "pagando el plazo adicional. Consulta la tarifa vigente del IMPI y anexa el comprobante.")
+    pasos.append("Consulta en el IMPI la tarifa vigente de cualquier pago que necesites.")
+    for i, p in enumerate(pasos, 1):
+        e.bloques.append(Bloque("parrafo", f"{i}. {p}", S))
+
+
+def agregar_paquete_abogado(e: Escrito, lectura: Lectura, selecciones: list[Seleccion],
+                            plazo: Optional[ResultadoPlazo], rutas_posibles: dict[str, list[Ruta]]) -> None:
+    S = "abogado"
+    A = lambda tipo, texto="": e.bloques.append(Bloque(tipo, texto, S))
+    A("salto")
+    A("titulo", "PAQUETE PARA TU ABOGADO")
+    A("parrafo", f"Semáforo: {e.color.upper()}. Expediente {lectura.expediente or 'no identificado'}; "
+                 f"marca {lectura.denominacion or 'no identificada'}; oficio {lectura.numero_oficio or 'sin número'}"
+                 + (f" de fecha {fecha_texto(lectura.fecha_oficio)}" if lectura.fecha_oficio else "") + ".")
+    A("subtitulo", "Requerimientos detectados")
+    for s in selecciones:
+        fund = "; ".join(c.referencia() for c in s.req.fundamento) or "sin fundamento localizado"
+        A("parrafo", f"[{s.req.id}] {s.req.nombre_tecnico}. Fundamento: {fund}. Semáforo: {s.req.semaforo.color} "
+                     f"({s.req.semaforo.regla})")
+        posibles = ", ".join(x.nombre for x in rutas_posibles.get(s.req.id, []))
+        A("parrafo", f"Rutas posibles: {posibles}. Ruta elegida: {s.ruta.nombre}.")
+    if plazo:
+        A("subtitulo", "Cómputo del plazo")
+        for p in plazo.cadena:
+            A("parrafo", f"{fecha_corta(p.fecha)} — {p.texto} [{p.fundamento}]")
+        for al in plazo.alertas:
+            A("parrafo", f"ALERTA: {al}")
+    if lectura.anterioridades:
+        A("subtitulo", "Anterioridades citadas en el oficio")
+        for an in lectura.anterioridades:
+            A("parrafo", f"{an.tipo.capitalize()} {an.numero}: {an.denominacion}")
+
+
+# ---------------------------------------------------------------- .docx
+
+def a_docx(e: Escrito) -> bytes:
+    doc = Document()
+    estilo = doc.styles["Normal"]
+    estilo.font.name = "Arial"
+    estilo.font.size = Pt(11)
+    sec = doc.sections[0]
+    if e.borrador:
+        p = sec.header.paragraphs[0]
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = p.add_run(MARCA_AGUA)
+        run.bold = True
+        run.font.size = Pt(14)
+        run.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+    pie = sec.footer.paragraphs[0]
+    pie.alignment = WD_ALIGN_PARAGRAPH.CENTER
+    rp = pie.add_run(AVISO)
+    rp.font.size = Pt(8)
+    rp.italic = True
+
+    if e.borrador:
+        p = doc.add_paragraph()
+        p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        run = p.add_run(MARCA_AGUA)
+        run.bold = True
+        run.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+        for m in e.motivos_borrador:
+            doc.add_paragraph(f"• {m}").runs[0].font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+
+    for b in e.bloques:
+        if b.tipo == "salto":
+            doc.add_paragraph().add_run().add_break(WD_BREAK.PAGE)
+        elif b.tipo == "titulo":
+            p = doc.add_paragraph()
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+            p.add_run(b.texto).bold = True
+        elif b.tipo == "subtitulo":
+            doc.add_paragraph().add_run(b.texto).bold = True
+        elif b.tipo == "centrado":
+            p = doc.add_paragraph(b.texto)
+            p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        elif b.tipo == "derecha":
+            p = doc.add_paragraph(b.texto)
+            p.alignment = WD_ALIGN_PARAGRAPH.RIGHT
+        elif b.tipo == "firma":
+            for t in ("", "", "_______________________________", b.texto):
+                p = doc.add_paragraph(t)
+                p.alignment = WD_ALIGN_PARAGRAPH.CENTER
+        else:
+            p = doc.add_paragraph(b.texto)
+            p.alignment = WD_ALIGN_PARAGRAPH.JUSTIFY
+    buf = io.BytesIO()
+    doc.save(buf)
+    return buf.getvalue()
+
+
+def texto_plano(e: Escrito) -> str:
+    """Todo lo que va en el .docx, incluidos aviso y marca de agua (para pruebas)."""
+    extra = [AVISO] + ([MARCA_AGUA] + e.motivos_borrador if e.borrador else [])
+    return "\n".join(extra + [b.texto for b in e.bloques])
+
+
+def quedan_huecos(texto: str) -> list[str]:
+    return sorted(set(RE_HUECO.findall(texto)))
