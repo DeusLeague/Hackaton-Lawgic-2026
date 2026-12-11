@@ -1,0 +1,162 @@
+{
+  "requisitos": [
+    {
+      "id": "promovente",
+      "descripcion": "Quién presenta el escrito: tu nombre completo como solicitante (o el de tu empresa), igual que en la solicitud.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "IX",
+          "texto": "Presentar los documentos que acrediten el carácter de persona titular, causahabiente o beneficiaria de un gravamen, según corresponda;",
+          "pagina": 4
+        }
+      ],
+      "hueco": {
+        "id": "nombre_promovente",
+        "pregunta": "¿Cuál es tu nombre completo (o el de tu empresa), tal como aparece en tu solicitud?",
+        "ayuda": "Escríbelo igual que en la solicitud de registro.",
+        "ejemplo": "Rosa María Treviño Alcántara"
+      }
+    },
+    {
+      "id": "expediente",
+      "descripcion": "El número de expediente de tu solicitud de marca.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "VI",
+          "texto": "Señalar el número de expediente de la solicitud, patente, registro, publicación, inscripción, declaratoria o autorización correspondiente o, en su caso, el número de folio, así como su fecha de recepción, salvo en el caso de solicitudes iniciales",
+          "pagina": 3
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "14",
+          "texto": "Las solicitudes o promociones deberán presentarse por expediente, en cada trámite que se pretenda realizar y referirse a una sola solicitud",
+          "pagina": 4
+        }
+      ],
+      "hueco": {
+        "id": "numero_expediente",
+        "pregunta": "¿Cuál es el número de expediente de tu solicitud?",
+        "ayuda": "Viene en la parte de arriba del oficio. Lo llenamos con lo que leímos; revísalo.",
+        "ejemplo": "3456789"
+      }
+    },
+    {
+      "id": "domicilio",
+      "descripcion": "Un domicilio en México donde el IMPI te pueda notificar.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "IV",
+          "texto": "Señalar domicilio para oír y recibir notificaciones en el territorio nacional;",
+          "pagina": 3
+        }
+      ],
+      "hueco": {
+        "id": "domicilio_notificaciones",
+        "pregunta": "¿En qué domicilio de México quieres recibir avisos del IMPI?",
+        "ayuda": "Calle, número, colonia, código postal, municipio o alcaldía y estado.",
+        "ejemplo": "Calle Ficticia 123, Col. Centro, C.P. 00000, Ciudad Ejemplo, Estado Ejemplo"
+      }
+    },
+    {
+      "id": "correo",
+      "descripcion": "Un correo electrónico.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "V",
+          "texto": "Señalar una dirección de correo electrónico;",
+          "pagina": 3
+        }
+      ],
+      "hueco": {
+        "id": "correo_electronico",
+        "pregunta": "¿Cuál es tu correo electrónico?",
+        "ejemplo": "contacto@ejemplo.invalid"
+      }
+    },
+    {
+      "id": "firma",
+      "descripcion": "Tu firma en todos los ejemplares. Si lo presentas en papel, firma a mano; si es en línea, con una firma electrónica reconocida por el IMPI.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "I",
+          "texto": "Estar debidamente firmadas en todos sus ejemplares.",
+          "pagina": 3
+        },
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "I",
+          "texto": "Cuando la solicitud o promoción no cumpla con lo previsto en esta fracción, ésta se desechará de plano",
+          "pagina": 3
+        }
+      ],
+      "hueco": {
+        "id": "lugar_firma",
+        "pregunta": "¿En qué ciudad vas a firmar el escrito?",
+        "ejemplo": "Ciudad Ejemplo, Estado Ejemplo"
+      }
+    },
+    {
+      "id": "escrito_libre",
+      "descripcion": "Si el trámite no tiene forma oficial, se presenta en escrito libre y por duplicado.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "II",
+          "texto": "En caso de que un trámite ante el Instituto no cuente con una forma oficial, las solicitudes o promociones deberán presentarse en escrito libre, por duplicado",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "id": "anexos",
+      "descripcion": "Los anexos que pida cada respuesta, legibles.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "III",
+          "texto": "Presentar los anexos necesarios para cada solicitud o promoción conforme a la Ley, este Reglamento y demás disposiciones jurídicas aplicables",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "id": "pago",
+      "descripcion": "Si tu respuesta causa una tarifa (por ejemplo, el plazo adicional), anexa el comprobante de pago. Consulta la tarifa vigente del IMPI.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "VII",
+          "texto": "Presentar el comprobante de pago de la tarifa correspondiente.",
+          "pagina": 3
+        }
+      ]
+    },
+    {
+      "id": "representante",
+      "descripcion": "Si firma alguien por ti (representante o apoderado), anexa el documento que lo acredite.",
+      "fundamento": [
+        {
+          "fuente": "Reg_LFPPI",
+          "articulo": "11",
+          "fraccion": "X",
+          "texto": "Presentar los documentos que acrediten el carácter de persona representante legal o apoderada, según corresponda",
+          "pagina": 4
+        }
+      ]
+    }
+  ]
+}
