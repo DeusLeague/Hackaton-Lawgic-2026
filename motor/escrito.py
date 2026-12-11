@@ -217,6 +217,11 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
     return e
 
 
+def pasos_visibles(plazo: ResultadoPlazo) -> list:
+    """Cadena del cómputo sin el plazo adicional (decisión de Daniel, 11-dic: sólo se muestran los 2 meses)."""
+    return [p for p in plazo.cadena if "adicional" not in p.texto.lower()]
+
+
 def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optional[ResultadoPlazo],
                           pide_pago: bool = False) -> None:
     S = "instrucciones"
@@ -235,9 +240,6 @@ def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optio
         pasos.append("Anexa: " + "; ".join(dict.fromkeys(docs)) + ".")
     if plazo:
         pasos.append(f"Preséntalo a más tardar el {fecha_texto(plazo.vence)}.")
-        if any(s.req.plazo and s.req.plazo.admite_adicional for s in selecciones):
-            pasos.append(f"Si ya no alcanzas, puedes presentarlo hasta el {fecha_texto(plazo.vence_adicional)} "
-                         "pagando el plazo adicional. Consulta la tarifa vigente del IMPI y anexa el comprobante.")
     pasos.append("Consulta en el IMPI la tarifa vigente de cualquier pago que necesites.")
     for i, p in enumerate(pasos, 1):
         e.bloques.append(Bloque("parrafo", f"{i}. {p}", S))
@@ -261,7 +263,7 @@ def agregar_paquete_abogado(e: Escrito, lectura: Lectura, selecciones: list[Sele
         A("parrafo", f"Rutas posibles: {posibles}. Ruta elegida: {s.ruta.nombre}.")
     if plazo:
         A("subtitulo", "Cómputo del plazo")
-        for p in plazo.cadena:
+        for p in pasos_visibles(plazo):
             A("parrafo", f"{fecha_corta(p.fecha)} — {p.texto} [{p.fundamento}]")
         for al in plazo.alertas:
             A("parrafo", f"ALERTA: {al}")

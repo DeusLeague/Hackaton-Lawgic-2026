@@ -46,6 +46,13 @@ Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Dani
   los arts. 88-90 son del Reglamento (no de la Ley) y el penúltimo párrafo del 173 es el del consentimiento.
 - Daniel pasará los textos a un especialista en PI: [C] 07 textos de respuesta para revision PI.docx (fuera del repo).
 
+- 11-dic, tarde · Daniel: quitar el plazo adicional del art. 226 de todo lo visible (app, instrucciones, paquete). El
+  motor lo sigue calculando porque lo piden los casos de test_plazos.py, pero no se muestra. Aviso de pago siempre
+  visible en la app. Para después: una guía de qué tarifa pagar.
+- Notificación por Gaceta (arts. 18, 19 y 20 de la Ley; arts. 25 y 28 del Reglamento): surte efectos en la fecha que
+  indique la Gaceta o al día hábil siguiente a su circulación; el plazo corre desde el hábil siguiente. Así lo calcula
+  el motor (medio "gaceta").
+
 ## Pendiente de validar (criterio jurídico de Daniel)
 - 11:50 · Escrito rehecho con la estructura de las contestaciones de muestra de Daniel (sólo se estudiaron; no se copió
   texto ni dato de ellas al repo): rubro, proemio con protesta de decir verdad, antecedentes, manifestaciones, pruebas

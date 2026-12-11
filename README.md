@@ -12,7 +12,7 @@ entiende. La app tiene un solo flujo:
 
 1. **Sube tu oficio** (PDF o texto pegado), o prueba con uno de los 4 ejemplos ficticios.
 2. **Qué te piden**, en lenguaje claro.
-3. **Cuánto tiempo tienes**: una sola fecha, los días que te quedan y la fecha con plazo adicional.
+3. **Cuánto tiempo tienes**: una sola fecha y los días que te quedan.
 4. **Qué puedes hacer**: las rutas de respuesta del catálogo; tú eliges una.
 5. **¿Necesitas abogado?** Un semáforo: verde, puedes hacerlo tú; amarillo, conviene asesoría; rojo, busca abogado ya.
 6. **Responde unas preguntas** para llenar los datos del escrito.
@@ -48,7 +48,7 @@ artículo mal citado es inaceptable, así que todo lo que no puede fallar lo dec
 app.py                     Streamlit, una página
 motor/lector.py            PDF/texto → requerimientos (frases del catálogo) + expediente, oficio, fechas, anterioridades (regex)
 motor/plazos.py            surtimiento (arts. 25-27 Reg.), inicio (art. 28 Reg.), meses de fecha a fecha (art. 21 Ley),
-                           ajuste (art. 7 Reg.), plazo adicional (art. 8 Reg.), lecturas A/B → la más temprana
+                           ajuste (art. 7 Reg.), lecturas A/B → la más temprana
 motor/catalogo.py          esquema pydantic del catálogo
 motor/rutas.py             rutas de respuesta por id de requerimiento
 motor/escrito.py           escrito: modelo de texto → .docx (estructura fija + párrafos-plantilla del catálogo)
@@ -116,7 +116,8 @@ streamlit, pypdf, pydantic v2, python-docx, fpdf2 (sólo para generar los PDFs d
 - **Plazos, lecturas A y B.**
   - A: día de inicio + N meses.
   - B: surtimiento + N meses.
-  - En ambas aplica el ajuste del art. 7 del Reglamento, y el plazo adicional según el art. 8.
+  - En ambas aplica el ajuste del art. 7 del Reglamento.
+  - El motor también calcula el plazo adicional (art. 226 de la Ley; art. 8 del Reglamento), pero la app no lo muestra: la persona debe contestar dentro de los 2 meses.
   - Se muestra la fecha más temprana (criterio prudente) y la cadena completa va en el desplegable.
   - Los plazos en días (pago y alegatos) cuentan sólo hábiles (art. 21 de la Ley).
 - **Inhábiles en JSON** con su fuente. Hay alerta si el cómputo toca un año sin acuerdo publicado (2028 en adelante).

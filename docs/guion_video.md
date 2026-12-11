@@ -15,7 +15,7 @@ selector en «—» y Word listo para abrir el .docx descargado.
 2. (0:35) Muestra lo leído: expediente, marca y las dos marcas citadas. «Lo leyó sin IA: reglas y el catálogo.»
 3. (0:45) «¿Cómo te llegó?» → portal, 21 de octubre. «Tienes hasta el **6 de enero de 2027**.» Abre «cómputo
    completo»: «Dos meses desde el 22 de octubre; caen el 22 de diciembre, en vacaciones del IMPI, y se recorre al
-   primer hábil. Con plazo adicional, hasta el 8 de marzo.»
+   primer hábil.»
 4. (1:00) «Qué te piden», en claro. Abre «¿En qué se basa esto?»: «Artículo 173, fracción XVIII, cita textual, página 49.»
 5. (1:10) Rutas: explicar que no hay confusión, presentar consentimiento o pedir suspensión. Semáforo 🟡.
 6. (1:20) «Llenar con respuestas de ejemplo» → verificación ✅ → descarga. Abre el .docx en Word: escrito con

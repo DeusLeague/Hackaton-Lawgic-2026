@@ -82,9 +82,9 @@ if lec.es_escrito_oposicion:
     st.warning("📄 Esto parece el **escrito de oposición de otra persona** (un tercero que se opone a tu marca), "
                "no un oficio del IMPI. Contestarlo exige revisar sus argumentos y pruebas: **busca abogado ya.** "
                "Abajo te damos el plazo y un paquete para tu abogado.")
-if lec.pide_pago_contestacion:
-    st.info("💳 El oficio te pide **pagar una tarifa y anexar el comprobante** a tu respuesta. "
-            "Consulta en el IMPI la tarifa vigente.")
+st.info("💳 **No olvides el pago.** Toda respuesta al IMPI debe ir pagada: paga la tarifa que corresponde y anexa "
+        "el comprobante a tu escrito (art. 11, fracción VII, del Reglamento). Consulta en el IMPI la tarifa vigente."
+        + (" **Tu oficio lo pide expresamente.**" if lec.pide_pago_contestacion else ""))
 
 for nr in lec.no_reconocidos:
     st.error(f"🔴 **Requerimiento no reconocido → consulta a un abogado.**\n\n> {nr}")
@@ -134,16 +134,13 @@ for r in con_respuesta:
             dias = p.dias_restantes(hoy)
             st.markdown(f"**Cuánto tiempo tienes.** Tienes hasta el **{fecha_larga(p.vence)}** "
                         f"({'te quedan ' + str(dias) + ' días' if dias >= 0 else 'el plazo ya venció'}).")
-            if r.plazo.admite_adicional:
-                st.markdown(f"Si pagas plazo adicional (tarifa vigente del IMPI), tienes hasta el "
-                            f"**{fecha_larga(p.vence_adicional)}**.")
             for a in p.alertas:
                 st.warning(a)
             with st.expander("¿En qué se basa esto? (cómputo completo)"):
-                for paso in p.cadena:
+                for paso in E.pasos_visibles(p):
                     st.markdown(f"- `{paso.fecha.strftime('%d/%m/%Y')}` {paso.texto} — _{paso.fundamento}_")
                 st.caption("Damos la fecha más temprana entre dos lecturas razonables del cómputo (A y B).")
-                for c in (r.plazo.fundamento + r.plazo.fundamento_adicional + cat.fundamentos_generales["ajuste"]
+                for c in (r.plazo.fundamento + cat.fundamentos_generales["ajuste"]
                           + (cat.fundamentos_generales["transitorio_2026"] if p.alertas else [])):
                     st.markdown(f"**{c.referencia()}**\n\n> {c.texto}")
         st.markdown(f"**Si no lo atiendes.** {r.consecuencia}")

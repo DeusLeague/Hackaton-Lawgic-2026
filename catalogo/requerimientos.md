@@ -43,7 +43,6 @@ Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban l
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
   - artículo 11, párrafo penúltimo del Reglamento (pág. 4): “En caso de no cumplir con el requerimiento dentro del plazo señalado o efectuarlo de manera parcial, la solicitud o promoción será desechada de plano.”
 
 ### Ruta `precisar_productos` — Precisar tus productos o servicios
@@ -81,7 +80,6 @@ Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
   - artículo 11, párrafo penúltimo del Reglamento (pág. 4): “En caso de no cumplir con el requerimiento dentro del plazo señalado o efectuarlo de manera parcial, la solicitud o promoción será desechada de plano.”
 
 ### Ruta `subsanar_dato` — Dar o corregir el dato que te piden
@@ -115,7 +113,6 @@ Escribe el dato correcto, tal como te lo piden. Si te piden un documento, anéxa
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
   - artículo 230, párrafo segundo de la Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
 
 ### Ruta `argumentar_no_confusion` — Explicar por qué tu marca no se confunde (semáforo amarillo)
@@ -215,7 +212,6 @@ Si ya iniciaste un juicio ante el IMPI para anular, cancelar o declarar la caduc
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
   - artículo 230, párrafo segundo de la Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
 
 ### Ruta `argumentar_no_descriptiva` — Explicar por qué tu marca no sólo describe (semáforo amarillo)
@@ -319,7 +315,6 @@ Tu abogado redacta los argumentos. Aquí sólo dejamos el escrito listo para com
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `contestar_oposicion` — Responder a la oposición
 
@@ -387,7 +382,6 @@ Paga la tarifa vigente del IMPI y anexa el comprobante a tu escrito.
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `carta_poder` — Anexar una carta poder
 
@@ -422,7 +416,6 @@ Firma una carta poder simple ante dos testigos, a favor de quien te representa, 
   - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `datos_prioridad` — Dar los datos de la solicitud extranjera
 
