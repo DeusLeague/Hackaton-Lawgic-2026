@@ -94,6 +94,7 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
 
     # Encabezado
     B("centrado", "INSTITUTO MEXICANO DE LA PROPIEDAD INDUSTRIAL")
+    B("parrafo", "Presente.")
     B("derecha", f"Expediente: {rellenar('[[numero_expediente]]', r)}")
     B("derecha", f"Marca: {denominacion}")
     oficio = f"oficio {lectura.numero_oficio}" if lectura.numero_oficio else "oficio"
@@ -116,7 +117,7 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
             B("parrafo", parrafo)
     # Petitorios
     B("titulo", "PUNTOS PETITORIOS")
-    petitorios = [f"Tenerme por presentado en tiempo y forma dando contestación al {oficio}.",
+    petitorios = [f"Tener por presentado en tiempo y forma este escrito, por el que doy contestación al {oficio}.",
                   "Tener por atendidos los requerimientos formulados y continuar con el trámite de registro de "
                   f"la marca {denominacion}."]
     for i, p in enumerate(petitorios):

@@ -27,6 +27,7 @@ def test_ejemplo(archivo):
     assert [(a.numero, a.denominacion) for a in lec.anterioridades] == anteriores
     assert lec.fecha_notificacion == notif
     assert lec.medio_notificacion == "electronica"
+    assert lec.titular and "ficticia" not in lec.titular
     assert lec.no_reconocidos == []
     for h in lec.hallazgos:
         assert h.frase_oficio.strip()

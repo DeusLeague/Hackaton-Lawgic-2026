@@ -79,7 +79,7 @@ OFICIOS = {
          PLAZO]),
     "oficio_2_anterioridad.pdf": (
         ["Expediente: 9904512", "Signo solicitado: «MIGA DORADA»", "Clase: 30",
-         "Titular: Panificadora Ficticia del Centro, S. de R.L. (empresa ficticia)", "Oficio núm.: FIC-MA-2026-104512",
+         "Titular: Rosa María Treviño Alcántara (persona ficticia)", "Oficio núm.: FIC-MA-2026-104512",
          "Fecha de presentación de la solicitud: 3 de junio de 2026",
          "Notificado por medio del tablero electrónico el 21 de octubre de 2026"],
         ["Ciudad de México, a 14 de octubre de 2026.",

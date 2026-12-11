@@ -33,8 +33,12 @@ def respuestas_automaticas(lectura: Lectura) -> dict[str, str]:
     out = {}
     if lectura.expediente:
         out["numero_expediente"] = lectura.expediente
+    if lectura.titular:
+        out["nombre_promovente"] = lectura.titular
     if lectura.anterioridades:
-        partes = [f"{a.tipo} {a.numero} de la marca «{a.denominacion}»" for a in lectura.anterioridades]
+        art = {"registro": "el", "solicitud": "la", "expediente": "el"}
+        partes = [f"{art.get(a.tipo, 'el')} {a.tipo} {a.numero} de la marca «{a.denominacion}»"
+                  for a in lectura.anterioridades]
         out["anterioridades_citadas"] = (", ".join(partes[:-1]) + " y " + partes[-1]) if len(partes) > 1 else partes[0]
         out["anterioridad_consentida"] = partes[0]
         out["anterioridad_atacada"] = partes[0]

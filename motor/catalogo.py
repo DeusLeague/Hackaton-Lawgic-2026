@@ -27,13 +27,13 @@ class Cita(BaseModel):
     pagina: int                       # página del PDF (base 1)
 
     def referencia(self) -> str:
-        ley = "Ley" if self.fuente == "LFPPI" else "Reglamento"
+        ley = "de la Ley" if self.fuente == "LFPPI" else "del Reglamento"
         partes = [f"artículo {self.articulo}"]
         if self.fraccion:
             partes.append(f"fracción {self.fraccion}")
         if self.parrafo:
             partes.append(f"párrafo {self.parrafo}")
-        return ", ".join(partes) + f" del {ley} (pág. {self.pagina})"
+        return ", ".join(partes) + f" {ley} (pág. {self.pagina})"
 
 
 class Hueco(BaseModel):

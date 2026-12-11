@@ -139,6 +139,7 @@ class Lectura:
     fecha_notificacion: Optional[date] = None
     fecha_solicitud: Optional[date] = None
     denominacion: Optional[str] = None
+    titular: Optional[str] = None
     anterioridades: list[Anterioridad] = field(default_factory=list)
 
     @property
@@ -189,6 +190,9 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
     m = re.search(r"(?:denominacion|signo|marca)\s+(?:solicitad[oa]\s*)?:?\s*[\"“«]([^\"”»]{1,60})[\"”»]", norm)
     if m:
         lec.denominacion = " ".join(orig(m.start(1), m.end(1)).split())
+    m = re.search(r"(?im)^\s*titular\s*:\s*([^\n(]{3,80})", original)
+    if m:
+        lec.titular = " ".join(m.group(1).split()).rstrip(" ,.;")
     vistos = set()
     for m in re.finditer(r"\b(registro|solicitud|expediente)\s*(?:de marca\s*)?(?:n(?:um|o)?\.?|numero)?\s*:?\s*"
                          r"(\d{5,9})\s*[,;:\-–]?\s*(?:correspondiente a la marca|de la marca|marca|denominacion)?\s*:?\s*"

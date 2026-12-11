@@ -30,24 +30,24 @@ Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban l
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Documentos o pagos:** Ninguno adicional: basta tu escrito con la lista corregida
 - **Fundamento:**
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 115 del Reglamento (pág. 20): “consistirá en un examen de forma de la solicitud, en donde el Instituto analizará si ésta y la documentación exhibida cumplen con los requisitos legales y reglamentarios.”
-  - artículo 176 del Ley (pág. 51): “Las marcas se registrarán en relación con productos o servicios específicos determinados conforme a la clasificación y reglas que establezca el Reglamento de esta Ley.”
+  - artículo 176 de la Ley (pág. 51): “Las marcas se registrarán en relación con productos o servicios específicos determinados conforme a la clasificación y reglas que establezca el Reglamento de esta Ley.”
   - artículo 108, fracción I del Reglamento (pág. 20): “Indicar los productos o servicios específicos pertenecientes a una misma clase”
   - artículo 108, fracción II del Reglamento (pág. 20): “Referirse a los productos o servicios con los nombres o denominaciones con que aparecen en la Lista Alfabética de la Clasificación Internacional Vigente, en la Lista Complementaria de Productos y Servicios publicadas en la Gaceta o utilizar descripciones análogas a las indicadas en la Lista Alfabética.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `precisar_productos` — Precisar tus productos o servicios
 
 Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar o quitar. Si agregas o cambias productos, el IMPI lo trata como un trámite nuevo.
 
 - artículo 108, fracción I del Reglamento (pág. 20): “Indicar los productos o servicios específicos pertenecientes a una misma clase”
-- artículo 227, párrafo primero del Ley (pág. 61): “Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.”
+- artículo 227, párrafo primero de la Ley (pág. 61): “Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.”
 
 **Párrafo-plantilla:**
 
@@ -68,16 +68,16 @@ Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Documentos o pagos:** El documento o dato que te pidan en el oficio
 - **Fundamento:**
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 115 del Reglamento (pág. 20): “consistirá en un examen de forma de la solicitud, en donde el Instituto analizará si ésta y la documentación exhibida cumplen con los requisitos legales y reglamentarios.”
   - artículo 11, párrafo penúltimo del Reglamento (pág. 4): “Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.”
-  - artículo 214, fracción VII del Ley (pág. 58): “La ubicación de uno o más establecimientos o negociaciones relacionados con la marca, siempre y cuando, se haya señalado fecha de primer uso;”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 214, fracción VII de la Ley (pág. 58): “La ubicación de uno o más establecimientos o negociaciones relacionados con la marca, siempre y cuando, se haya señalado fecha de primer uso;”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `subsanar_dato` — Dar o corregir el dato que te piden
 
@@ -102,23 +102,23 @@ Escribe el dato correcto, tal como te lo piden. Si te piden un documento, anéxa
 - **Frases que lo reconocen:** `fraccion xviii`, `anterioridad`, `semejanza en grado de confusion`, `previamente registrad`, `riesgo de confusion … marca`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
-  - artículo 173, fracción XVIII del Ley (pág. 49): “Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.”
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 173, fracción XVIII de la Ley (pág. 49): “Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 116 del Reglamento (pág. 21): “Si la marca no es registrable, existe algún impedimento legal o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante, para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
-  - artículo 230, párrafo segundo del Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 230, párrafo segundo de la Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
 
 ### Ruta `argumentar_no_confusion` — Explicar por qué tu marca no se confunde (semáforo amarillo)
 
 Explicas en qué se distingue tu marca: cómo se ve, cómo suena, qué significa y a qué productos se aplica.
 
-- artículo 173, fracción XVIII del Ley (pág. 49): “Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.”
-- artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+- artículo 173, fracción XVIII de la Ley (pág. 49): “Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.”
+- artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
 
 **Párrafo-plantilla:**
 
@@ -136,7 +136,7 @@ Explicas en qué se distingue tu marca: cómo se ve, cómo suena, qué significa
 
 Si el dueño de la otra marca acepta que convivan, firma una carta (consentimiento). Tú la anexas a tu respuesta.
 
-- artículo 173, párrafo penúltimo del Ley (pág. 50): “Lo dispuesto por las fracciones XVIII, XIX y XX del presente artículo no resultará aplicable respecto a las marcas semejantes en grado de confusión o idénticas para productos o servicios similares, cuando se exhiba el consentimiento expreso y por escrito, en términos del Reglamento de esta Ley.”
+- artículo 173, párrafo penúltimo de la Ley (pág. 50): “Lo dispuesto por las fracciones XVIII, XIX y XX del presente artículo no resultará aplicable respecto a las marcas semejantes en grado de confusión o idénticas para productos o servicios similares, cuando se exhiba el consentimiento expreso y por escrito, en términos del Reglamento de esta Ley.”
 - artículo 88 del Reglamento (pág. 17): “se aceptará el consentimiento expreso y por escrito de la persona titular del expediente en trámite previo o el registro marcario, relacionado con la coexistencia de signos distintivos”
 - artículo 89, fracción I del Reglamento (pág. 17): “La indicación sobre el origen empresarial de cada uno de los signos distintivos y los productos o servicios que los identifican, objeto del consentimiento;”
 - artículo 90 del Reglamento (pág. 17): “la persona solicitante podrá exhibir el consentimiento de manera voluntaria, al momento de presentar la solicitud o, en su caso, al dar respuesta a un requerimiento del Instituto, si como resultado del examen de la solicitud se desprende la existencia de una anterioridad o un impedimento al registro.”
@@ -153,8 +153,8 @@ Si el dueño de la otra marca acepta que convivan, firma una carta (consentimien
 
 Si ya iniciaste un juicio ante el IMPI para anular, cancelar o declarar la caducidad de la otra marca, puedes pedir que pausen tu trámite mientras se resuelve.
 
-- artículo 228, fracción I del Ley (pág. 61): “Cuando la solicitud se encuentre en alguno de los impedimentos relativos a la existencia de uno o varios registros o publicaciones de uno o varios nombres comerciales, idénticos o similares en grado de confusión y se presente una solicitud de declaración administrativa de nulidad, caducidad o cancelación sobre la marca o aviso comercial registrado”
-- artículo 228, fracción I del Ley (pág. 61): “La suspensión se ordenará de oficio o se solicitará a petición de cualquiera de las partes en el procedimiento de declaración administrativa correspondiente, dentro del plazo de dos meses o el adicional previstos en los artículos 225 y 226 de esta Ley.”
+- artículo 228, fracción I de la Ley (pág. 61): “Cuando la solicitud se encuentre en alguno de los impedimentos relativos a la existencia de uno o varios registros o publicaciones de uno o varios nombres comerciales, idénticos o similares en grado de confusión y se presente una solicitud de declaración administrativa de nulidad, caducidad o cancelación sobre la marca o aviso comercial registrado”
+- artículo 228, fracción I de la Ley (pág. 61): “La suspensión se ordenará de oficio o se solicitará a petición de cualquiera de las partes en el procedimiento de declaración administrativa correspondiente, dentro del plazo de dos meses o el adicional previstos en los artículos 225 y 226 de esta Ley.”
 
 **Párrafo-plantilla:**
 
@@ -174,24 +174,24 @@ Si ya iniciaste un juicio ante el IMPI para anular, cancelar o declarar la caduc
 - **Frases que lo reconocen:** `fraccion iv del articulo 173`, `articulo 173, fraccion iv`, `173 fraccion iv`, `descriptiv`, `designa la especie`, `carece de distintividad … caracteristicas`, `indica la calidad`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
-  - artículo 173, fracción IV del Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.”
-  - artículo 173, fracción IV del Ley (pág. 47): “Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de los productos o servicios;”
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 173, fracción IV de la Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.”
+  - artículo 173, fracción IV de la Ley (pág. 47): “Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de los productos o servicios;”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 116 del Reglamento (pág. 21): “Si la marca no es registrable, existe algún impedimento legal o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante, para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
-  - artículo 230, párrafo segundo del Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 230, párrafo segundo de la Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
 
 ### Ruta `argumentar_no_descriptiva` — Explicar por qué tu marca no sólo describe (semáforo amarillo)
 
 Explicas qué tiene de original tu marca vista completa: palabras inventadas, juegos de palabras, dibujos o colores que no describen el producto.
 
-- artículo 173, fracción IV del Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.”
-- artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+- artículo 173, fracción IV de la Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.”
+- artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
 
 **Párrafo-plantilla:**
 
@@ -205,7 +205,7 @@ Explicas qué tiene de original tu marca vista completa: palabras inventadas, ju
 
 Si usas tu marca desde hace años y la gente la identifica contigo, puedes probarlo con publicidad, ventas o encuestas.
 
-- artículo 173, párrafo antepenúltimo del Ley (pág. 50): “Lo dispuesto por las fracciones I, II, III, IV, V y VI del presente artículo no resultará aplicable, cuando derivado del uso que se hubiese hecho en el comercio en los productos o servicios para los cuales se solicita la marca, ésta haya adquirido un carácter distintivo en territorio nacional, de conformidad con lo dispuesto por el Reglamento de esta Ley.”
+- artículo 173, párrafo antepenúltimo de la Ley (pág. 50): “Lo dispuesto por las fracciones I, II, III, IV, V y VI del presente artículo no resultará aplicable, cuando derivado del uso que se hubiese hecho en el comercio en los productos o servicios para los cuales se solicita la marca, ésta haya adquirido un carácter distintivo en territorio nacional, de conformidad con lo dispuesto por el Reglamento de esta Ley.”
 - artículo 86 del Reglamento (pág. 16): “se entenderá que una marca ha adquirido un carácter distintivo en territorio nacional, cuando se acredite:”
 - artículo 87, fracción I del Reglamento (pág. 16): “La publicidad de los productos o servicios en territorio nacional, durante los últimos tres años;”
 
@@ -238,22 +238,22 @@ Si usas tu marca desde hace años y la gente la identifica contigo, puedes proba
 - **Frases que lo reconocen:** `uso comun`, `generic`, `enganar al publico`, `inducir a error`, `mala fe`, `fraccion i bis`, `fraccion xv del articulo 173`, `articulo 173, fraccion xv,`, `notoriamente conocida`, `famosa`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
-  - artículo 173 del Ley (pág. 47): “No serán registrables como marca:”
-  - artículo 173, fracción I del Ley (pág. 47): “Los nombres técnicos o de uso común de los productos o servicios que pretenden distinguirse con la marca, así como aquellas palabras, denominaciones, frases, o elementos figurativos que, en el lenguaje corriente o en las prácticas comerciales, se hayan convertido en elementos usuales o genéricos de los mismos;”
-  - artículo 173, fracción XV del Ley (pág. 49): “Los signos, frases, elementos de imagen, oraciones, avisos o nombres comerciales, susceptibles de engañar al público o inducir a error.”
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 173 de la Ley (pág. 47): “No serán registrables como marca:”
+  - artículo 173, fracción I de la Ley (pág. 47): “Los nombres técnicos o de uso común de los productos o servicios que pretenden distinguirse con la marca, así como aquellas palabras, denominaciones, frases, o elementos figurativos que, en el lenguaje corriente o en las prácticas comerciales, se hayan convertido en elementos usuales o genéricos de los mismos;”
+  - artículo 173, fracción XV de la Ley (pág. 49): “Los signos, frases, elementos de imagen, oraciones, avisos o nombres comerciales, susceptibles de engañar al público o inducir a error.”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 230, párrafo segundo del Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 230, párrafo segundo de la Ley (pág. 62): “En caso de que el Instituto niegue el registro de la marca, lo comunicará por escrito a la persona solicitante, expresando los motivos y fundamentos legales de su resolución.”
 
 ### Ruta `manifestar_con_abogado` — Contestar con ayuda de un abogado
 
 Tu abogado redacta los argumentos. Aquí sólo dejamos el escrito listo para completar.
 
-- artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+- artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
 
 **Párrafo-plantilla:**
 
@@ -272,22 +272,22 @@ Tu abogado redacta los argumentos. Aquí sólo dejamos el escrito listo para com
 - **Frases que lo reconocen:** `oposicion presentada`, `se presento oposicion`, `escrito de oposicion`, `persona oponente`, `se ha recibido oposicion`, `promovio oposicion`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
-  - artículo 221 del Ley (pág. 60): “para que cualquier persona que tenga interés, se oponga a la solicitud de registro o publicación por considerar que ésta incurre en los supuestos previstos en los artículos 12 y 173 de esta Ley.”
-  - artículo 224 del Ley (pág. 60): “La oposición al registro o publicación solicitado no prejuzgará sobre el resultado del examen de fondo que realice el Instituto sobre la solicitud.”
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 221 de la Ley (pág. 60): “para que cualquier persona que tenga interés, se oponga a la solicitud de registro o publicación por considerar que ésta incurre en los supuestos previstos en los artículos 12 y 173 de esta Ley.”
+  - artículo 224 de la Ley (pág. 60): “La oposición al registro o publicación solicitado no prejuzgará sobre el resultado del examen de fondo que realice el Instituto sobre la solicitud.”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `contestar_oposicion` — Responder a la oposición
 
 Respondes los argumentos de quien se opuso y ofreces tus pruebas.
 
-- artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
-- artículo 222 del Ley (pág. 60): “Para el trámite de la oposición se admitirán toda clase de pruebas con excepción de la confesional y testimonial”
+- artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+- artículo 222 de la Ley (pág. 60): “Para el trámite de la oposición se admitirán toda clase de pruebas con excepción de la confesional y testimonial”
 
 **Párrafo-plantilla:**
 
@@ -310,11 +310,11 @@ Respondes los argumentos de quien se opuso y ofreces tus pruebas.
 - **Plazo:** 5 días hábiles; desde: El día hábil siguiente a que surte efectos la notificación.; plazo adicional: no
 - **Documentos o pagos:** Comprobante de pago de la tarifa vigente del IMPI
 - **Fundamento:**
-  - artículo 16 del Ley (pág. 8): “Ante la falta de pago de las tarifas que correspondan el Instituto requerirá a la persona solicitante, por única ocasión, para que exhiba el comprobante respectivo en un plazo de cinco días.”
+  - artículo 16 de la Ley (pág. 8): “Ante la falta de pago de las tarifas que correspondan el Instituto requerirá a la persona solicitante, por única ocasión, para que exhiba el comprobante respectivo en un plazo de cinco días.”
   - artículo 11, fracción VII del Reglamento (pág. 3): “el Instituto requerirá a la persona solicitante, por única ocasión, que exhiba los comprobantes de pago respectivos en un plazo de cinco días hábiles, contado a partir del día hábil siguiente al que surta efectos la notificación del acto administrativo en el que se le requiera que exhiba el pago.”
   - artículo 11, fracción VII del Reglamento (pág. 3): “el Instituto requerirá a la persona solicitante, por única ocasión, que exhiba los comprobantes de pago respectivos en un plazo de cinco días hábiles”
-  - artículo 21 del Ley (pág. 9): “En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.”
-  - artículo 16 del Ley (pág. 8): “En caso de no cumplir con el requerimiento dentro del plazo señalado, la solicitud o promoción será desechada de plano.”
+  - artículo 21 de la Ley (pág. 9): “En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.”
+  - artículo 16 de la Ley (pág. 8): “En caso de no cumplir con el requerimiento dentro del plazo señalado, la solicitud o promoción será desechada de plano.”
 
 ### Ruta `exhibir_pago` — Anexar el comprobante de pago
 
@@ -340,21 +340,21 @@ Paga la tarifa vigente del IMPI y anexa el comprobante a tu escrito.
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Documentos o pagos:** Carta poder simple firmada ante dos testigos (o el poder que corresponda)
 - **Fundamento:**
-  - artículo 27 del Ley (pág. 10): “Cuando las solicitudes o promociones se presenten por conducto de la persona representante legal, ésta deberá acreditar su personalidad:”
+  - artículo 27 de la Ley (pág. 10): “Cuando las solicitudes o promociones se presenten por conducto de la persona representante legal, ésta deberá acreditar su personalidad:”
   - artículo 11, fracción X del Reglamento (pág. 4): “Presentar los documentos que acrediten el carácter de persona representante legal o apoderada, según corresponda”
   - artículo 11, párrafo penúltimo del Reglamento (pág. 4): “Cuando una solicitud o promoción no cumpla con cualquiera de las fracciones II, III, IV, V, VI, VIII, IX, X y XI de este artículo, el Instituto requerirá a la persona solicitante para que subsane la omisión en que incurrió o haga las aclaraciones que correspondan, dentro de un plazo de dos meses, contados a partir del día hábil siguiente al que surta efectos la notificación.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `carta_poder` — Anexar una carta poder
 
 Firma una carta poder simple ante dos testigos, a favor de quien te representa, y anéxala.
 
-- artículo 27, fracción I del Ley (pág. 10): “Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;”
+- artículo 27, fracción I de la Ley (pág. 10): “Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;”
 
 **Párrafo-plantilla:**
 
@@ -374,16 +374,16 @@ Firma una carta poder simple ante dos testigos, a favor de quien te representa, 
 - **Frases que lo reconocen:** `prioridad reclamada`, `fecha de prioridad`, `derecho de prioridad`, `pais de origen`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
-  - artículo 218 del Ley (pág. 59): “dentro de los seis meses siguientes de haberlo hecho en otros países, podrá reconocerse como fecha de prioridad la de presentación de la solicitud en que lo fue primero.”
-  - artículo 219, fracción I del Ley (pág. 59): “Que al solicitar el registro se reclame la prioridad y se haga constar el país de origen y la fecha de presentación de la solicitud en ese país”
+  - artículo 218 de la Ley (pág. 59): “dentro de los seis meses siguientes de haberlo hecho en otros países, podrá reconocerse como fecha de prioridad la de presentación de la solicitud en que lo fue primero.”
+  - artículo 219, fracción I de la Ley (pág. 59): “Que al solicitar el registro se reclame la prioridad y se haga constar el país de origen y la fecha de presentación de la solicitud en ese país”
   - artículo 111, fracción I del Reglamento (pág. 20): “Señalar el país de origen, el número de la solicitud de registro y la fecha de presentación de la solicitud en el país de origen, cuya fecha de presentación se reclame como fecha de prioridad”
-  - artículo 225, párrafo tercero del Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
-  - artículo 225, párrafo cuarto del Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
-  - artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-  - artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+  - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+  - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
+  - artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+  - artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
-  - artículo 225, párrafo quinto del Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
-  - artículo 226, párrafo tercero del Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
+  - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
 
 ### Ruta `datos_prioridad` — Dar los datos de la solicitud extranjera
 
@@ -410,16 +410,16 @@ Indica el país, el número y la fecha de tu primera solicitud en el extranjero.
 - **Frases que lo reconocen:** `formule alegatos`, `formular alegatos`, `periodo de alegatos`, `plazo para alegatos`
 - **Plazo:** 5 días hábiles; desde: El día hábil siguiente a que surte efectos la notificación.; plazo adicional: no
 - **Fundamento:**
-  - artículo 229 del Ley (pág. 62): “las actuaciones se pondrán a disposición de la persona solicitante y de las personas que hubieren presentado oposiciones para que, en su caso, formulen alegatos en un plazo de cinco días, los cuales serán tomados en cuenta por el Instituto.”
-  - artículo 229 del Ley (pág. 62): “formulen alegatos en un plazo de cinco días”
-  - artículo 21 del Ley (pág. 9): “En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.”
-  - artículo 229 del Ley (pág. 62): “Transcurrido dicho plazo se procederá sin mayor trámite a dictar la resolución que corresponda”
+  - artículo 229 de la Ley (pág. 62): “las actuaciones se pondrán a disposición de la persona solicitante y de las personas que hubieren presentado oposiciones para que, en su caso, formulen alegatos en un plazo de cinco días, los cuales serán tomados en cuenta por el Instituto.”
+  - artículo 229 de la Ley (pág. 62): “formulen alegatos en un plazo de cinco días”
+  - artículo 21 de la Ley (pág. 9): “En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.”
+  - artículo 229 de la Ley (pág. 62): “Transcurrido dicho plazo se procederá sin mayor trámite a dictar la resolución que corresponda”
 
 ### Ruta `formular_alegatos` — Presentar tus alegatos
 
 Resume por qué el IMPI debe registrar tu marca.
 
-- artículo 229 del Ley (pág. 62): “formulen alegatos en un plazo de cinco días”
+- artículo 229 de la Ley (pág. 62): “formulen alegatos en un plazo de cinco días”
 
 **Párrafo-plantilla:**
 
@@ -437,19 +437,19 @@ Resume por qué el IMPI debe registrar tu marca.
 - **Semáforo:** amarillo — Depende de otro juicio: conviene asesoría para darle seguimiento.
 - **Frases que lo reconocen:** `se suspende el tramite`, `suspension del tramite`, `queda suspendid`
 - **Fundamento:**
-  - artículo 228 del Ley (pág. 61): “El Instituto suspenderá el trámite de una solicitud de registro o publicación, en los siguientes casos:”
+  - artículo 228 de la Ley (pág. 61): “El Instituto suspenderá el trámite de una solicitud de registro o publicación, en los siguientes casos:”
 
 ## Fundamentos generales (plazos, notificaciones, transitorio)
 
-- **computo_meses** — artículo 21 del Ley (pág. 9): “Tratándose de términos referidos a meses o años, el cómputo se hará de fecha a fecha, considerando incluso los días inhábiles.”
+- **computo_meses** — artículo 21 de la Ley (pág. 9): “Tratándose de términos referidos a meses o años, el cómputo se hará de fecha a fecha, considerando incluso los días inhábiles.”
 - **computo_meses** — artículo 7 del Reglamento (pág. 2): “se entenderá que el plazo concluye el mismo número de día del mes o año de calendario que corresponda.”
-- **computo_dias** — artículo 21 del Ley (pág. 9): “En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.”
-- **inicio** — artículo 21 del Ley (pág. 9): “Los plazos comenzarán a correr a partir del día hábil siguiente al que surta efectos la notificación respectiva.”
+- **computo_dias** — artículo 21 de la Ley (pág. 9): “En los plazos fijados por esta Ley en días, se computarán únicamente los hábiles.”
+- **inicio** — artículo 21 de la Ley (pág. 9): “Los plazos comenzarán a correr a partir del día hábil siguiente al que surta efectos la notificación respectiva.”
 - **inicio** — artículo 28 del Reglamento (pág. 7): “Con independencia de la forma en que se practique la notificación, los plazos comenzarán a correr el día hábil siguiente al que ésta surta efectos.”
 - **ajuste** — artículo 7 del Reglamento (pág. 2): “Los plazos que se fijen por mes o por año, cuando no exista el mismo número de día en el mes de calendario correspondiente, concluirán el primer día hábil del siguiente mes de calendario.”
 - **ajuste** — artículo 7 del Reglamento (pág. 2): “Si un plazo fijado en meses o años expira en un día inhábil, ese plazo expirará el primer día hábil siguiente.”
-- **adicional** — artículo 226, párrafo primero del Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
-- **adicional** — artículo 226, párrafo segundo del Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
+- **adicional** — artículo 226, párrafo primero de la Ley (pág. 61): “La persona interesada tendrá un plazo adicional de dos meses para manifestarse respecto a los requisitos, oposiciones o impedimentos a que se refiere el artículo anterior, sin que medie solicitud y comprobando el pago de la tarifa que corresponda al mes en que se dé cumplimiento.”
+- **adicional** — artículo 226, párrafo segundo de la Ley (pág. 61): “El plazo adicional, se contará a partir del día hábil siguiente al del vencimiento del plazo de dos meses previsto en el artículo 225 anterior.”
 - **adicional** — artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
 - **adicional** — artículo 8 del Reglamento (pág. 2): “Los plazos adicionales señalados en el párrafo que antecede serán improrrogables.”
 - **surtimiento_gaceta** — artículo 25 del Reglamento (pág. 7): “Las notificaciones efectuadas a través de la Gaceta surtirán efectos en la fecha que en la propia Gaceta lo indique o, en caso de no indicarse, al día hábil siguiente de aquél en que ésta se ponga en circulación”
@@ -457,15 +457,15 @@ Resume por qué el IMPI debe registrar tu marca.
 - **surtimiento_electronica** — artículo 26 del Reglamento (pág. 7): “la notificación se tendrá por hecha el día hábil siguiente a los días quince y último de cada mes.”
 - **surtimiento_personal** — artículo 27 del Reglamento (pág. 7): “Las notificaciones realizadas por correo certificado con acuse de recibo o servicios de mensajería especializada, así como las efectuadas de manera personal surtirán efectos el día en que éstas se practiquen.”
 - **inhabiles** — artículo 9 del Reglamento (pág. 2): “La persona Titular de la Dirección General del Instituto dará a conocer mediante Acuerdo los días que se considerarán como inhábiles”
-- **transitorio_2026** — artículo Segundo transitorio (DOF 03-04-2026) del Ley (pág. 116): “Los asuntos que se encuentren pendientes de resolución a la entrada en vigor del presente Decreto se concluirán conforme a las disposiciones vigentes al momento de su inicio.”
-- **nuevo_tramite** — artículo 227, párrafo primero del Ley (pág. 61): “Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.”
+- **transitorio_2026** — artículo Segundo transitorio (DOF 03-04-2026) de la Ley (pág. 116): “Los asuntos que se encuentren pendientes de resolución a la entrada en vigor del presente Decreto se concluirán conforme a las disposiciones vigentes al momento de su inicio.”
+- **nuevo_tramite** — artículo 227, párrafo primero de la Ley (pág. 61): “Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.”
 - **nuevo_tramite** — artículo 117 del Reglamento (pág. 21): “se entenderá que la representación de la marca solicitada ha sido modificada y se considerará como un nuevo trámite cuando se modifique la proporción, diseño, color, disposición o adicione cualquier otro elemento que no coincida con el originalmente presentado en la solicitud inicial.”
 
 ## Fuera de alcance hoy
 
-- **Declaración de uso (a los tres años del registro).** Obligación posterior al registro. Fuera de alcance hoy. (artículo 233 del Ley (pág. 63))
-- **Renovación del registro (cada diez años).** Obligación posterior al registro. Fuera de alcance hoy. (artículo 178 del Ley (pág. 52)) (artículo 237 del Ley (pág. 64))
-- **Medios de defensa contra una negativa de registro.** La negativa se comunica por escrito con sus motivos. Los medios de defensa (recurso o juicio) no están en la Ley ni en el Reglamento de fuentes/: sin fundamento localizado. Fuera de alcance hoy. (artículo 230, párrafo segundo del Ley (pág. 62))
+- **Declaración de uso (a los tres años del registro).** Obligación posterior al registro. Fuera de alcance hoy. (artículo 233 de la Ley (pág. 63))
+- **Renovación del registro (cada diez años).** Obligación posterior al registro. Fuera de alcance hoy. (artículo 178 de la Ley (pág. 52)) (artículo 237 de la Ley (pág. 64))
+- **Medios de defensa contra una negativa de registro.** La negativa se comunica por escrito con sus motivos. Los medios de defensa (recurso o juicio) no están en la Ley ni en el Reglamento de fuentes/: sin fundamento localizado. Fuera de alcance hoy. (artículo 230, párrafo segundo de la Ley (pág. 62))
 - **Requerimientos a la persona que se opone (oponente).** Se dirigen al oponente, no al solicitante. Fuera de alcance hoy. (artículo 113 del Reglamento (pág. 20))
 
 ## Dudas para validar
