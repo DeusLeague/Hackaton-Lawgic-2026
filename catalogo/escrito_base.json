@@ -14,10 +14,143 @@
       ],
       "hueco": {
         "id": "nombre_promovente",
-        "pregunta": "¿Cuál es tu nombre completo (o el de tu empresa), tal como aparece en tu solicitud?",
+        "pregunta": "¿Cuál es el nombre completo de la persona o empresa que solicitó la marca, tal como aparece en la solicitud?",
         "ayuda": "Escríbelo igual que en la solicitud de registro.",
         "ejemplo": "Rosa María Treviño Alcántara"
-      }
+      },
+      "otros_huecos": [
+        {
+          "id": "tipo_oferta",
+          "pregunta": "¿Tu marca es para productos o para servicios?",
+          "tipo": "opcion",
+          "ejemplo": "productos",
+          "ayuda": "Clases 1 a 34: productos. Clases 35 a 45: servicios.",
+          "opciones": [
+            {
+              "valor": "productos",
+              "etiqueta": "Productos (clases 1 a 34)"
+            },
+            {
+              "valor": "servicios",
+              "etiqueta": "Servicios (clases 35 a 45)"
+            }
+          ]
+        },
+        {
+          "id": "quien_firma",
+          "pregunta": "¿Quién va a firmar el escrito?",
+          "tipo": "opcion",
+          "ejemplo": "propio",
+          "ayuda": "Una empresa siempre firma por medio de su representante.",
+          "opciones": [
+            {
+              "valor": "propio",
+              "etiqueta": "Yo, y la solicitud está a mi nombre"
+            },
+            {
+              "valor": "rep_fisica",
+              "etiqueta": "Represento a la persona que solicitó la marca"
+            },
+            {
+              "valor": "rep_moral",
+              "etiqueta": "Represento a la empresa que solicitó la marca"
+            }
+          ]
+        },
+        {
+          "id": "nombre_representante",
+          "pregunta": "¿Cuál es el nombre completo de quien firma como representante?",
+          "ejemplo": "Persona Representante Ficticia",
+          "si": {
+            "quien_firma": [
+              "rep_fisica",
+              "rep_moral"
+            ]
+          }
+        },
+        {
+          "id": "acredita_representacion",
+          "pregunta": "¿Cómo demuestras que representas al solicitante?",
+          "tipo": "opcion",
+          "ejemplo": "acreditada",
+          "ayuda": "La Ley pide acreditar la personalidad de quien firma por otra persona (art. 27).",
+          "si": {
+            "quien_firma": [
+              "rep_fisica",
+              "rep_moral"
+            ]
+          },
+          "opciones": [
+            {
+              "valor": "acreditada",
+              "etiqueta": "Ya está acreditado en este expediente",
+              "texto": "personalidad que tengo debidamente acreditada en el expediente citado al rubro"
+            },
+            {
+              "valor": "carta_poder",
+              "etiqueta": "Con una carta poder firmada ante dos testigos, que voy a anexar",
+              "texto": "personalidad que acredito con la carta poder simple suscrita ante dos personas testigos que acompaño al presente, en términos del artículo 27 de la Ley Federal de Protección a la Propiedad Industrial",
+              "fundamento": [
+                {
+                  "fuente": "LFPPI",
+                  "articulo": "27",
+                  "texto": "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;",
+                  "fraccion": "I",
+                  "pagina": 10
+                },
+                {
+                  "fuente": "LFPPI",
+                  "articulo": "27",
+                  "texto": "En este caso, en la carta poder deberá manifestarse que quien la otorga cuenta con facultades para ello y citarse el instrumento en el que consten dichas facultades.",
+                  "fraccion": "II",
+                  "pagina": 10
+                }
+              ],
+              "documentos": [
+                "Carta poder simple con nombre y firma de dos testigos; si la otorga una empresa, debe decir que quien firma tiene facultades y citar el instrumento donde constan (art. 27, fracción II, de la Ley)"
+              ]
+            },
+            {
+              "valor": "protesta",
+              "etiqueta": "He sido el mismo representante desde que se presentó la solicitud, y lo declaro bajo protesta",
+              "texto": "manifestando bajo protesta de decir verdad que cuento con facultades suficientes para actuar y que soy la misma persona representante desde el inicio del trámite, en términos del artículo 27, fracción V, de la Ley Federal de Protección a la Propiedad Industrial",
+              "fundamento": [
+                {
+                  "fuente": "LFPPI",
+                  "articulo": "27",
+                  "texto": "Mediante la manifestación bajo protesta de decir verdad de la persona representante de contar con facultades suficientes para actuar, siempre y cuando se trate de la misma persona desde el",
+                  "fraccion": "V",
+                  "pagina": 10
+                }
+              ],
+              "alerta": "Sólo sirve si la misma persona ha representado al solicitante desde el inicio hasta el final del trámite (art. 27, fracción V, de la Ley)."
+            },
+            {
+              "valor": "poder_dominio",
+              "etiqueta": "Con un poder para actos de dominio, que voy a anexar",
+              "texto": "personalidad que acredito con el poder para actos de dominio que acompaño al presente, en términos del artículo 27 de la Ley Federal de Protección a la Propiedad Industrial",
+              "fundamento": [
+                {
+                  "fuente": "LFPPI",
+                  "articulo": "27",
+                  "texto": "excepto cuando se trate de una solicitud de limitación de productos o servicios o la de cancelación voluntaria de un registro o publicación, en cuyo caso será necesario exhibir un poder, general o especial, para actos de dominio",
+                  "fraccion": "V",
+                  "pagina": 11
+                }
+              ],
+              "documentos": [
+                "Poder, general o especial, para actos de dominio"
+              ]
+            },
+            {
+              "valor": "no",
+              "etiqueta": "Todavía no tengo cómo demostrarlo",
+              "texto": "personalidad que acreditaré",
+              "impide": "Falta el documento que acredita a quien firma como representante (art. 27 de la Ley)."
+            }
+          ]
+        }
+      ]
     },
     {
       "id": "expediente",
@@ -134,7 +267,7 @@
     },
     {
       "id": "pago",
-      "descripcion": "Si tu respuesta causa una tarifa (por ejemplo, el plazo adicional), anexa el comprobante de pago. Consulta la tarifa vigente del IMPI.",
+      "descripcion": "Anexa el comprobante de pago de la tarifa que corresponda a tu respuesta. Consulta la tarifa vigente del IMPI.",
       "fundamento": [
         {
           "fuente": "Reg_LFPPI",
@@ -143,7 +276,25 @@
           "texto": "Presentar el comprobante de pago de la tarifa correspondiente.",
           "pagina": 3
         }
-      ]
+      ],
+      "hueco": {
+        "id": "pago_contestacion",
+        "pregunta": "¿Ya pagaste la tarifa por contestar y tienes el comprobante?",
+        "tipo": "opcion",
+        "ejemplo": "si",
+        "ayuda": "El escrito dice que acompañas el comprobante: no lo firmes si todavía no lo tienes.",
+        "opciones": [
+          {
+            "valor": "si",
+            "etiqueta": "Sí, y lo voy a anexar"
+          },
+          {
+            "valor": "no",
+            "etiqueta": "Todavía no",
+            "impide": "Falta pagar la tarifa y anexar el comprobante (art. 11, fracción VII, del Reglamento)."
+          }
+        ]
+      }
     },
     {
       "id": "representante",
@@ -155,6 +306,20 @@
           "fraccion": "X",
           "texto": "Presentar los documentos que acrediten el carácter de persona representante legal o apoderada, según corresponda",
           "pagina": 4
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "27",
+          "texto": "Mediante carta poder simple suscrita ante dos personas testigos, en México o en el extranjero, si la mandante es persona física nacional o extranjera;",
+          "fraccion": "I",
+          "pagina": 10
+        },
+        {
+          "fuente": "LFPPI",
+          "articulo": "27",
+          "texto": "En este caso, en la carta poder deberá manifestarse que quien la otorga cuenta con facultades para ello y citarse el instrumento en el que consten dichas facultades.",
+          "fraccion": "II",
+          "pagina": 10
         }
       ]
     }

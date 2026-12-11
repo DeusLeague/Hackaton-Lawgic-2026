@@ -4,6 +4,7 @@ La app (app.py) y las pruebas usan estas mismas funciones.
 """
 from __future__ import annotations
 
+import re
 from dataclasses import dataclass, field
 from datetime import date
 from typing import Optional
@@ -37,6 +38,12 @@ def respuestas_automaticas(lectura: Lectura) -> dict[str, str]:
         out["numero_expediente"] = lectura.expediente
     if lectura.titular:
         out["nombre_promovente"] = lectura.titular
+    if lectura.clase:
+        out["tipo_oferta"] = "productos" if lectura.clase <= 34 else "servicios"
+    if lectura.titular and E.RE_EMPRESA.search(lectura.titular):
+        out["quien_firma"] = "rep_moral"
+    if re.search(r"\bdise[ñn]o\b", lectura.denominacion or "", re.I):
+        out["tiene_diseno"] = "si"
     if lectura.anterioridades:
         art = {"registro": "el", "solicitud": "la", "expediente": "el"}
         partes = [f"{art.get(a.tipo, 'el')} {a.tipo} {a.numero} de la marca «{a.denominacion}»"
@@ -54,6 +61,9 @@ def textos_guia(sel: list[E.Seleccion], plazo: Optional[ResultadoPlazo]) -> list
         out += [r.nombre_claro, r.nombre_tecnico, r.que_te_piden, r.consecuencia, r.semaforo.regla] + r.documentos
         for ru in r.rutas:
             out += [ru.nombre, ru.explicacion, ru.regla_semaforo or ""] + ru.documentos
+            for h in ru.huecos:
+                out += [h.pregunta, h.ayuda or ""]
+                out += [x for o in h.opciones for x in [o.alerta or "", o.impide or ""] + o.documentos]
     if plazo:
         out += [p.fundamento for p in plazo.cadena] + plazo.alertas
     return out
@@ -62,8 +72,8 @@ def textos_guia(sel: list[E.Seleccion], plazo: Optional[ResultadoPlazo]) -> list
 def fechas_declaradas(sel: list[E.Seleccion], respuestas: dict[str, str]) -> set[date]:
     from motor.verificador import fechas_en
     out = set()
-    for h in E.huecos_requeridos(sel):
-        if h.tipo == "fecha" and respuestas.get(h.id):
+    for h in E.huecos_requeridos(sel, respuestas=respuestas):
+        if (h.tipo == "fecha" or h.id == "dato_corregido") and respuestas.get(h.id):
             out |= set(fechas_en(respuestas[h.id]))
     return out
 
@@ -75,7 +85,9 @@ class Salida:
     docx: bytes
     listo_para_firmar: bool
     faltantes: list[Hueco] = field(default_factory=list)
-    bloqueos: list[Bloqueo] = field(default_factory=list)
+    impide: list[str] = field(default_factory=list)   # por qué no puede salir para firma, según las respuestas
+    alertas: list[str] = field(default_factory=list)
+    bloqueos: list[Bloqueo] = field(default_factory=list)  # todo lo que impide firmar, incluido lo de `impide`
     color: str = "verde"
 
 
@@ -84,7 +96,7 @@ def articulos_aplicables(sel: list[E.Seleccion]) -> set[tuple[str, str, Optional
     citas: list[Cita] = list(cargar_escrito_base().citas())
     for s in sel:
         citas += s.req.fundamento + s.req.consecuencia_fundamento + (s.req.plazo.fundamento if s.req.plazo else [])
-        citas += s.ruta.citas() if hasattr(s.ruta, "citas") else s.ruta.fundamento
+        citas += s.ruta.citas()
     return {(c.fuente, c.articulo, c.fraccion) for c in citas} | {("LFPPI", "225", None)}
 
 
@@ -99,11 +111,13 @@ def generar(lectura: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str]
     e = E.construir(lectura, sel, respuestas, plazo, hoy, color, fecha_notificacion, fecha_solicitud)
     ajustar_por_vencimiento(e, plazo, hoy)
     quitar_afirmaciones_sin_respaldo(e, sel, respuestas, datos)
-    impiden = bloqueos(lectura, sel, respuestas, plazo, hoy, datos, e)
+    impide, alertas = E.avisos(sel, respuestas, fecha_solicitud or lectura.fecha_solicitud)
+    impiden = bloqueos(lectura, sel, respuestas, plazo, hoy, datos, e) + [Bloqueo(x) for x in impide]
     color = e.color = color_mayor([color] + [b.color for b in impiden])
-    E.agregar_instrucciones(e, sel, plazo, not any(x.req.id == 'falta_pago' for x in sel))
+    E.agregar_instrucciones(e, sel, plazo, not any(x.req.id == 'falta_pago' for x in sel), respuestas, alertas)
     if color in ("amarillo", "rojo"):
-        E.agregar_paquete_abogado(e, lectura, sel, plazo, {s.req.id: s.req.rutas for s in sel})
+        E.agregar_paquete_abogado(e, lectura, sel, plazo, {s.req.id: s.req.rutas for s in sel},
+                                  [b.texto for b in impiden], alertas)
     ajustar_por_vencimiento(e, plazo, hoy)
     citas = [c for s in sel for c in s.req.citas()] + cargar_escrito_base().citas()
     declaradas = {d for d in (fecha_notificacion, fecha_solicitud) if d}
@@ -116,12 +130,14 @@ def generar(lectura: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str]
     if color in ("amarillo", "rojo"):
         e.motivos_borrador.append(f"Semáforo {color}: revisa este escrito con un abogado antes de presentarlo.")
     e.motivos_borrador += [b.texto for b in impiden] + ver.motivos()
+    if faltantes:
+        e.motivos_borrador.append("Faltan respuestas: " + " ".join(h.pregunta for h in faltantes))
     docx = E.a_docx(e)
     if listo and not docx_fiel(docx, e):  # última barrera: se revisa el archivo, no sólo el modelo
         listo, e.borrador = False, True
         e.motivos_borrador.append("El archivo generado no coincide con el escrito revisado.")
         docx = E.a_docx(e)
-    return Salida(e, ver, docx, listo, faltantes, impiden, color)
+    return Salida(e, ver, docx, listo, faltantes, impide, alertas, impiden, color)
 
 
 def medio_sugerido(lectura: Lectura) -> str:

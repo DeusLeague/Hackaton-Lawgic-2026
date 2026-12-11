@@ -214,6 +214,7 @@ class Lectura:
     fecha_solicitud: Optional[date] = None
     denominacion: Optional[str] = None
     titular: Optional[str] = None
+    clase: Optional[int] = None   # clase de Niza: 1-34 productos, 35-45 servicios
     anterioridades: list[Anterioridad] = field(default_factory=list)
     es_escrito_oposicion: bool = False  # el documento es la oposición de un tercero, no un oficio del IMPI
     fuera_de_alcance: Optional[str] = None  # qué es el documento, si no es un requerimiento del registro de marca
@@ -278,6 +279,9 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
         m = re.search(r"(?im)^\s*signo distintivo\s*:\s*([^\n]{1,80})", original)
         if m:
             lec.denominacion = " ".join(m.group(1).split()).rstrip(" .")
+    m = re.search(r"\bclase\s*(?:internacional\s*)?:?\s*(\d{1,2})\b", norm)
+    if m and 1 <= int(m.group(1)) <= 45:
+        lec.clase = int(m.group(1))
     m = re.search(r"(?im)^\s*titular\s*:\s*([^\n(]{3,80})", original)
     if m:
         lec.titular = " ".join(m.group(1).split()).rstrip(" ,.;")

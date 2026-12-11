@@ -154,12 +154,6 @@ def contradicciones(e: E.Escrito, lec: Lectura, sel: list[E.Seleccion], respuest
         out.append(Bloqueo(f"El solicitante que escribiste no coincide con el titular del oficio ({lec.titular})."))
     if vencido(plazo, hoy) and re.search(r"dentro del plazo|en tiempo y forma", cuerpo):
         out.append(Bloqueo("El escrito afirma que se presenta a tiempo, pero el plazo ya venció.", "rojo"))
-    # Una empresa no comparece por propio derecho: lo hace su representante.
-    if "por mi propio derecho" in cuerpo and re.search(
-            r"\bs\.? ?a\.?(?: p\.? ?i\.?)?(?: b\.?)?\b(?: de c\.? ?v\.?)?|\bs\.? de r\.? ?l\b|\bs\.? ?a\.? ?s\b|"
-            r"\bs\.? ?c\.?$|\ba\.? ?c\.?$|sociedad|asociacion civil|cooperativa", nombre):
-        out.append(Bloqueo("El solicitante parece una empresa y el escrito dice «por mi propio derecho». Una empresa "
-                           "contesta por medio de su representante, que debe acreditar sus facultades.", "amarillo"))
     atendidos = {s.req.id for s in sel}
     faltan = [h.id for h in lec.hallazgos if h.id not in atendidos and h.id not in NO_PIDEN_RESPUESTA]
     if faltan:
