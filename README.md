@@ -1,5 +1,7 @@
 # Del oficio a la contestación
 
+> App que permite a un comerciante dilucidar la complejidad del oficio recibido del IMPI, y lo apoya a contestar en casos viables, sin necesidad de un abogado.
+
 App local, **sin IA en tiempo de ejecución**, para que una persona sin formación jurídica entienda un requerimiento
 del IMPI durante el registro de su marca y salga con el escrito de contestación que sólo tiene que firmar y presentar.
 Cuando el caso lo amerita, entrega además un paquete para su abogado.
