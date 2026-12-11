@@ -190,7 +190,7 @@ for s in selecciones:
     color = max([color, color_ruta(s.req, s.ruta)], key=["verde", "amarillo", "rojo"].index)
 icono, texto_color = SEMAFORO[color]
 plazo = plazo_para([s.req for s in selecciones], surte, fecha_sol)
-salida = generar(lec, selecciones, respuestas, plazo, hoy, color)
+salida = generar(lec, selecciones, respuestas, plazo, hoy, color, fecha_medio, fecha_sol)
 
 st.markdown(f"Semáforo del oficio: {icono} **{texto_color}** (manda el color más alto).")
 v = salida.verificacion

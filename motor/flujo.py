@@ -76,13 +76,15 @@ class Salida:
 
 
 def generar(lectura: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str],
-            plazo: Optional[ResultadoPlazo], hoy: date, color: str) -> Salida:
-    e = E.construir(lectura, sel, respuestas, plazo, hoy, color)
+            plazo: Optional[ResultadoPlazo], hoy: date, color: str,
+            fecha_notificacion: Optional[date] = None, fecha_solicitud: Optional[date] = None) -> Salida:
+    e = E.construir(lectura, sel, respuestas, plazo, hoy, color, fecha_notificacion, fecha_solicitud)
     E.agregar_instrucciones(e, sel, plazo)
     if color in ("amarillo", "rojo"):
         E.agregar_paquete_abogado(e, lectura, sel, plazo, {s.req.id: s.req.rutas for s in sel})
     citas = [c for s in sel for c in s.req.citas()] + cargar_escrito_base().citas()
-    permitidas = {hoy} | lectura.fechas() | (plazo.fechas() if plazo else set()) | fechas_declaradas(sel, respuestas)
+    declaradas = {d for d in (fecha_notificacion, fecha_solicitud) if d}
+    permitidas = {hoy} | declaradas | lectura.fechas() | (plazo.fechas() if plazo else set()) | fechas_declaradas(sel, respuestas)
     ver = verificar(E.texto_plano(e), textos_guia(sel, plazo), citas, permitidas)
     faltantes = E.huecos_faltantes(sel, respuestas)
     e.borrador = color in ("amarillo", "rojo") or not ver.ok or bool(faltantes)

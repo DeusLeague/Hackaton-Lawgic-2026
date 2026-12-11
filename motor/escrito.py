@@ -22,6 +22,7 @@ from motor.plazos import ResultadoPlazo, fecha_corta
 AVISO = ("Esto no es asesoría legal. Este documento se generó con una herramienta informativa a partir de "
          "tus respuestas; revísalo antes de firmarlo.")
 MARCA_AGUA = "BORRADOR — REVÍSALO CON UN ABOGADO ANTES DE PRESENTAR"
+ORDINALES_F = ["PRIMERA", "SEGUNDA", "TERCERA", "CUARTA", "QUINTA", "SEXTA", "SÉPTIMA", "OCTAVA"]
 ORDINALES = ["PRIMERO", "SEGUNDO", "TERCERO", "CUARTO", "QUINTO", "SEXTO", "SÉPTIMO", "OCTAVO"]
 ROMANOS = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"]
 MESES = ["enero", "febrero", "marzo", "abril", "mayo", "junio", "julio", "agosto",
@@ -61,7 +62,9 @@ def rellenar(plantilla: str, respuestas: dict[str, str]) -> str:
     def sub(m):
         v = (respuestas.get(m.group(1)) or "").strip()
         return v if v else m.group(0)
-    return RE_HUECO.sub(sub, plantilla)
+    texto = RE_HUECO.sub(sub, plantilla)
+    # Contracciones obligatorias cuando la respuesta empieza con "el" ("respecto de el registro" -> "del registro").
+    return re.sub(r"\b(de|a) el\b", lambda m: m.group(1) + "l", texto)
 
 
 def huecos_requeridos(selecciones: list[Seleccion], base: Optional[EscritoBase] = None) -> list:
@@ -85,45 +88,119 @@ def color_de(selecciones: list[Seleccion], no_reconocidos: int = 0) -> str:
     return color_mayor(colores)
 
 
+ASUNTOS = {"forma_productos_servicios": "REQUISITOS", "forma_datos_solicitud": "REQUISITOS",
+           "falta_pago": "REQUISITOS", "personalidad": "REQUISITOS", "prioridad": "REQUISITOS",
+           "anterioridad_173_xviii": "CITA DE ANTERIORIDAD", "impedimento_descriptivo_173_iv": "IMPEDIMENTO LEGAL",
+           "impedimento_absoluto_otro": "IMPEDIMENTO LEGAL", "oposicion": "OPOSICIÓN", "alegatos_229": "ALEGATOS"}
+PROEMIO = {"REQUISITOS": "diversos requisitos", "CITA DE ANTERIORIDAD": "una cita de anterioridad",
+           "IMPEDIMENTO LEGAL": "un impedimento legal", "OPOSICIÓN": "la oposición presentada a mi solicitud",
+           "ALEGATOS": "la apertura del periodo de alegatos"}
+
+
+def _derecho(selecciones: list[Seleccion]) -> str:
+    """Párrafo DERECHO armado sólo con los artículos (y fracciones) citados en el catálogo para lo elegido."""
+    por_fuente: dict[str, dict[str, list[str]]] = {"LFPPI": {}, "Reg_LFPPI": {}}
+    for s in selecciones:
+        for c in s.req.fundamento + s.ruta.fundamento:
+            if not c.articulo.split()[0].isdigit():
+                continue
+            fr = por_fuente[c.fuente].setdefault(c.articulo, [])
+            if c.fraccion and c.fraccion not in fr:
+                fr.append(c.fraccion)
+    def lista(arts: dict[str, list[str]]) -> str:
+        xs = []
+        for a in sorted(arts, key=lambda a: int(a.split()[0])):
+            fr = arts[a]
+            xs.append(a if not fr else f"{a}, fracción {fr[0]}" if len(fr) == 1
+                      else f"{a}, fracciones {', '.join(fr[:-1])} y {fr[-1]}")
+        return xs[0] if len(xs) == 1 else "; ".join(xs[:-1]) + " y " + xs[-1]
+    nombres = {"LFPPI": "de la Ley Federal de Protección a la Propiedad Industrial",
+               "Reg_LFPPI": "del Reglamento de la Ley Federal de Protección a la Propiedad Industrial"}
+    partes = [f"{'el artículo' if len(arts) == 1 else 'los artículos'} {lista(arts)} {nombres[f]}"
+              for f, arts in por_fuente.items() if arts]
+    return "Son aplicables al presente asunto " + ", así como ".join(partes) + "."
+
+
 def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[str, str],
-              plazo: Optional[ResultadoPlazo], hoy: date, color: str) -> Escrito:
+              plazo: Optional[ResultadoPlazo], hoy: date, color: str,
+              fecha_notificacion: Optional[date] = None, fecha_solicitud: Optional[date] = None) -> Escrito:
     e = Escrito(color=color)
     B = lambda tipo, texto="", seccion="escrito": e.bloques.append(Bloque(tipo, texto, seccion))
     r = respuestas
     denominacion = lectura.denominacion or "la marca solicitada"
+    fecha_notificacion = fecha_notificacion or (plazo.surte if plazo else None)
+    fecha_solicitud = fecha_solicitud or lectura.fecha_solicitud
 
-    # Encabezado
-    B("centrado", "INSTITUTO MEXICANO DE LA PROPIEDAD INDUSTRIAL")
-    B("parrafo", "Presente.")
-    B("derecha", f"Expediente: {rellenar('[[numero_expediente]]', r)}")
-    B("derecha", f"Marca: {denominacion}")
+    # Rubro
+    asuntos = list(dict.fromkeys(ASUNTOS.get(s.req.id, "REQUISITOS") for s in selecciones))
+    B("derecha", f"EXPEDIENTE DE MARCA: {rellenar('[[numero_expediente]]', r)}")
+    B("derecha", f"SIGNO DISTINTIVO: {denominacion}")
+    if lectura.numero_oficio:
+        B("derecha", f"OFICIO: {lectura.numero_oficio}")
+    B("derecha", "ASUNTO: CONTESTACIÓN A OFICIO DE " + " Y ".join(asuntos) + ".")
+    # Destinatario
+    for linea in ("H. INSTITUTO MEXICANO DE LA PROPIEDAD INDUSTRIAL", "DIRECCIÓN DIVISIONAL DE MARCAS",
+                  "P R E S E N T E."):
+        B("negrita", linea)
+    # Comparecencia
+    B("parrafo", rellenar(
+        "[[nombre_promovente]], por mi propio derecho y en mi carácter de solicitante de la marca citada al rubro, "
+        "señalando como domicilio para oír y recibir notificaciones el ubicado en [[domicilio_notificaciones]] y "
+        "como correo electrónico [[correo_electronico]], ante esta H. Autoridad respetuosamente comparezco y:", r))
+    B("titulo", "E X P O N G O")
     oficio = f"oficio {lectura.numero_oficio}" if lectura.numero_oficio else "oficio"
     if lectura.fecha_oficio:
         oficio += f" de fecha {fecha_texto(lectura.fecha_oficio)}"
-    B("derecha", f"Asunto: Se da contestación al {oficio}.")
-    # Promovente
-    B("parrafo", rellenar(
-        "[[nombre_promovente]], por mi propio derecho, en mi carácter de solicitante de la marca citada al rubro, "
-        "señalando como domicilio para oír y recibir notificaciones el ubicado en [[domicilio_notificaciones]] y "
-        "como correo electrónico [[correo_electronico]], ante ese Instituto respetuosamente comparezco para exponer:", r))
-    notif = f", notificado el {fecha_texto(plazo.surte)}" if plazo else ""
-    B("parrafo", f"Que por medio del presente escrito doy contestación al {oficio}{notif}, emitido dentro del "
-                 f"expediente citado al rubro, en los términos siguientes:")
+    notif = (f", el cual manifiesto bajo protesta de decir verdad que me fue notificado el "
+             f"{fecha_texto(fecha_notificacion)}") if fecha_notificacion else ""
+    temas = [PROEMIO[a] for a in asuntos]
+    temas = temas[0] if len(temas) == 1 else ", ".join(temas[:-1]) + " y " + temas[-1]
+    B("parrafo", f"Que por medio del presente escrito, dentro del plazo concedido por esa H. Autoridad, vengo a dar "
+                 f"contestación al {oficio}{notif}, mediante el cual esa H. Autoridad me comunicó {temas}.")
+    # Antecedentes
+    B("titulo", "A N T E C E D E N T E S")
+    ant = []
+    if fecha_solicitud:
+        ant.append(f"Con fecha {fecha_texto(fecha_solicitud)} presenté ante ese Instituto la solicitud de registro "
+                   f"de la marca {denominacion}, a la que correspondió el expediente citado al rubro.")
+    else:
+        ant.append(f"Presenté ante ese Instituto la solicitud de registro de la marca {denominacion}, a la que "
+                   f"correspondió el expediente citado al rubro.")
+    ant.append(f"Mediante el {oficio}, esa H. Autoridad me comunicó lo señalado en el proemio y me concedió plazo "
+               f"para manifestar lo que a mi derecho convenga.")
+    for i, a in enumerate(ant):
+        B("parrafo", f"{ROMANOS[i]}. {a}")
     # Manifestaciones
-    B("titulo", "MANIFESTACIONES")
+    B("titulo", "M A N I F E S T A C I O N E S")
     for i, s in enumerate(selecciones):
-        B("subtitulo", f"{ROMANOS[i]}. Respecto de: {s.req.nombre_tecnico}.")
+        B("subtitulo", f"{ORDINALES[i]}. RESPECTO DE: {s.req.nombre_tecnico.upper()}.")
         for parrafo in rellenar(s.ruta.plantilla, r).split("\n\n"):
             B("parrafo", parrafo)
+    # Pruebas
+    pruebas = list(dict.fromkeys(rellenar(p, r) for s in selecciones for p in s.ruta.pruebas))
+    if pruebas:
+        B("titulo", "P R U E B A S")
+        for i, p in enumerate(pruebas):
+            B("parrafo", f"{ORDINALES_F[i]}. {p}")
+    # Derecho
+    B("titulo", "D E R E C H O")
+    B("parrafo", _derecho(selecciones))
     # Petitorios
-    B("titulo", "PUNTOS PETITORIOS")
-    petitorios = [f"Tener por presentado en tiempo y forma este escrito, por el que doy contestación al {oficio}.",
-                  "Tener por atendidos los requerimientos formulados y continuar con el trámite de registro de "
-                  f"la marca {denominacion}."]
+    B("parrafo", "Por lo anteriormente expuesto,")
+    B("titulo", "P I D O")
+    petitorios = [f"Tener por presentado en tiempo y forma este escrito, desahogando el {oficio}.",
+                  "Tener por formuladas las manifestaciones contenidas en el presente escrito y, en su caso, por "
+                  "subsanados los requisitos señalados."]
+    if pruebas:
+        petitorios.append("Tener por ofrecidas y, en su caso, exhibidas las pruebas relacionadas en el presente escrito.")
+    if any(s.req.documentos or s.ruta.documentos for s in selecciones):
+        petitorios.append("Tener por exhibidos los documentos que se acompañan al presente escrito.")
+    petitorios.append(f"Continuar con el trámite de registro de la marca {denominacion}, en términos del artículo "
+                      f"225 de la Ley Federal de Protección a la Propiedad Industrial.")
     for i, p in enumerate(petitorios):
         B("parrafo", f"{ORDINALES[i]}.- {p}")
-    B("centrado", "PROTESTO LO NECESARIO")
-    B("centrado", rellenar(f"[[lugar_firma]], a {fecha_texto(hoy)}.", r))
+    B("centrado", "A T E N T A M E N T E")
+    B("centrado", rellenar("[[lugar_firma]], a la fecha de su presentación.", r))
     B("firma", rellenar("[[nombre_promovente]]", r))
     return e
 
@@ -216,7 +293,7 @@ def a_docx(e: Escrito) -> bytes:
             p = doc.add_paragraph()
             p.alignment = WD_ALIGN_PARAGRAPH.CENTER
             p.add_run(b.texto).bold = True
-        elif b.tipo == "subtitulo":
+        elif b.tipo in ("subtitulo", "negrita"):
             doc.add_paragraph().add_run(b.texto).bold = True
         elif b.tipo == "centrado":
             p = doc.add_paragraph(b.texto)

@@ -122,15 +122,15 @@ Explicas en qué se distingue tu marca: cómo se ve, cómo suena, qué significa
 
 **Párrafo-plantilla:**
 
-> En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que la marca que solicito no es idéntica ni semejante en grado de confusión a dichas marcas, por las razones siguientes:
-> En cuanto a los signos: [[diferencias_signos]].
-> En cuanto a los productos o servicios: [[diferencias_productos]].
-> Por lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.
+> En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o servicios. Ninguno de los dos concurre de manera suficiente en el caso, como se expone a continuación.
+> Primero. Los signos deben apreciarse en su conjunto, atendiendo a su impresión general en sus aspectos fonético, gráfico y conceptual, y no por sus elementos aislados. Así apreciados, producen una impresión distinta, porque [[diferencias_signos]].
+> Segundo. La coincidencia en una misma clase no implica similitud automática de los productos: la comparación debe hacerse producto contra producto, atendiendo a su naturaleza, finalidad, destinatarios y canales de comercialización. En el caso, [[diferencias_productos]].
+> En consecuencia, valorados conjuntamente ambos elementos, no existe un riesgo de que el público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.
 
 **Preguntas:**
 - `[[anterioridades_citadas]]` — ¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)
-- `[[diferencias_signos]]` — ¿En qué se ve, suena o significa distinto tu marca?
-- `[[diferencias_productos]]` — ¿En qué son distintos tus productos y los de esas marcas?
+- `[[diferencias_signos]]` — ¿En qué se ve, suena o significa distinto tu marca, vista completa?
+- `[[diferencias_productos]]` — ¿Para qué sirven, a quién se venden y dónde se venden tus productos, comparados con los de esas marcas?
 
 ### Ruta `consentimiento` — Presentar un permiso por escrito del dueño de la otra marca (semáforo amarillo)
 
@@ -195,7 +195,7 @@ Explicas qué tiene de original tu marca vista completa: palabras inventadas, ju
 
 **Párrafo-plantilla:**
 
-> En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que la marca que solicito, considerada en el conjunto de sus características, no es descriptiva de los productos que pretende distinguir, por las razones siguientes: [[razones_no_descriptiva]].
+> En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que la marca que solicito, considerada en el conjunto de sus características, no es descriptiva de los productos que pretende distinguir. La fracción IV se refiere a los signos que, considerando el conjunto de sus características, describen los productos; no alcanza a los signos evocativos, que sólo sugieren una idea y exigen del consumidor un esfuerzo de imaginación para relacionarla con el producto. En el caso, [[razones_no_descriptiva]].
 > Por lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.
 
 **Preguntas:**
@@ -292,7 +292,7 @@ Respondes los argumentos de quien se opuso y ofreces tus pruebas.
 **Párrafo-plantilla:**
 
 > En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente solicitud, con fundamento en los artículos 221, 224 y 225 de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].
-> Asimismo, con fundamento en el artículo 222 de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las siguientes pruebas: [[pruebas_oposicion]].
+> Asimismo, con fundamento en el artículo 222 de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las pruebas que se relacionan en el capítulo respectivo.
 
 **Preguntas:**
 - `[[nombre_oponente]]` — ¿Quién presentó la oposición?

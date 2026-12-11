@@ -54,10 +54,11 @@ class Ruta(BaseModel):
     huecos: list[Hueco] = Field(default_factory=list)
     semaforo: Optional[Color] = None  # si la ruta sube el color del requerimiento
     regla_semaforo: Optional[str] = None
+    pruebas: list[str] = Field(default_factory=list)  # pruebas que se ofrecen (pueden llevar [[huecos]])
 
     @model_validator(mode="after")
     def _huecos_declarados(self):
-        usados = set(RE_HUECO.findall(self.plantilla))
+        usados = set(RE_HUECO.findall(self.plantilla + " ".join(self.pruebas)))
         declarados = {h.id for h in self.huecos}
         if usados - declarados:
             raise ValueError(f"Ruta {self.id}: huecos sin pregunta {sorted(usados - declarados)}")

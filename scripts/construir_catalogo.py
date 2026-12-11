@@ -88,6 +88,13 @@ PLAZO_225 = Plazo(meses=2, desde="El día hábil siguiente a que surte efectos l
 CONSEC_ABANDONO = "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite)."
 
 
+PRUEBAS_EXP = ["DOCUMENTAL PÚBLICA. Consistente en las constancias que integran el expediente citado al rubro, "
+               "incluidas la solicitud y la representación del signo solicitado.",
+               "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto "
+               "favorezca mis intereses.",
+               "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."]
+
+
 def H(id, pregunta, ejemplo=None, ayuda=None, tipo="texto"):
     return Hueco(id=id, pregunta=pregunta, ejemplo=ejemplo, ayuda=ayuda, tipo=tipo)
 
@@ -198,22 +205,35 @@ REQS.append(Requerimiento(
                           "productos se aplica."),
              fundamento=[L173_XVIII, L225_COMUNICA],
              plantilla=("En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, "
-                        + LEY_TXT + ", respecto de [[anterioridades_citadas]], manifiesto que la marca que solicito no "
-                        "es idéntica ni semejante en grado de confusión a dichas marcas, por las razones siguientes:\n\n"
-                        "En cuanto a los signos: [[diferencias_signos]].\n\n"
-                        "En cuanto a los productos o servicios: [[diferencias_productos]].\n\n"
-                        "Por lo anterior, solicito que se tenga por superado el impedimento y se continúe con el "
-                        "trámite, en términos del artículo 225 " + LEY_TXT + "."),
+                        + LEY_TXT + ", respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se "
+                        "actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o "
+                        "semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o "
+                        "servicios. Ninguno de los dos concurre de manera suficiente en el caso, como se expone a "
+                        "continuación.\n\n"
+                        "Primero. Los signos deben apreciarse en su conjunto, atendiendo a su impresión general en sus "
+                        "aspectos fonético, gráfico y conceptual, y no por sus elementos aislados. Así apreciados, "
+                        "producen una impresión distinta, porque [[diferencias_signos]].\n\n"
+                        "Segundo. La coincidencia en una misma clase no implica similitud automática de los productos: "
+                        "la comparación debe hacerse producto contra producto, atendiendo a su naturaleza, finalidad, "
+                        "destinatarios y canales de comercialización. En el caso, [[diferencias_productos]].\n\n"
+                        "En consecuencia, valorados conjuntamente ambos elementos, no existe un riesgo de que el "
+                        "público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito "
+                        "que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del "
+                        "artículo 225 " + LEY_TXT + "."),
              huecos=[H("anterioridades_citadas", "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
                        ejemplo="las marcas citadas en el oficio", tipo="texto_largo"),
-                     H("diferencias_signos", "¿En qué se ve, suena o significa distinto tu marca?",
-                       ejemplo="mi marca se compone de dos palabras que, en conjunto, se leen y pronuncian de forma "
-                               "distinta y evocan una idea diferente a la de las marcas citadas",
+                     H("diferencias_signos", "¿En qué se ve, suena o significa distinto tu marca, vista completa?",
+                       ayuda="Piensa en cómo se escribe, cómo se pronuncia, qué idea transmite y qué dibujo o colores lleva.",
+                       ejemplo="mi marca se integra por dos palabras que, leídas en conjunto, tienen una pronunciación, "
+                               "una estructura y un significado distintos a los de las marcas citadas",
                        tipo="texto_largo"),
-                     H("diferencias_productos", "¿En qué son distintos tus productos y los de esas marcas?",
-                       ejemplo="mis productos son pan y repostería que vendo en mi propio establecimiento, mientras "
-                               "que las marcas citadas amparan productos de otra naturaleza y canal de venta",
+                     H("diferencias_productos", "¿Para qué sirven, a quién se venden y dónde se venden tus productos, "
+                                                "comparados con los de esas marcas?",
+                       ejemplo="mis productos son pan y repostería elaborados y vendidos al público en mi propio "
+                               "establecimiento, mientras que las marcas citadas amparan productos de distinta "
+                               "naturaleza y finalidad, que se comercializan por canales diferentes",
                        tipo="texto_largo")],
+             pruebas=PRUEBAS_EXP,
              semaforo="amarillo", regla_semaforo="Argumentar la confusión es técnico: conviene asesoría."),
         Ruta(id="consentimiento",
              nombre="Presentar un permiso por escrito del dueño de la otra marca",
@@ -242,6 +262,8 @@ REQS.append(Requerimiento(
                        ejemplo="Comercializadora Ficticia, S.A. de C.V."),
                      H("anterioridad_consentida", "¿Qué marca o registro cubre ese permiso?",
                        ejemplo="el registro citado en el oficio")],
+             pruebas=["DOCUMENTAL PRIVADA. Consistente en el escrito de consentimiento otorgado por "
+                      "[[titular_anterioridad]], que se acompaña al presente."] + PRUEBAS_EXP[1:],
              semaforo="amarillo", regla_semaforo="La carta debe cumplir el art. 89 del Reglamento: conviene revisarla."),
         Ruta(id="suspension_228",
              nombre="Pedir que se pause tu trámite porque demandaste la otra marca",
@@ -292,8 +314,11 @@ REQS.append(Requerimiento(
              fundamento=[L173_IV, L225_COMUNICA],
              plantilla=("En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, "
                         + LEY_TXT + ", manifiesto que la marca que solicito, considerada en el conjunto de sus "
-                        "características, no es descriptiva de los productos que pretende distinguir, por las razones "
-                        "siguientes: [[razones_no_descriptiva]].\n\n"
+                        "características, no es descriptiva de los productos que pretende distinguir. La fracción IV "
+                        "se refiere a los signos que, considerando el conjunto de sus características, describen los "
+                        "productos; no alcanza a los signos evocativos, que sólo sugieren una idea y exigen del "
+                        "consumidor un esfuerzo de imaginación para relacionarla con el producto. En el caso, "
+                        "[[razones_no_descriptiva]].\n\n"
                         "Por lo anterior, solicito que se tenga por superado el impedimento y se continúe con el "
                         "trámite, en términos del artículo 225 " + LEY_TXT + "."),
              huecos=[H("razones_no_descriptiva", "¿Qué hace única a tu marca, más allá de decir qué vendes?",
@@ -301,6 +326,7 @@ REQS.append(Requerimiento(
                                "calidad ni composición de los productos, por lo que el consumidor requiere un "
                                "esfuerzo de imaginación para relacionarla con ellos",
                        tipo="texto_largo")],
+             pruebas=PRUEBAS_EXP,
              semaforo="amarillo", regla_semaforo="Argumento técnico: conviene asesoría."),
         Ruta(id="distintividad_adquirida",
              nombre="Probar que la gente ya reconoce tu marca por su uso",
@@ -323,6 +349,7 @@ REQS.append(Requerimiento(
                      H("pruebas_uso", "¿Qué pruebas tienes de que la gente reconoce tu marca?",
                        ejemplo="publicidad impresa y en redes sociales de los últimos tres años y facturas de venta",
                        tipo="texto_largo")],
+             pruebas=["DOCUMENTALES. Consistentes en [[pruebas_uso]], que se acompañan al presente."] + PRUEBAS_EXP[1:],
              semaforo="amarillo", regla_semaforo="Requiere pruebas: conviene asesoría.")],
     en_ejemplos=True))
 
@@ -387,8 +414,9 @@ REQS.append(Requerimiento(
                 plantilla=("En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente "
                            "solicitud, con fundamento en los artículos 221, 224 y 225 " + LEY_TXT + ", manifiesto lo "
                            "que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\n"
-                           "Asimismo, con fundamento en el artículo 222 " + LEY_TXT + ", ofrezco las siguientes "
-                           "pruebas: [[pruebas_oposicion]]."),
+                           "Asimismo, con fundamento en el artículo 222 " + LEY_TXT + ", ofrezco las pruebas que se "
+                           "relacionan en el capítulo respectivo."),
+                pruebas=["[[pruebas_oposicion]]"] + PRUEBAS_EXP,
                 huecos=[H("nombre_oponente", "¿Quién presentó la oposición?", ejemplo="Persona Oponente Ficticia"),
                         H("argumentos_oposicion", "¿Qué respondes a sus argumentos?",
                           ejemplo="(argumentos preparados con asesoría)", tipo="texto_largo"),

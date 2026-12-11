@@ -166,7 +166,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": true,
@@ -320,7 +321,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": true,
@@ -466,7 +468,7 @@
             }
           ],
           "documentos": [],
-          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que la marca que solicito no es idéntica ni semejante en grado de confusión a dichas marcas, por las razones siguientes:\n\nEn cuanto a los signos: [[diferencias_signos]].\n\nEn cuanto a los productos o servicios: [[diferencias_productos]].\n\nPor lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o servicios. Ninguno de los dos concurre de manera suficiente en el caso, como se expone a continuación.\n\nPrimero. Los signos deben apreciarse en su conjunto, atendiendo a su impresión general en sus aspectos fonético, gráfico y conceptual, y no por sus elementos aislados. Así apreciados, producen una impresión distinta, porque [[diferencias_signos]].\n\nSegundo. La coincidencia en una misma clase no implica similitud automática de los productos: la comparación debe hacerse producto contra producto, atendiendo a su naturaleza, finalidad, destinatarios y canales de comercialización. En el caso, [[diferencias_productos]].\n\nEn consecuencia, valorados conjuntamente ambos elementos, no existe un riesgo de que el público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
             {
               "id": "anterioridades_citadas",
@@ -477,21 +479,26 @@
             },
             {
               "id": "diferencias_signos",
-              "pregunta": "¿En qué se ve, suena o significa distinto tu marca?",
-              "ayuda": null,
+              "pregunta": "¿En qué se ve, suena o significa distinto tu marca, vista completa?",
+              "ayuda": "Piensa en cómo se escribe, cómo se pronuncia, qué idea transmite y qué dibujo o colores lleva.",
               "tipo": "texto_largo",
-              "ejemplo": "mi marca se compone de dos palabras que, en conjunto, se leen y pronuncian de forma distinta y evocan una idea diferente a la de las marcas citadas"
+              "ejemplo": "mi marca se integra por dos palabras que, leídas en conjunto, tienen una pronunciación, una estructura y un significado distintos a los de las marcas citadas"
             },
             {
               "id": "diferencias_productos",
-              "pregunta": "¿En qué son distintos tus productos y los de esas marcas?",
+              "pregunta": "¿Para qué sirven, a quién se venden y dónde se venden tus productos, comparados con los de esas marcas?",
               "ayuda": null,
               "tipo": "texto_largo",
-              "ejemplo": "mis productos son pan y repostería que vendo en mi propio establecimiento, mientras que las marcas citadas amparan productos de otra naturaleza y canal de venta"
+              "ejemplo": "mis productos son pan y repostería elaborados y vendidos al público en mi propio establecimiento, mientras que las marcas citadas amparan productos de distinta naturaleza y finalidad, que se comercializan por canales diferentes"
             }
           ],
           "semaforo": "amarillo",
-          "regla_semaforo": "Argumentar la confusión es técnico: conviene asesoría."
+          "regla_semaforo": "Argumentar la confusión es técnico: conviene asesoría.",
+          "pruebas": [
+            "DOCUMENTAL PÚBLICA. Consistente en las constancias que integran el expediente citado al rubro, incluidas la solicitud y la representación del signo solicitado.",
+            "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto favorezca mis intereses.",
+            "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."
+          ]
         },
         {
           "id": "consentimiento",
@@ -552,7 +559,12 @@
             }
           ],
           "semaforo": "amarillo",
-          "regla_semaforo": "La carta debe cumplir el art. 89 del Reglamento: conviene revisarla."
+          "regla_semaforo": "La carta debe cumplir el art. 89 del Reglamento: conviene revisarla.",
+          "pruebas": [
+            "DOCUMENTAL PRIVADA. Consistente en el escrito de consentimiento otorgado por [[titular_anterioridad]], que se acompaña al presente.",
+            "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto favorezca mis intereses.",
+            "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."
+          ]
         },
         {
           "id": "suspension_228",
@@ -597,7 +609,8 @@
             }
           ],
           "semaforo": "rojo",
-          "regla_semaforo": "Implica un litigio ante el IMPI: busca abogado ya."
+          "regla_semaforo": "Implica un litigio ante el IMPI: busca abogado ya.",
+          "pruebas": []
         }
       ],
       "en_ejemplos": true,
@@ -753,7 +766,7 @@
             }
           ],
           "documentos": [],
-          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que la marca que solicito, considerada en el conjunto de sus características, no es descriptiva de los productos que pretende distinguir, por las razones siguientes: [[razones_no_descriptiva]].\n\nPor lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
+          "plantilla": "En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que la marca que solicito, considerada en el conjunto de sus características, no es descriptiva de los productos que pretende distinguir. La fracción IV se refiere a los signos que, considerando el conjunto de sus características, describen los productos; no alcanza a los signos evocativos, que sólo sugieren una idea y exigen del consumidor un esfuerzo de imaginación para relacionarla con el producto. En el caso, [[razones_no_descriptiva]].\n\nPor lo anterior, solicito que se tenga por superado el impedimento y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.",
           "huecos": [
             {
               "id": "razones_no_descriptiva",
@@ -764,7 +777,12 @@
             }
           ],
           "semaforo": "amarillo",
-          "regla_semaforo": "Argumento técnico: conviene asesoría."
+          "regla_semaforo": "Argumento técnico: conviene asesoría.",
+          "pruebas": [
+            "DOCUMENTAL PÚBLICA. Consistente en las constancias que integran el expediente citado al rubro, incluidas la solicitud y la representación del signo solicitado.",
+            "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto favorezca mis intereses.",
+            "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."
+          ]
         },
         {
           "id": "distintividad_adquirida",
@@ -817,7 +835,12 @@
             }
           ],
           "semaforo": "amarillo",
-          "regla_semaforo": "Requiere pruebas: conviene asesoría."
+          "regla_semaforo": "Requiere pruebas: conviene asesoría.",
+          "pruebas": [
+            "DOCUMENTALES. Consistentes en [[pruebas_uso]], que se acompañan al presente.",
+            "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto favorezca mis intereses.",
+            "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."
+          ]
         }
       ],
       "en_ejemplos": true,
@@ -971,7 +994,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": false,
@@ -1110,7 +1134,7 @@
             }
           ],
           "documentos": [],
-          "plantilla": "En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente solicitud, con fundamento en los artículos 221, 224 y 225 de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\nAsimismo, con fundamento en el artículo 222 de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las siguientes pruebas: [[pruebas_oposicion]].",
+          "plantilla": "En relación con la oposición presentada por [[nombre_oponente]] en contra de la presente solicitud, con fundamento en los artículos 221, 224 y 225 de la Ley Federal de Protección a la Propiedad Industrial, manifiesto lo que a mi derecho conviene en los siguientes términos: [[argumentos_oposicion]].\n\nAsimismo, con fundamento en el artículo 222 de la Ley Federal de Protección a la Propiedad Industrial, ofrezco las pruebas que se relacionan en el capítulo respectivo.",
           "huecos": [
             {
               "id": "nombre_oponente",
@@ -1135,7 +1159,13 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": [
+            "[[pruebas_oposicion]]",
+            "DOCUMENTAL PÚBLICA. Consistente en las constancias que integran el expediente citado al rubro, incluidas la solicitud y la representación del signo solicitado.",
+            "INSTRUMENTAL DE ACTUACIONES. Consistente en todo lo actuado en el expediente citado al rubro, en cuanto favorezca mis intereses.",
+            "PRESUNCIONAL LEGAL Y HUMANA. En todo lo que me beneficie y resulte de las constancias del expediente."
+          ]
         }
       ],
       "en_ejemplos": false,
@@ -1246,7 +1276,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": false,
@@ -1398,7 +1429,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": false,
@@ -1560,7 +1592,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": false,
@@ -1659,7 +1692,8 @@
             }
           ],
           "semaforo": null,
-          "regla_semaforo": null
+          "regla_semaforo": null,
+          "pruebas": []
         }
       ],
       "en_ejemplos": false,
