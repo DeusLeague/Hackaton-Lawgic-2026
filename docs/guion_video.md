@@ -31,7 +31,7 @@ selector en «—» y Word listo para abrir el .docx descargado.
 > catálogo; el código no inventa nada en tiempo de ejecución.»
 
 ## 4 · Tecnología (2:05–2:25)
-**Pantalla:** el diagrama de arquitectura del README y `pytest` en verde (179 pruebas).
+**Pantalla:** el diagrama de arquitectura del README y `pytest` en verde (188 pruebas).
 
 > «Python, Streamlit, pypdf, pydantic, python-docx. Sin base de datos ni servidores: corre local. Ciento setenta y nueve
 > pruebas: plazos, citas literales, lector y verificador.»
@@ -40,5 +40,5 @@ selector en «—» y Word listo para abrir el .docx descargado.
 **Pantalla:** `tests/test_citas.py` corriendo y una cita del JSON junto a la misma frase en `fuentes/LFPPI.txt`.
 
 > «La IA está en la construcción: Claude leyó la ley, extrajo el catálogo, redactó las plantillas y los oficios
-> ficticios. Y el código verifica cada una de las 137 citas, palabra por palabra, contra la fuente. Si no está en la
+> ficticios. Y el código verifica cada una de las 142 citas, palabra por palabra, contra la fuente. Si no está en la
 > ley, no entra. Del oficio a la contestación.»

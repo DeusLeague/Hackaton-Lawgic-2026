@@ -57,7 +57,7 @@ motor/escrito.py           escrito: modelo de texto → .docx (estructura fija +
 motor/verificador.py       artículos existen en el catálogo · citas literales en fuentes/ · fechas del motor o del
                            documento · cero [[huecos]]
 motor/flujo.py             orquesta todo (la app y las pruebas usan lo mismo)
-catalogo/requerimientos.json   12 requerimientos, 137 citas literales (generado por scripts/construir_catalogo.py)
+catalogo/requerimientos.json   12 requerimientos, 142 citas literales (generado por scripts/construir_catalogo.py)
 catalogo/escrito_base.json     requisitos de toda promoción (arts. 11 y 14 del Reglamento)
 catalogo/inhabiles.json        días inhábiles del IMPI con su fuente
 fuentes/                       LFPPI (DOF 13-11-2026) y Reglamento (DOF 28-04-2026), PDF y .txt con <<<PÁG N>>>
@@ -87,7 +87,7 @@ La IA trabajó **en la construcción, no en la ejecución**. La hizo Claude, en 
 - **Escribió el código y las pruebas.**
 
 Todo lo jurídico queda **verificado por código**:
-- `tests/test_citas.py` comprueba que cada una de las 137 citas existe literal en `fuentes/` y en la página citada;
+- `tests/test_citas.py` comprueba que cada una de las 142 citas existe literal en `fuentes/` y en la página citada;
 - el verificador revisa cada escrito antes de exportarlo.
 
 Lo que no se encontró textual se marca «sin fundamento localizado»; nada se completó de memoria. El criterio jurídico
@@ -133,6 +133,15 @@ streamlit, pypdf, pydantic v2, python-docx, fpdf2 (sólo para generar los PDFs d
 - **Marca de agua.** Va en el encabezado de cada página y al inicio del documento, porque python-docx no trae marca de
   agua nativa.
 - **Paquete para abogado.** Es una sección del mismo .docx: recorte 1, aplicado por tiempo.
+- **Pago.** La app siempre recuerda pagar la tarifa y anexar el comprobante (art. 11, fr. VII, del Reglamento). El
+  escrito lo anexa y lo pide en el petitorio, salvo que el requerimiento sea justamente la falta de pago. La guía de qué
+  tarifa pagar queda para después.
+- **Anterioridad (art. 173, fr. XVIII).** Tres rutas: argumentar que no hay confusión (signos y productos, con los
+  factores de análisis), limitar los productos o servicios, o presentar el consentimiento del titular.
+- **Plazo adicional.** El motor lo calcula (art. 226 de la Ley, art. 8 del Reglamento), pero la app no lo muestra: la
+  persona debe contestar dentro de los 2 meses.
+- **Lector probado contra oficios reales.** Se probó en local contra oficios y escritos reales del IMPI; ninguno está en
+  el repo. Las pruebas del lector usan textos ficticios con esa redacción.
 - **Límites de entrada:** PDF de 5 MB como máximo y 200,000 caracteres de texto (cabe un escrito de oposición de unas 40 páginas). Si el PDF no trae texto (escaneado), la
   app lo dice y pide pegar el texto.
 
