@@ -1,21 +1,21 @@
 # Catálogo de requerimientos del IMPI (marcas) — v1.0
 
-Estado de validación: **pendiente de validar por Daniel**
+Estado de validación: **validado por Daniel: forma_datos_solicitud, forma_productos_servicios, impedimento_descriptivo_173_iv**
 
 Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban literal en tests/test_citas.py.
 
 | # | id | Nombre claro | Técnico | Plazo | Semáforo | Ejemplos | Validado |
 |---|---|---|---|---|---|---|---|
-| 1 | `forma_productos_servicios` | Te pidieron aclarar qué productos o servicios cubre tu marca | Requerimiento de forma: precisión de productos o servicios | 2 meses + 2 adicionales | verde | sí | pendiente |
-| 2 | `forma_datos_solicitud` | Te pidieron corregir o completar un dato de tu solicitud | Requerimiento de forma: datos o documentos de la solicitud | 2 meses + 2 adicionales | verde | sí | pendiente |
-| 3 | `anterioridad_173_xviii` | Tu marca se parece a otra que ya está registrada o en trámite | Impedimento relativo: anterioridad (art. 173, fracción XVIII, de la Ley) | 2 meses + 2 adicionales | amarillo | sí | pendiente |
-| 4 | `impedimento_descriptivo_173_iv` | El IMPI dice que tu marca sólo describe tu producto | Impedimento absoluto: signo descriptivo (art. 173, fracción IV, de la Ley) | 2 meses + 2 adicionales | amarillo | sí | pendiente |
+| 1 | `forma_productos_servicios` | Te pidieron aclarar qué productos o servicios cubre tu marca | Requerimiento de forma: precisión de productos o servicios | 2 meses | verde | sí | sí |
+| 2 | `forma_datos_solicitud` | Te pidieron corregir o completar un dato de tu solicitud | Requerimiento de forma: datos o documentos de la solicitud | 2 meses | verde | sí | sí |
+| 3 | `anterioridad_173_xviii` | Tu marca se parece a otra que ya está registrada o en trámite | Impedimento relativo: anterioridad (art. 173, fracción XVIII, de la Ley) | 2 meses | amarillo | sí | pendiente |
+| 4 | `impedimento_descriptivo_173_iv` | El IMPI dice que tu marca sólo describe tu producto | Impedimento absoluto: signo descriptivo (art. 173, fracción IV, de la Ley) | 2 meses | amarillo | sí | sí |
 | 5 | `resultado_examen_figurativo` | Te informan cómo clasificaron el dibujo de tu marca | Resultado de la clasificación de elementos figurativos | — | verde |  | pendiente |
-| 6 | `impedimento_absoluto_otro` | El IMPI dice que tu marca no se puede registrar por otra razón de la ley | Impedimento absoluto distinto del signo descriptivo (art. 173 de la Ley) | 2 meses + 2 adicionales | rojo |  | pendiente |
-| 7 | `oposicion` | Otra persona se opuso a que registres tu marca | Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley) | 2 meses + 2 adicionales | rojo |  | pendiente |
+| 6 | `impedimento_absoluto_otro` | El IMPI dice que tu marca no se puede registrar por otra razón de la ley | Impedimento absoluto distinto del signo descriptivo (art. 173 de la Ley) | 2 meses | rojo |  | pendiente |
+| 7 | `oposicion` | Otra persona se opuso a que registres tu marca | Oposición a la solicitud de registro (arts. 221, 224 y 225 de la Ley) | 2 meses | rojo |  | pendiente |
 | 8 | `falta_pago` | Te pidieron el comprobante de pago | Requerimiento de pago de tarifa (art. 16 de la Ley; art. 11, fracción VII, del Reglamento) | 5 días hábiles | verde |  | pendiente |
-| 9 | `personalidad` | Te pidieron demostrar que quien firma puede actuar por el solicitante | Requerimiento de acreditación de personalidad (art. 27 de la Ley; art. 11, fracción X, del Reglamento) | 2 meses + 2 adicionales | verde |  | pendiente |
-| 10 | `prioridad` | Te pidieron datos de la solicitud que hiciste antes en otro país | Requerimiento sobre la prioridad reclamada (arts. 218 y 219 de la Ley; art. 111 del Reglamento) | 2 meses + 2 adicionales | amarillo |  | pendiente |
+| 9 | `personalidad` | Te pidieron demostrar que quien firma puede actuar por el solicitante | Requerimiento de acreditación de personalidad (art. 27 de la Ley; art. 11, fracción X, del Reglamento) | 2 meses | verde |  | pendiente |
+| 10 | `prioridad` | Te pidieron datos de la solicitud que hiciste antes en otro país | Requerimiento sobre la prioridad reclamada (arts. 218 y 219 de la Ley; art. 111 del Reglamento) | 2 meses | amarillo |  | pendiente |
 | 11 | `alegatos_229` | Puedes dar tus últimos argumentos antes de que el IMPI decida | Puesta a disposición para alegatos (art. 229 de la Ley) | 5 días hábiles | amarillo |  | pendiente |
 | 12 | `aviso_suspension_228` | Te avisan que tu trámite quedó en pausa | Suspensión del trámite (art. 228 de la Ley) | — | amarillo |  | pendiente |
 
@@ -24,14 +24,17 @@ Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban l
 - **En claro:** Te pidieron corregir datos (requerimiento de forma). Algunos productos o servicios de tu solicitud son muy generales. Debes nombrarlos de forma concreta, como en la lista oficial de Niza.
 - **Momento:** Examen de forma, después del mes de publicación de la solicitud.
 - **Pide respuesta:** sí
-- **Consecuencia:** Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).
+- **Consecuencia:** Si no contestas a tiempo, o contestas sólo una parte, tu solicitud se tiene por abandonada y se desecha de plano (se pierde el trámite).
 - **Semáforo:** verde — Sólo aclaras o reduces tu lista, sin agregar ni cambiar productos. Si necesitas agregar o cambiar productos, es un nuevo trámite: pide asesoría.
 - **Frases que lo reconocen:** `productos especificos`, `no son especificos`, `imprecis`, `lista alfabetica`, `clasificacion internacional … precis`, `terminos vagos`, `no permite identificar … productos`, `articulo 108 del reglamento`, `descripcion de los productos … no`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
-- **Documentos o pagos:** Ninguno adicional: basta tu escrito con la lista corregida
+- **Documentos o pagos:** Comprobante de pago de la tarifa por contestar el oficio
 - **Fundamento:**
   - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 115 del Reglamento (pág. 20): “consistirá en un examen de forma de la solicitud, en donde el Instituto analizará si ésta y la documentación exhibida cumplen con los requisitos legales y reglamentarios.”
+  - artículo 214, fracción IV de la Ley (pág. 58): “Los productos o servicios específicos en los que se aplicará la marca;”
+  - artículo 215 de la Ley (pág. 59): “A la solicitud de registro de marca deberá acompañarse el comprobante del pago de la tarifa correspondiente.”
+  - artículo 11, fracción VII del Reglamento (pág. 3): “Presentar el comprobante de pago de la tarifa correspondiente.”
   - artículo 176 de la Ley (pág. 51): “Las marcas se registrarán en relación con productos o servicios específicos determinados conforme a la clasificación y reglas que establezca el Reglamento de esta Ley.”
   - artículo 108, fracción I del Reglamento (pág. 20): “Indicar los productos o servicios específicos pertenecientes a una misma clase”
   - artículo 108, fracción II del Reglamento (pág. 20): “Referirse a los productos o servicios con los nombres o denominaciones con que aparecen en la Lista Alfabética de la Clasificación Internacional Vigente, en la Lista Complementaria de Productos y Servicios publicadas en la Gaceta o utilizar descripciones análogas a las indicadas en la Lista Alfabética.”
@@ -41,10 +44,11 @@ Páginas = página del PDF en fuentes/ (base 1). Todas las citas se comprueban l
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
   - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 11, párrafo penúltimo del Reglamento (pág. 4): “En caso de no cumplir con el requerimiento dentro del plazo señalado o efectuarlo de manera parcial, la solicitud o promoción será desechada de plano.”
 
 ### Ruta `precisar_productos` — Precisar tus productos o servicios
 
-Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar o quitar. Si agregas o cambias productos, el IMPI lo trata como un trámite nuevo.
+Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar o quitar. Si agregas o cambias productos, el IMPI lo trata como un trámite nuevo. Busca los nombres exactos en ClasNiza, la herramienta gratuita del IMPI: https://clasniza.impi.gob.mx/clases. Reúne los términos de la Clasificación de Niza y de la Lista Complementaria del IMPI. Tiene tres formas de buscar: «Buscador» (por palabra, por ejemplo «pan»), «Clases» (los términos de cada clase) y «Alfabética» (de la A a la Z). Copia el término tal como aparece. Ojo: el IMPI anuncia que ClasNiza deja de operar el 31 de diciembre de 2026; después, la búsqueda se hace en Marcanet 2.0 (https://marcanet2.impi.gob.mx).
 
 - artículo 108, fracción I del Reglamento (pág. 20): “Indicar los productos o servicios específicos pertenecientes a una misma clase”
 - artículo 227, párrafo primero de la Ley (pág. 61): “Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.”
@@ -62,7 +66,7 @@ Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar
 - **En claro:** Te pidieron corregir datos (requerimiento de forma). A tu solicitud le falta un dato o un documento, o alguno está mal. Debes darlo o corregirlo.
 - **Momento:** Examen de forma, después del mes de publicación de la solicitud.
 - **Pide respuesta:** sí
-- **Consecuencia:** Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).
+- **Consecuencia:** Si no contestas a tiempo, o contestas sólo una parte, tu solicitud se tiene por abandonada y se desecha de plano (se pierde el trámite).
 - **Semáforo:** verde — Es un dato que tú conoces o un documento que tú tienes.
 - **Frases que lo reconocen:** `ubicacion del establecimiento`, `domicilio del establecimiento`, `fecha de primer uso`, `traduccion`, `transliteracion`, `idioma distinto`, `caracteres estandar`, `representacion del signo … legible`, `datos de la persona solicitante`, `traduccion del signo`, `transliteracion`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
@@ -78,6 +82,7 @@ Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar
   - artículo 8 del Reglamento (pág. 2): “El cómputo de los plazos adicionales a los que se refieren los artículos 117, 226 y 279 de la Ley, empezará a partir del día hábil siguiente al del vencimiento del plazo inicial de dos meses.”
   - artículo 225, párrafo quinto de la Ley (pág. 60): “Si la persona interesada no contesta dentro del plazo concedido, se considerará abandonada su solicitud.”
   - artículo 226, párrafo tercero de la Ley (pág. 61): “La solicitud se tendrá por abandonada si la persona solicitante no da cumplimiento a los requerimientos formulados dentro del plazo inicial o en el adicional a que se refiere este artículo, o no presenta el comprobante de pago de las tarifas correspondientes.”
+  - artículo 11, párrafo penúltimo del Reglamento (pág. 4): “En caso de no cumplir con el requerimiento dentro del plazo señalado o efectuarlo de manera parcial, la solicitud o promoción será desechada de plano.”
 
 ### Ruta `subsanar_dato` — Dar o corregir el dato que te piden
 
@@ -122,15 +127,43 @@ Explicas en qué se distingue tu marca: cómo se ve, cómo suena, qué significa
 
 **Párrafo-plantilla:**
 
-> En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o servicios. Ninguno de los dos concurre de manera suficiente en el caso, como se expone a continuación.
-> Primero. Los signos deben apreciarse en su conjunto, atendiendo a su impresión general en sus aspectos fonético, gráfico y conceptual, y no por sus elementos aislados. Así apreciados, producen una impresión distinta, porque [[diferencias_signos]].
-> Segundo. La coincidencia en una misma clase no implica similitud automática de los productos: la comparación debe hacerse producto contra producto, atendiendo a su naturaleza, finalidad, destinatarios y canales de comercialización. En el caso, [[diferencias_productos]].
-> En consecuencia, valorados conjuntamente ambos elementos, no existe un riesgo de que el público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.
+> En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o servicios. La apreciación debe ser global e interdependiente: atender a la impresión de conjunto que los signos dejan en el consumidor y, a la vez, a la relación concreta entre los productos. Ninguno de los dos elementos concurre de manera suficiente en el caso, como se expone a continuación.
+> I. Los signos, apreciados en su conjunto, producen impresiones distintas.
+> a) Aspectos fonético y ortográfico. [[diferencias_escritura_sonido]]. Aun si existiera alguna proximidad sonora, ésta no puede analizarse de forma aislada, sino junto con los demás elementos del signo.
+> b) Aspecto gráfico. [[diferencias_graficas]].
+> c) Aspecto conceptual. [[diferencias_conceptuales]]. Una evocación aproximada, en su caso, es sólo uno de los componentes del cotejo y no basta por sí misma para concluir que existe confusión.
+> II. Los productos no son iguales ni similares en grado de generar confusión. La coincidencia en una misma clase no implica similitud automática: la comparación debe hacerse producto contra producto, atendiendo a los productos expresamente señalados en cada solicitud o registro.
+> a) Naturaleza y finalidad. [[naturaleza_finalidad]].
+> b) Sustituibilidad y complementariedad. [[sustitucion_complementariedad]].
+> c) Consumidor, mercado y canales de comercialización. [[consumidor_canales]]. Estas consideraciones se formulan a partir de las características objetivas de los productos y se acreditarán, en su caso, con los elementos que obran en el expediente.
+> En consecuencia, valorados conjuntamente los elementos anteriores, no existe un riesgo de que el público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.
 
 **Preguntas:**
 - `[[anterioridades_citadas]]` — ¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)
-- `[[diferencias_signos]]` — ¿En qué se ve, suena o significa distinto tu marca, vista completa?
-- `[[diferencias_productos]]` — ¿Para qué sirven, a quién se venden y dónde se venden tus productos, comparados con los de esas marcas?
+- `[[diferencias_escritura_sonido]]` — ¿En qué se escribe y se pronuncia distinto tu marca frente a las citadas?
+- `[[diferencias_graficas]]` — ¿Tu marca lleva dibujo, colores o un tipo de letra propio? ¿En qué se ven distintas las marcas?
+- `[[diferencias_conceptuales]]` — ¿Qué idea transmite tu marca y qué idea transmiten las otras?
+- `[[naturaleza_finalidad]]` — ¿Qué son y para qué sirven tus productos, comparados con los de esas marcas?
+- `[[sustitucion_complementariedad]]` — ¿Se puede comprar uno en lugar del otro? ¿Se usan o se compran necesariamente juntos?
+- `[[consumidor_canales]]` — ¿Quién compra tus productos, cómo los elige y dónde se venden?
+
+### Ruta `limitar_productos` — Quitar de tu solicitud los productos que chocan con la otra marca (semáforo amarillo)
+
+Si sólo algunos de tus productos coinciden con los de la otra marca, puedes quitarlos de tu solicitud y conservar los demás. Sólo puedes quitar: si agregas o cambias productos, el IMPI lo trata como un trámite nuevo.
+
+- artículo 173, fracción XVIII de la Ley (pág. 49): “Los signos idénticos o semejantes en grado de confusión, a una marca o aviso comercial en trámite de registro presentada con anterioridad, o a una registrada y vigente, aplicada a los mismos o similares productos o servicios.”
+- artículo 227, párrafo primero de la Ley (pág. 61): “Si la persona solicitante, a efecto de subsanar los requisitos, impedimentos o anterioridades, o de forma voluntaria modifica la marca; aumenta el número de productos o servicios para los que se solicita el registro; o sustituye o cambia el producto o servicio señalado en la solicitud inicial, ésta se sujetará a un nuevo trámite.”
+- artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
+
+**Párrafo-plantilla:**
+
+> En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, de la Ley Federal de Protección a la Propiedad Industrial, respecto de [[anterioridades_citadas]], y a efecto de superarlo, limito los productos de la presente solicitud a los siguientes: [[productos_que_conservas]]; por lo que excluyo expresamente: [[productos_excluidos]].
+> Esta limitación no aumenta el número de productos ni sustituye o cambia los señalados en la solicitud inicial, por lo que no se ubica en ninguno de los supuestos del artículo 227 de la Ley Federal de Protección a la Propiedad Industrial. Con ella desaparece la coincidencia de productos que sustentó el impedimento, por lo que solicito que se tenga por superado y se continúe con el trámite respecto de los productos que se conservan, en términos del artículo 225 de la Ley Federal de Protección a la Propiedad Industrial.
+
+**Preguntas:**
+- `[[anterioridades_citadas]]` — ¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)
+- `[[productos_que_conservas]]` — ¿Qué productos quieres conservar en tu solicitud?
+- `[[productos_excluidos]]` — ¿Qué productos quitas para no chocar con la otra marca?
 
 ### Ruta `consentimiento` — Presentar un permiso por escrito del dueño de la otra marca (semáforo amarillo)
 
@@ -174,8 +207,7 @@ Si ya iniciaste un juicio ante el IMPI para anular, cancelar o declarar la caduc
 - **Frases que lo reconocen:** `fraccion iv del articulo 173`, `articulo 173, fraccion iv`, `173 fraccion iv`, `descriptiv`, `designa la especie`, `carece de distintividad … caracteristicas`, `indica la calidad`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Fundamento:**
-  - artículo 173, fracción IV de la Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.”
-  - artículo 173, fracción IV de la Ley (pág. 47): “Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de los productos o servicios;”
+  - artículo 173, fracción IV de la Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir. Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de los productos o servicios;”
   - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 116 del Reglamento (pág. 21): “Si la marca no es registrable, existe algún impedimento legal o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante, para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
   - artículo 225, párrafo cuarto de la Ley (pág. 60): “El Instituto otorgará un plazo de dos meses a la persona solicitante para que manifieste lo que a su derecho convenga en relación con los requisitos, oposiciones o impedimentos.”
@@ -190,7 +222,7 @@ Si ya iniciaste un juicio ante el IMPI para anular, cancelar o declarar la caduc
 
 Explicas qué tiene de original tu marca vista completa: palabras inventadas, juegos de palabras, dibujos o colores que no describen el producto.
 
-- artículo 173, fracción IV de la Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir.”
+- artículo 173, fracción IV de la Ley (pág. 47): “Los signos que considerando el conjunto de sus características sean descriptivos de los productos o servicios que pretenden distinguir. Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de los productos o servicios;”
 - artículo 225, párrafo tercero de la Ley (pág. 60): “Si la solicitud o la documentación exhibida no cumple con los requisitos legales o reglamentarios o si existe algún impedimento para el registro de la marca, o bien, en caso de presentarse oposición a la solicitud, el Instituto lo comunicará por escrito a la persona solicitante para que manifieste lo que a su derecho convenga y presente las pruebas que estime convenientes.”
 
 **Párrafo-plantilla:**
@@ -207,14 +239,21 @@ Si usas tu marca desde hace años y la gente la identifica contigo, puedes proba
 
 - artículo 173, párrafo antepenúltimo de la Ley (pág. 50): “Lo dispuesto por las fracciones I, II, III, IV, V y VI del presente artículo no resultará aplicable, cuando derivado del uso que se hubiese hecho en el comercio en los productos o servicios para los cuales se solicita la marca, ésta haya adquirido un carácter distintivo en territorio nacional, de conformidad con lo dispuesto por el Reglamento de esta Ley.”
 - artículo 86 del Reglamento (pág. 16): “se entenderá que una marca ha adquirido un carácter distintivo en territorio nacional, cuando se acredite:”
+- artículo 86, fracción I del Reglamento (pág. 16): “El uso prolongado y exclusivo del signo distintivo del que se trate, conforme a las prácticas comerciales del sector al que pertenezcan los productos o servicios, y”
+- artículo 86, fracción II del Reglamento (pág. 16): “La identificación del producto o servicio con el signo distintivo y su asociación con la persona fabricante o prestadora del producto o servicio.”
 - artículo 87, fracción I del Reglamento (pág. 16): “La publicidad de los productos o servicios en territorio nacional, durante los últimos tres años;”
+- artículo 87, fracción II del Reglamento (pág. 17): “La evidencia de encuestas, investigaciones de mercado o estudios de reacciones de las personas consumidoras;”
+- artículo 87, fracción III del Reglamento (pág. 17): “Los medios de difusión de la marca en México, incluyendo el posicionamiento en plataformas electrónicas de resultados indexados, en su caso, y”
+- artículo 333, párrafo segundo de la Ley (pág. 86): “para los efectos de esta Ley, se otorgará valor probatorio a las facturas expedidas y a los inventarios elaborados por la persona titular o la persona licenciataria, que estén relacionados con los hechos objeto de prueba.”
 
 **Párrafo-plantilla:**
 
-> En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto que, derivado del uso que he hecho de la marca en el comercio en México durante [[tiempo_uso]], ésta ha adquirido un carácter distintivo en territorio nacional, en términos del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial y de los artículos 86 y 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial. Para acreditarlo, exhibo las siguientes pruebas: [[pruebas_uso]].
+> En atención al impedimento legal citado por ese H. Instituto con fundamento en el artículo 173, fracción IV, de la Ley Federal de Protección a la Propiedad Industrial, manifiesto bajo protesta de decir verdad que resulta aplicable el supuesto de excepción previsto en el antepenúltimo párrafo del artículo 173 de la Ley Federal de Protección a la Propiedad Industrial, en correlación con los artículos 86 y 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial.
+> Derivado del uso constante, prolongado y exclusivo que he efectuado del signo en el comercio dentro del territorio nacional durante [[tiempo_uso]], conforme a las prácticas comerciales del sector, la marca ha adquirido carácter distintivo (secondary meaning). El público consumidor no percibe el signo como una mera indicación descriptiva, sino que identifica directamente los productos y los asocia de manera inequívoca con su origen empresarial.
+> Para acreditar ambos extremos del artículo 86 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, exhibo, conforme al artículo 87 del Reglamento de la Ley Federal de Protección a la Propiedad Industrial y al artículo 333 de la Ley Federal de Protección a la Propiedad Industrial, las siguientes pruebas: [[pruebas_uso]].
 
 **Preguntas:**
-- `[[tiempo_uso]]` — ¿Desde hace cuánto usas tu marca? (por ejemplo: más de cinco años)
+- `[[tiempo_uso]]` — ¿Desde hace cuánto usas tu marca en México? (por ejemplo: más de cinco años)
 - `[[pruebas_uso]]` — ¿Qué pruebas tienes de que la gente reconoce tu marca?
 
 ## `resultado_examen_figurativo` — Resultado de la clasificación de elementos figurativos
@@ -470,8 +509,8 @@ Resume por qué el IMPI debe registrar tu marca.
 
 ## Dudas para validar
 
-- Consecuencia del requerimiento de forma: la Ley (arts. 225 y 226) dice que la solicitud se tiene por abandonada; el art. 11 del Reglamento dice que se desecha de plano. El catálogo usa abandono (Ley).
-- Limitar productos para superar una anterioridad: no localicé fundamento expreso para limitar una solicitud en trámite (el art. 177 de la Ley habla del registro ya otorgado; el art. 227 sólo prohíbe aumentar o sustituir). No incluí esa ruta.
-- Notificación electrónica no consultada (art. 26 del Reglamento): el motor toma el corte del 15 o del último día del mes (recorrido a hábil si es inhábil) y fija el surtimiento al día hábil siguiente.
-- Semáforos propuestos: verde forma/pago/personalidad; amarillo anterioridad, descriptivo, prioridad, alegatos; rojo oposición, impedimento absoluto distinto del descriptivo, suspensión por litigio y todo lo no reconocido.
-- Cinco días de los arts. 16 y 229 de la Ley: se computan como hábiles por el art. 21 de la Ley (el art. 11 fr. VII del Reglamento lo dice expresamente para el pago).
+- RESUELTA (Daniel, 11-dic): en los requerimientos de forma, si no se contesta, la solicitud se tiene por abandonada (arts. 225 y 226 de la Ley) y se desecha de plano (art. 11 del Reglamento). Aplicado.
+- RESUELTA (Daniel, 11-dic): sí se pueden limitar productos para superar una anterioridad. Se agregó la ruta limitar_productos, fundada en el art. 227 de la Ley (sólo prohíbe aumentar, sustituir o cambiar); no hay artículo que regule expresamente la limitación durante el trámite.
+- Notificación electrónica no consultada (art. 26 del Reglamento): si no abres tu buzón del IMPI, la ley da por notificado el oficio en una fecha de corte (el 15 o el último día del mes). El motor usa esa fecha, la recorre al día hábil siguiente si es inhábil, y de ahí corre el plazo. Pendiente de confirmar por Daniel.
+- VALIDADA (Daniel, 11-dic): semáforos verde forma/pago/personalidad; amarillo anterioridad, descriptivo, prioridad, alegatos; rojo oposición, impedimento absoluto distinto del descriptivo, suspensión por litigio y todo lo no reconocido.
+- VALIDADA (Daniel, 11-dic): los cinco días de los arts. 16 y 229 de la Ley se computan como hábiles (art. 21 de la Ley; el art. 11 fr. VII del Reglamento lo dice expresamente para el pago).

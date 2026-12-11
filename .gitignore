@@ -6,3 +6,8 @@ brag-output/
 casos_reales/
 .pytest_cache/
 .claude/
+
+# Archivos privados de la carpeta del proyecto (no se publican)
+casos/
+[[]C[]]*
+/LFPPI.pdf

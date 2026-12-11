@@ -73,7 +73,9 @@ L173_CONSENT = L("173", "Lo dispuesto por las fracciones XVIII, XIX y XX del pre
                  "similares, cuando se exhiba el consentimiento expreso y por escrito, en términos del Reglamento de "
                  "esta Ley.", parrafo="penúltimo")
 L173_IV = L("173", "Los signos que considerando el conjunto de sus características sean descriptivos de los "
-            "productos o servicios que pretenden distinguir.", fraccion="IV")
+            "productos o servicios que pretenden distinguir. Quedan incluidos en este supuesto, los signos que en el "
+            "comercio sirvan para designar la especie, calidad, cantidad, composición, destino, valor, lugar de origen "
+            "o la época de producción de los productos o servicios;", fraccion="IV")
 L173_IV_B = L("173", "Quedan incluidos en este supuesto, los signos que en el comercio sirvan para designar la "
               "especie, calidad, cantidad, composición, destino, valor, lugar de origen o la época de producción de "
               "los productos o servicios;", fraccion="IV")
@@ -86,6 +88,13 @@ L173_ADQUIRIDA = L("173", "Lo dispuesto por las fracciones I, II, III, IV, V y V
 PLAZO_225 = Plazo(meses=2, desde="El día hábil siguiente a que surte efectos la notificación del oficio.",
                   admite_adicional=True, fundamento=[L225_PLAZO], fundamento_adicional=[L226_ADICIONAL, L226_DESDE, R8])
 CONSEC_ABANDONO = "Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite)."
+CONSEC_FORMA = ("Si no contestas a tiempo, o contestas sólo una parte, tu solicitud se tiene por abandonada y se "
+                "desecha de plano (se pierde el trámite).")
+R11_DESECHA = R("11", "En caso de no cumplir con el requerimiento dentro del plazo señalado o efectuarlo de manera "
+                "parcial, la solicitud o promoción será desechada de plano.", parrafo="penúltimo")
+R11_PAGO = R("11", "Presentar el comprobante de pago de la tarifa correspondiente.", fraccion="VII")
+L215_PAGO = L("215", "A la solicitud de registro de marca deberá acompañarse el comprobante del pago de la tarifa "
+              "correspondiente.")
 
 
 PRUEBAS_EXP = ["DOCUMENTAL PÚBLICA. Consistente en las constancias que integran el expediente citado al rubro, "
@@ -111,6 +120,8 @@ REQS.append(Requerimiento(
     que_te_piden=("Te pidieron corregir datos (requerimiento de forma). Algunos productos o servicios de tu "
                   "solicitud son muy generales. Debes nombrarlos de forma concreta, como en la lista oficial de Niza."),
     fundamento=[L225_COMUNICA, R115,
+                L("214", "Los productos o servicios específicos en los que se aplicará la marca;", fraccion="IV"),
+                L215_PAGO, R11_PAGO,
                 L("176", "Las marcas se registrarán en relación con productos o servicios específicos determinados "
                          "conforme a la clasificación y reglas que establezca el Reglamento de esta Ley."),
                 R("108", "Indicar los productos o servicios específicos pertenecientes a una misma clase",
@@ -120,9 +131,9 @@ REQS.append(Requerimiento(
                          "de Productos y Servicios publicadas en la Gaceta o utilizar descripciones análogas a las "
                          "indicadas en la Lista Alfabética.", fraccion="II")],
     plazo=PLAZO_225,
-    consecuencia=CONSEC_ABANDONO,
-    consecuencia_fundamento=[L225_ABANDONO, L226_ABANDONO],
-    documentos=["Ninguno adicional: basta tu escrito con la lista corregida"],
+    consecuencia=CONSEC_FORMA,
+    consecuencia_fundamento=[L225_ABANDONO, L226_ABANDONO, R11_DESECHA],
+    documentos=["Comprobante de pago de la tarifa por contestar el oficio"],
     frases=["productos especificos", "no son especificos", "imprecis", "lista alfabetica",
             "clasificacion internacional … precis", "terminos vagos", "no permite identificar … productos",
             "articulo 108 del reglamento", "descripcion de los productos … no"],
@@ -132,7 +143,14 @@ REQS.append(Requerimiento(
         id="precisar_productos",
         nombre="Precisar tus productos o servicios",
         explicacion=("Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar o quitar. "
-                     "Si agregas o cambias productos, el IMPI lo trata como un trámite nuevo."),
+                     "Si agregas o cambias productos, el IMPI lo trata como un trámite nuevo. "
+                     "Busca los nombres exactos en ClasNiza, la herramienta gratuita del IMPI: "
+                     "https://clasniza.impi.gob.mx/clases. Reúne los términos de la Clasificación de Niza y de la Lista "
+                     "Complementaria del IMPI. Tiene tres formas de buscar: «Buscador» (por palabra, por ejemplo "
+                     "«pan»), «Clases» (los términos de cada clase) y «Alfabética» (de la A a la Z). Copia el término "
+                     "tal como aparece. "
+                     "Ojo: el IMPI anuncia que ClasNiza deja de operar el 31 de diciembre de 2026; después, la "
+                     "búsqueda se hace en Marcanet 2.0 (https://marcanet2.impi.gob.mx)."),
         fundamento=[R("108", "Indicar los productos o servicios específicos pertenecientes a una misma clase",
                       fraccion="I"), L227],
         plantilla=("En atención al requerimiento formulado respecto de los productos señalados en la solicitud, con "
@@ -144,8 +162,9 @@ REQS.append(Requerimiento(
         huecos=[H("descripcion_correcta_productos",
                   "Escribe tus productos con nombres concretos, separados por punto y coma.",
                   ejemplo="pan; pasteles; galletas; bollería; tortillas de harina",
-                  ayuda="Usa los nombres de la lista de Niza (por ejemplo: pan, pasteles, galletas). No agregues "
-                        "productos nuevos.", tipo="texto_largo")])],
+                  ayuda="Copia los nombres tal como aparecen en ClasNiza (https://clasniza.impi.gob.mx/clases): "
+                        "busca por palabra en «Buscador» o revisa la lista de tu clase en «Clases». No agregues productos "
+                        "nuevos.", tipo="texto_largo")])],
     en_ejemplos=True))
 
 # 2 · Forma: otros datos de la solicitud -------------------------------------------------
@@ -160,8 +179,8 @@ REQS.append(Requerimiento(
                 L("214", "La ubicación de uno o más establecimientos o negociaciones relacionados con la marca, "
                          "siempre y cuando, se haya señalado fecha de primer uso;", fraccion="VII")],
     plazo=PLAZO_225,
-    consecuencia=CONSEC_ABANDONO,
-    consecuencia_fundamento=[L225_ABANDONO, L226_ABANDONO],
+    consecuencia=CONSEC_FORMA,
+    consecuencia_fundamento=[L225_ABANDONO, L226_ABANDONO, R11_DESECHA],
     documentos=["El documento o dato que te pidan en el oficio"],
     frases=["ubicacion del establecimiento", "domicilio del establecimiento", "fecha de primer uso",
             "traduccion", "transliteracion", "idioma distinto",
@@ -209,33 +228,97 @@ REQS.append(Requerimiento(
                         + LEY_TXT + ", respecto de [[anterioridades_citadas]], manifiesto que dicho impedimento no se "
                         "actualiza. Esa fracción exige que concurran dos elementos: que los signos sean idénticos o "
                         "semejantes en grado de confusión, y que se apliquen a los mismos o similares productos o "
-                        "servicios. Ninguno de los dos concurre de manera suficiente en el caso, como se expone a "
-                        "continuación.\n\n"
-                        "Primero. Los signos deben apreciarse en su conjunto, atendiendo a su impresión general en sus "
-                        "aspectos fonético, gráfico y conceptual, y no por sus elementos aislados. Así apreciados, "
-                        "producen una impresión distinta, porque [[diferencias_signos]].\n\n"
-                        "Segundo. La coincidencia en una misma clase no implica similitud automática de los productos: "
-                        "la comparación debe hacerse producto contra producto, atendiendo a su naturaleza, finalidad, "
-                        "destinatarios y canales de comercialización. En el caso, [[diferencias_productos]].\n\n"
-                        "En consecuencia, valorados conjuntamente ambos elementos, no existe un riesgo de que el "
-                        "público consumidor atribuya a los productos un mismo origen empresarial, por lo que solicito "
-                        "que se reconsidere el impedimento comunicado y se continúe con el trámite, en términos del "
-                        "artículo 225 " + LEY_TXT + "."),
+                        "servicios. La apreciación debe ser global e interdependiente: atender a la impresión de "
+                        "conjunto que los signos dejan en el consumidor y, a la vez, a la relación concreta entre los "
+                        "productos. Ninguno de los dos elementos concurre de manera suficiente en el caso, como se "
+                        "expone a continuación.\n\n"
+                        "I. Los signos, apreciados en su conjunto, producen impresiones distintas.\n\n"
+                        "a) Aspectos fonético y ortográfico. [[diferencias_escritura_sonido]]. Aun si existiera "
+                        "alguna proximidad sonora, ésta no puede analizarse de forma aislada, sino junto con los demás "
+                        "elementos del signo.\n\n"
+                        "b) Aspecto gráfico. [[diferencias_graficas]].\n\n"
+                        "c) Aspecto conceptual. [[diferencias_conceptuales]]. Una evocación aproximada, en su caso, es "
+                        "sólo uno de los componentes del cotejo y no basta por sí misma para concluir que existe "
+                        "confusión.\n\n"
+                        "II. Los productos no son iguales ni similares en grado de generar confusión. La coincidencia "
+                        "en una misma clase no implica similitud automática: la comparación debe hacerse producto "
+                        "contra producto, atendiendo a los productos expresamente señalados en cada solicitud o "
+                        "registro.\n\n"
+                        "a) Naturaleza y finalidad. [[naturaleza_finalidad]].\n\n"
+                        "b) Sustituibilidad y complementariedad. [[sustitucion_complementariedad]].\n\n"
+                        "c) Consumidor, mercado y canales de comercialización. [[consumidor_canales]]. Estas "
+                        "consideraciones se formulan a partir de las características objetivas de los productos y se "
+                        "acreditarán, en su caso, con los elementos que obran en el expediente.\n\n"
+                        "En consecuencia, valorados conjuntamente los elementos anteriores, no existe un riesgo de que "
+                        "el público consumidor atribuya a los productos un mismo origen empresarial, por lo que "
+                        "solicito que se reconsidere el impedimento comunicado y se continúe con el trámite, en "
+                        "términos del artículo 225 " + LEY_TXT + "."),
              huecos=[H("anterioridades_citadas", "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
                        ejemplo="las marcas citadas en el oficio", tipo="texto_largo"),
-                     H("diferencias_signos", "¿En qué se ve, suena o significa distinto tu marca, vista completa?",
-                       ayuda="Piensa en cómo se escribe, cómo se pronuncia, qué idea transmite y qué dibujo o colores lleva.",
-                       ejemplo="mi marca se integra por dos palabras que, leídas en conjunto, tienen una pronunciación, "
-                               "una estructura y un significado distintos a los de las marcas citadas",
+                     H("diferencias_escritura_sonido",
+                       "¿En qué se escribe y se pronuncia distinto tu marca frente a las citadas?",
+                       ayuda="Fíjate en las palabras completas, cuántas sílabas tienen, con qué letras empiezan y "
+                             "cómo suenan al decirlas en voz alta.",
+                       ejemplo="Mi marca se integra por dos palabras que, leídas y pronunciadas en conjunto, tienen "
+                               "una estructura, un número de sílabas y una terminación distintos a los de las marcas "
+                               "citadas, que se integran por una sola palabra o por un término en otro idioma",
                        tipo="texto_largo"),
-                     H("diferencias_productos", "¿Para qué sirven, a quién se venden y dónde se venden tus productos, "
-                                                "comparados con los de esas marcas?",
-                       ejemplo="mis productos son pan y repostería elaborados y vendidos al público en mi propio "
-                               "establecimiento, mientras que las marcas citadas amparan productos de distinta "
-                               "naturaleza y finalidad, que se comercializan por canales diferentes",
+                     H("diferencias_graficas", "¿Tu marca lleva dibujo, colores o un tipo de letra propio? ¿En qué "
+                                               "se ven distintas las marcas?",
+                       ayuda="Si tu marca es sólo de palabras, dilo: en ese caso explica cómo se ven escritas.",
+                       ejemplo="Mi marca se presenta con una composición visual propia que no reproduce ni imita la "
+                               "presentación de las marcas citadas",
+                       tipo="texto_largo"),
+                     H("diferencias_conceptuales", "¿Qué idea transmite tu marca y qué idea transmiten las otras?",
+                       ejemplo="Mi marca evoca la idea de un producto horneado y dorado, mientras que las marcas "
+                               "citadas no transmiten esa misma idea en su conjunto",
+                       tipo="texto_largo"),
+                     H("naturaleza_finalidad", "¿Qué son y para qué sirven tus productos, comparados con los de "
+                                               "esas marcas?",
+                       ejemplo="Mis productos son pan y repostería elaborados de forma artesanal para su consumo "
+                               "inmediato, mientras que las marcas citadas amparan productos de distinta naturaleza "
+                               "y finalidad",
+                       tipo="texto_largo"),
+                     H("sustitucion_complementariedad", "¿Se puede comprar uno en lugar del otro? ¿Se usan o se "
+                                                        "compran necesariamente juntos?",
+                       ejemplo="Los productos no se sustituyen entre sí ni son necesariamente complementarios: quien "
+                               "adquiere uno no satisface con él la necesidad que cubre el otro",
+                       tipo="texto_largo"),
+                     H("consumidor_canales", "¿Quién compra tus productos, cómo los elige y dónde se venden?",
+                       ayuda="Por ejemplo: público en general en tu tienda, empresas por pedido, tiendas en línea.",
+                       ejemplo="Mis productos se venden al público en mi propio establecimiento, mientras que los "
+                               "de las marcas citadas se comercializan por canales y a destinatarios distintos",
                        tipo="texto_largo")],
              pruebas=PRUEBAS_EXP,
              semaforo="amarillo", regla_semaforo="Argumentar la confusión es técnico: conviene asesoría."),
+        Ruta(id="limitar_productos",
+             nombre="Quitar de tu solicitud los productos que chocan con la otra marca",
+             explicacion=("Si sólo algunos de tus productos coinciden con los de la otra marca, puedes quitarlos "
+                          "de tu solicitud y conservar los demás. Sólo puedes quitar: si agregas o cambias "
+                          "productos, el IMPI lo trata como un trámite nuevo."),
+             fundamento=[L173_XVIII, L227, L225_COMUNICA],
+             documentos=["Comprobante de pago de la tarifa por contestar el oficio"],
+             plantilla=("En relación con el impedimento señalado con fundamento en el artículo 173, fracción XVIII, "
+                        + LEY_TXT + ", respecto de [[anterioridades_citadas]], y a efecto de superarlo, limito los "
+                        "productos de la presente solicitud a los siguientes: [[productos_que_conservas]]; por lo que "
+                        "excluyo expresamente: [[productos_excluidos]].\n\n"
+                        "Esta limitación no aumenta el número de productos ni sustituye o cambia los señalados en la "
+                        "solicitud inicial, por lo que no se ubica en ninguno de los supuestos del artículo 227 "
+                        + LEY_TXT + ". Con ella desaparece la coincidencia de productos que sustentó el impedimento, "
+                        "por lo que solicito que se tenga por superado y se continúe con el trámite respecto de los "
+                        "productos que se conservan, en términos del artículo 225 " + LEY_TXT + "."),
+             huecos=[H("anterioridades_citadas", "¿Qué marcas te citaron? (las llenamos con lo que leímos del oficio)",
+                       ejemplo="las marcas citadas en el oficio", tipo="texto_largo"),
+                     H("productos_que_conservas", "¿Qué productos quieres conservar en tu solicitud?",
+                       ayuda="Sólo productos que ya estaban en tu solicitud. No agregues nuevos.",
+                       ejemplo="pan; bollería; tortillas de harina", tipo="texto_largo"),
+                     H("productos_excluidos", "¿Qué productos quitas para no chocar con la otra marca?",
+                       ejemplo="pasteles; galletas", tipo="texto_largo")],
+             pruebas=PRUEBAS_EXP,
+             semaforo="amarillo",
+             regla_semaforo=("Quitar productos es definitivo y conviene revisarlo. Fundamento: el art. 227 de la Ley "
+                             "sólo prohíbe aumentar, sustituir o cambiar productos; no localicé un artículo que "
+                             "regule expresamente la limitación durante el trámite.")),
         Ruta(id="consentimiento",
              nombre="Presentar un permiso por escrito del dueño de la otra marca",
              explicacion=("Si el dueño de la otra marca acepta que convivan, firma una carta (consentimiento). Tú la "
@@ -299,7 +382,7 @@ REQS.append(Requerimiento(
     momento="Examen de fondo, después del examen de forma.",
     que_te_piden=("El IMPI dice que tu marca sólo describe lo que vendes (impedimento absoluto). Una marca así no "
                   "distingue tu negocio. Puedes explicar por qué sí distingue, o probar que la gente ya la reconoce."),
-    fundamento=[L173_IV, L173_IV_B, L225_COMUNICA, R116],
+    fundamento=[L173_IV, L225_COMUNICA, R116],
     plazo=PLAZO_225,
     consecuencia=CONSEC_ABANDONO + " Si contestas y el IMPI no te da la razón, puede negar el registro.",
     consecuencia_fundamento=[L225_ABANDONO, L226_ABANDONO, L230_NIEGA],
@@ -336,19 +419,45 @@ REQS.append(Requerimiento(
              fundamento=[L173_ADQUIRIDA,
                          R("86", "se entenderá que una marca ha adquirido un carácter distintivo en territorio "
                                  "nacional, cuando se acredite:"),
+                         R("86", "El uso prolongado y exclusivo del signo distintivo del que se trate, conforme a las "
+                                 "prácticas comerciales del sector al que pertenezcan los productos o servicios, y",
+                           fraccion="I"),
+                         R("86", "La identificación del producto o servicio con el signo distintivo y su asociación "
+                                 "con la persona fabricante o prestadora del producto o servicio.", fraccion="II"),
                          R("87", "La publicidad de los productos o servicios en territorio nacional, durante los "
-                                 "últimos tres años;", fraccion="I")],
-             documentos=["Pruebas del uso de tu marca: publicidad de los últimos tres años, encuestas, presencia en "
-                         "internet (art. 87 del Reglamento)"],
-             plantilla=("En relación con el impedimento señalado con fundamento en el artículo 173, fracción IV, "
-                        + LEY_TXT + ", manifiesto que, derivado del uso que he hecho de la marca en el comercio en "
-                        "México durante [[tiempo_uso]], ésta ha adquirido un carácter distintivo en territorio "
-                        "nacional, en términos del artículo 173 " + LEY_TXT + " y de los artículos 86 y 87 "
-                        + REG_TXT + ". Para acreditarlo, exhibo las siguientes pruebas: [[pruebas_uso]]."),
-             huecos=[H("tiempo_uso", "¿Desde hace cuánto usas tu marca? (por ejemplo: más de cinco años)",
+                                 "últimos tres años;", fraccion="I"),
+                         R("87", "La evidencia de encuestas, investigaciones de mercado o estudios de reacciones de "
+                                 "las personas consumidoras;", fraccion="II"),
+                         R("87", "Los medios de difusión de la marca en México, incluyendo el posicionamiento en "
+                                 "plataformas electrónicas de resultados indexados, en su caso, y", fraccion="III"),
+                         L("333", "para los efectos de esta Ley, se otorgará valor probatorio a las facturas "
+                                  "expedidas y a los inventarios elaborados por la persona titular o la persona "
+                                  "licenciataria, que estén relacionados con los hechos objeto de prueba.",
+                           parrafo="segundo")],
+             documentos=["Pruebas del uso de tu marca: publicidad de los últimos tres años, métricas de difusión en "
+                         "internet, facturas de venta y, si los tienes, estudios o encuestas (art. 87 del Reglamento)"],
+             plantilla=("En atención al impedimento legal citado por ese H. Instituto con fundamento en el artículo "
+                        "173, fracción IV, " + LEY_TXT + ", manifiesto bajo protesta de decir verdad que resulta "
+                        "aplicable el supuesto de excepción previsto en el antepenúltimo párrafo del artículo 173 "
+                        + LEY_TXT + ", en correlación con los artículos 86 y 87 " + REG_TXT + ".\n\n"
+                        "Derivado del uso constante, prolongado y exclusivo que he efectuado del signo en el comercio "
+                        "dentro del territorio nacional durante [[tiempo_uso]], conforme a las prácticas comerciales "
+                        "del sector, la marca ha adquirido carácter distintivo (secondary meaning). El público "
+                        "consumidor no percibe el signo como una mera indicación descriptiva, sino que identifica "
+                        "directamente los productos y los asocia de manera inequívoca con su origen empresarial.\n\n"
+                        "Para acreditar ambos extremos del artículo 86 " + REG_TXT + ", exhibo, conforme al artículo "
+                        "87 " + REG_TXT + " y al artículo 333 " + LEY_TXT + ", las siguientes pruebas: "
+                        "[[pruebas_uso]]."),
+             huecos=[H("tiempo_uso", "¿Desde hace cuánto usas tu marca en México? (por ejemplo: más de cinco años)",
                        ejemplo="más de cinco años"),
                      H("pruebas_uso", "¿Qué pruebas tienes de que la gente reconoce tu marca?",
-                       ejemplo="publicidad impresa y en redes sociales de los últimos tres años y facturas de venta",
+                       ayuda="Publicidad de los últimos tres años, métricas en redes o buscadores, facturas (CFDI) "
+                             "donde aparezca la marca y, si las tienes, encuestas o estudios de mercado.",
+                       ejemplo="(i) pautas e inversión en publicidad impresa y redes sociales en México durante los "
+                               "últimos tres años; (ii) métricas de difusión y posicionamiento indexado en plataformas "
+                               "digitales en territorio nacional, y (iii) muestreo representativo de facturas de "
+                               "venta (CFDI) emitidas de forma continua durante los últimos cinco años, donde consta "
+                               "expresamente la marca aplicada a los productos solicitados",
                        tipo="texto_largo")],
              pruebas=["DOCUMENTALES. Consistentes en [[pruebas_uso]], que se acompañan al presente."] + PRUEBAS_EXP[1:],
              semaforo="amarillo", regla_semaforo="Requiere pruebas: conviene asesoría.")],
@@ -656,17 +765,19 @@ FUERA = [
 ]
 
 DUDAS = [
-    ("Consecuencia del requerimiento de forma: la Ley (arts. 225 y 226) dice que la solicitud se tiene por "
-     "abandonada; el art. 11 del Reglamento dice que se desecha de plano. El catálogo usa abandono (Ley)."),
-    ("Limitar productos para superar una anterioridad: no localicé fundamento expreso para limitar una solicitud "
-     "en trámite (el art. 177 de la Ley habla del registro ya otorgado; el art. 227 sólo prohíbe aumentar o "
-     "sustituir). No incluí esa ruta."),
-    ("Notificación electrónica no consultada (art. 26 del Reglamento): el motor toma el corte del 15 o del último "
-     "día del mes (recorrido a hábil si es inhábil) y fija el surtimiento al día hábil siguiente."),
-    "Semáforos propuestos: verde forma/pago/personalidad; amarillo anterioridad, descriptivo, prioridad, alegatos; "
-    "rojo oposición, impedimento absoluto distinto del descriptivo, suspensión por litigio y todo lo no reconocido.",
-    ("Cinco días de los arts. 16 y 229 de la Ley: se computan como hábiles por el art. 21 de la Ley "
-     "(el art. 11 fr. VII del Reglamento lo dice expresamente para el pago)."),
+    ("RESUELTA (Daniel, 11-dic): en los requerimientos de forma, si no se contesta, la solicitud se tiene por "
+     "abandonada (arts. 225 y 226 de la Ley) y se desecha de plano (art. 11 del Reglamento). Aplicado."),
+    ("RESUELTA (Daniel, 11-dic): sí se pueden limitar productos para superar una anterioridad. Se agregó la ruta "
+     "limitar_productos, fundada en el art. 227 de la Ley (sólo prohíbe aumentar, sustituir o cambiar); no hay "
+     "artículo que regule expresamente la limitación durante el trámite."),
+    ("Notificación electrónica no consultada (art. 26 del Reglamento): si no abres tu buzón del IMPI, la ley da por "
+     "notificado el oficio en una fecha de corte (el 15 o el último día del mes). El motor usa esa fecha, la recorre "
+     "al día hábil siguiente si es inhábil, y de ahí corre el plazo. Pendiente de confirmar por Daniel."),
+    "VALIDADA (Daniel, 11-dic): semáforos verde forma/pago/personalidad; amarillo anterioridad, descriptivo, "
+    "prioridad, alegatos; rojo oposición, impedimento absoluto distinto del descriptivo, suspensión por litigio y "
+    "todo lo no reconocido.",
+    ("VALIDADA (Daniel, 11-dic): los cinco días de los arts. 16 y 229 de la Ley se computan como hábiles (art. 21 "
+     "de la Ley; el art. 11 fr. VII del Reglamento lo dice expresamente para el pago)."),
 ]
 
 
@@ -680,7 +791,7 @@ def a_markdown(cat: Catalogo) -> str:
         plazo = (f"{r.plazo.meses} meses" if r.plazo and r.plazo.meses else
                  f"{r.plazo.dias_habiles} días hábiles" if r.plazo else "—")
         if r.plazo and r.plazo.admite_adicional:
-            plazo += " + 2 adicionales"
+            plazo += ""  # el plazo es de 2 meses; el adicional (art. 226) se muestra aparte, en la app
         md.append(f"| {i} | `{r.id}` | {r.nombre_claro} | {r.nombre_tecnico} | {plazo} | {r.semaforo.color} | "
                   f"{'sí' if r.en_ejemplos else ''} | {'sí' if r.validado else 'pendiente'} |")
     for r in orden:

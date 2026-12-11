@@ -79,7 +79,7 @@ def generar(lectura: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str]
             plazo: Optional[ResultadoPlazo], hoy: date, color: str,
             fecha_notificacion: Optional[date] = None, fecha_solicitud: Optional[date] = None) -> Salida:
     e = E.construir(lectura, sel, respuestas, plazo, hoy, color, fecha_notificacion, fecha_solicitud)
-    E.agregar_instrucciones(e, sel, plazo, lectura.pide_pago_contestacion)
+    E.agregar_instrucciones(e, sel, plazo, not any(x.req.id == 'falta_pago' for x in sel))
     if color in ("amarillo", "rojo"):
         E.agregar_paquete_abogado(e, lectura, sel, plazo, {s.req.id: s.req.rutas for s in sel})
     citas = [c for s in sel for c in s.req.citas()] + cargar_escrito_base().citas()

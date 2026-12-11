@@ -97,7 +97,7 @@ PROEMIO = {"REQUISITOS": "diversos requisitos", "CITA DE ANTERIORIDAD": "una cit
            "ALEGATOS": "la apertura del periodo de alegatos"}
 
 
-def _derecho(selecciones: list[Seleccion]) -> str:
+def _derecho(selecciones: list[Seleccion], con_pago: bool = False) -> str:
     """Párrafo DERECHO armado sólo con los artículos (y fracciones) citados en el catálogo para lo elegido."""
     por_fuente: dict[str, dict[str, list[str]]] = {"LFPPI": {}, "Reg_LFPPI": {}}
     for s in selecciones:
@@ -107,6 +107,10 @@ def _derecho(selecciones: list[Seleccion]) -> str:
             fr = por_fuente[c.fuente].setdefault(c.articulo, [])
             if c.fraccion and c.fraccion not in fr:
                 fr.append(c.fraccion)
+    if con_pago:  # el comprobante de pago que acompaña toda promoción
+        fr = por_fuente["Reg_LFPPI"].setdefault("11", [])
+        if "VII" not in fr:
+            fr.append("VII")
     def lista(arts: dict[str, list[str]]) -> str:
         xs = []
         for a in sorted(arts, key=lambda a: int(a.split()[0])):
@@ -176,9 +180,11 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
         B("subtitulo", f"{ORDINALES[i]}. RESPECTO DE: {s.req.nombre_tecnico.upper()}.")
         for parrafo in rellenar(s.ruta.plantilla, r).split("\n\n"):
             B("parrafo", parrafo)
-    if lectura.pide_pago_contestacion:
-        B("parrafo", "Asimismo, a efecto de dar cumplimiento integral a lo requerido, acompaño al presente el "
-                     "comprobante de pago de la tarifa señalada en el oficio que se contesta.")
+    paga_aparte = any(s.req.id == "falta_pago" for s in selecciones)
+    if not paga_aparte:  # toda promoción va pagada (art. 11, fr. VII, del Reglamento)
+        B("parrafo", "Asimismo, a efecto de dar cumplimiento integral a lo requerido, y en términos del artículo 11, "
+                     "fracción VII, del Reglamento de la Ley Federal de Protección a la Propiedad Industrial, "
+                     "acompaño al presente el comprobante de pago de la tarifa correspondiente.")
     # Pruebas
     pruebas = list(dict.fromkeys(rellenar(p, r) for s in selecciones for p in s.ruta.pruebas))
     if pruebas:
@@ -187,7 +193,7 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
             B("parrafo", f"{ORDINALES_F[i]}. {p}")
     # Derecho
     B("titulo", "D E R E C H O")
-    B("parrafo", _derecho(selecciones))
+    B("parrafo", _derecho(selecciones, con_pago=not paga_aparte))
     # Petitorios
     B("parrafo", "Por lo anteriormente expuesto,")
     B("titulo", "P I D O")
@@ -198,7 +204,7 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
         petitorios.append("Tener por ofrecidas y, en su caso, exhibidas las pruebas relacionadas en el presente escrito.")
     if any(s.req.documentos or s.ruta.documentos for s in selecciones):
         petitorios.append("Tener por exhibidos los documentos que se acompañan al presente escrito.")
-    if lectura.pide_pago_contestacion:
+    if not paga_aparte:
         petitorios.append("Tener por exhibido el comprobante de pago de la tarifa correspondiente al análisis del "
                           "presente escrito.")
     petitorios.append(f"Continuar con el trámite de registro de la marca {denominacion}, en términos del artículo "
@@ -224,7 +230,7 @@ def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optio
     for s in selecciones:
         docs += s.req.documentos + s.ruta.documentos
     if pide_pago:
-        docs.append("el comprobante de pago de la tarifa que indica el oficio (págala antes de presentar)")
+        docs.append("el comprobante de pago de la tarifa por contestar el oficio (consulta la vigente en el IMPI y págala antes de presentar)")
     if docs:
         pasos.append("Anexa: " + "; ".join(dict.fromkeys(docs)) + ".")
     if plazo:

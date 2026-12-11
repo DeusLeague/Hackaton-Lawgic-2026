@@ -33,6 +33,19 @@ Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Dani
   (usa su versión en Python puro) sólo para generar los PDFs de ejemplo.
 - Identidad de git provisional sólo en este repo; se reescribe antes del primer push con la que indique Daniel.
 
+## Validación de Daniel (11-dic, en el chat, sobre la hoja [C] 06)
+- Validados con correcciones aplicadas: forma_productos_servicios, forma_datos_solicitud, impedimento_descriptivo_173_iv
+  (catalogo/validacion.txt). Correcciones: plazo mostrado como "2 meses" (el adicional del art. 226 va aparte);
+  ClasNiza en la ruta de precisar productos; art. 214 fr. IV, 215 de la Ley y 11 fr. VII del Reglamento en el
+  fundamento; una sola cita para la fr. IV; consecuencia de forma = abandono y desechamiento de plano; texto de
+  distintividad adquirida de Daniel (con "antepenúltimo párrafo" del 173 y art. 333, segundo párrafo, de la Ley);
+  todo escrito acompaña el comprobante de pago (art. 11 fr. VII del Reglamento).
+- anterioridad_173_xviii: pendiente de su confirmación. Argumento rehecho con sus 10 factores (fonético, ortográfico,
+  gráfico, conceptual, naturaleza y finalidad, especialización, consumidor, sustituibilidad, complementariedad,
+  mercado y canales); ruta nueva limitar_productos (art. 227 de la Ley, a contrario); en la ruta de consentimiento,
+  los arts. 88-90 son del Reglamento (no de la Ley) y el penúltimo párrafo del 173 es el del consentimiento.
+- Daniel pasará los textos a un especialista en PI: [C] 07 textos de respuesta para revision PI.docx (fuera del repo).
+
 ## Pendiente de validar (criterio jurídico de Daniel)
 - 11:50 · Escrito rehecho con la estructura de las contestaciones de muestra de Daniel (sólo se estudiaron; no se copió
   texto ni dato de ellas al repo): rubro, proemio con protesta de decir verdad, antecedentes, manifestaciones, pruebas
