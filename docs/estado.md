@@ -34,6 +34,11 @@ Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Dani
 - Identidad de git provisional sólo en este repo; se reescribe antes del primer push con la que indique Daniel.
 
 ## Pendiente de validar (criterio jurídico de Daniel)
+- 11:50 · Escrito rehecho con la estructura de las contestaciones de muestra de Daniel (sólo se estudiaron; no se copió
+  texto ni dato de ellas al repo): rubro, proemio con protesta de decir verdad, antecedentes, manifestaciones, pruebas
+  (documental, instrumental de actuaciones, presuncional), derecho y petitorios. Argumentos nuevos por validar:
+  anterioridad (dos elementos de la fr. XVIII; signos en conjunto; producto contra producto; origen empresarial) y
+  descriptiva (signo evocativo vs. descriptivo). No se citan tesis: no están en fuentes/ y no se pueden verificar.
 - Filas del catálogo de los oficios de ejemplo: forma_productos_servicios, forma_datos_solicitud,
   anterioridad_173_xviii, impedimento_descriptivo_173_iv (con sus párrafos-plantilla).
 - Dudas listadas al final de catalogo/requerimientos.md (abandono vs. desechamiento; ruta "limitar productos";
