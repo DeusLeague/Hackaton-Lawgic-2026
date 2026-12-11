@@ -1,0 +1,6 @@
+streamlit
+pypdf
+pydantic>=2
+python-docx
+fpdf2
+pytest
