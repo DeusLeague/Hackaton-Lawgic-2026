@@ -347,7 +347,7 @@ with st.expander("Verificación automática: " + ("todo en orden" if v.ok else "
 
 anexos = E.documentos(selecciones, respuestas)
 if "falta_pago" not in {s.req.id for s in selecciones}:
-    anexos.append("Comprobante de pago de la tarifa por contestar el oficio")
+    anexos = list(dict.fromkeys(anexos + ["Comprobante de pago de la tarifa por contestar el oficio"]))
 st.markdown("#### Qué debes anexar\n\n" + "\n".join(f"- {d}" for d in anexos))
 
 if salida.bloqueos:
