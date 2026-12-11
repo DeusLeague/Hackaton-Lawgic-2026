@@ -64,7 +64,7 @@ Escribe tu lista con nombres concretos de la lista de Niza. Sólo puedes aclarar
 - **Pide respuesta:** sí
 - **Consecuencia:** Si no contestas a tiempo, tu solicitud se da por abandonada (se pierde el trámite).
 - **Semáforo:** verde — Es un dato que tú conoces o un documento que tú tienes.
-- **Frases que lo reconocen:** `ubicacion del establecimiento`, `domicilio del establecimiento`, `fecha de primer uso`, `caracteres estandar`, `representacion del signo … legible`, `datos de la persona solicitante`, `traduccion del signo`, `transliteracion`
+- **Frases que lo reconocen:** `ubicacion del establecimiento`, `domicilio del establecimiento`, `fecha de primer uso`, `traduccion`, `transliteracion`, `idioma distinto`, `caracteres estandar`, `representacion del signo … legible`, `datos de la persona solicitante`, `traduccion del signo`, `transliteracion`
 - **Plazo:** 2 meses; desde: El día hábil siguiente a que surte efectos la notificación del oficio.; plazo adicional: sí (2 meses, con pago de tarifa vigente)
 - **Documentos o pagos:** El documento o dato que te pidan en el oficio
 - **Fundamento:**
@@ -306,7 +306,7 @@ Respondes los argumentos de quien se opuso y ofreces tus pruebas.
 - **Pide respuesta:** sí
 - **Consecuencia:** Si no lo presentas a tiempo, tu solicitud o tu escrito se desecha (no se tramita).
 - **Semáforo:** verde — Sólo debes pagar y anexar el comprobante.
-- **Frases que lo reconocen:** `comprobante de pago`, `pago de la tarifa`, `falta de pago`, `no se acompano el pago`
+- **Frases que lo reconocen:** `falta de pago`, `no se acompano el pago`, `no acompano el comprobante de pago`, `omitio … el pago`, `no exhibio el comprobante de pago`, `no se ha cubierto el pago`
 - **Plazo:** 5 días hábiles; desde: El día hábil siguiente a que surte efectos la notificación.; plazo adicional: no
 - **Documentos o pagos:** Comprobante de pago de la tarifa vigente del IMPI
 - **Fundamento:**
@@ -407,7 +407,7 @@ Indica el país, el número y la fecha de tu primera solicitud en el extranjero.
 - **Pide respuesta:** sí
 - **Consecuencia:** Si no presentas alegatos, el IMPI decide con lo que ya tiene.
 - **Semáforo:** amarillo — Los alegatos resumen tu defensa: conviene asesoría.
-- **Frases que lo reconocen:** `formule alegatos`, `formular alegatos`, `periodo de alegatos`, `plazo para alegatos`
+- **Frases que lo reconocen:** `formule alegatos`, `formulen alegatos`, `formular alegatos`, `periodo de alegatos`, `plazo para alegatos`
 - **Plazo:** 5 días hábiles; desde: El día hábil siguiente a que surte efectos la notificación.; plazo adicional: no
 - **Fundamento:**
   - artículo 229 de la Ley (pág. 62): “las actuaciones se pondrán a disposición de la persona solicitante y de las personas que hubieren presentado oposiciones para que, en su caso, formulen alegatos en un plazo de cinco días, los cuales serán tomados en cuenta por el Instituto.”

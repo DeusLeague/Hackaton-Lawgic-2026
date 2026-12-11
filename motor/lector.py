@@ -16,7 +16,7 @@ from pypdf import PdfReader
 from motor.catalogo import Catalogo, cargar_catalogo
 
 MAX_BYTES_PDF = 5 * 1024 * 1024
-MAX_CARACTERES = 60_000
+MAX_CARACTERES = 200_000  # un escrito de oposición de 40 págs. ronda 90,000
 MIN_CARACTERES_PDF = 200   # menos que esto: probablemente escaneado
 
 MESES = {m: i for i, m in enumerate(
@@ -32,7 +32,17 @@ SENALES = [r"se le requiere", r"deber[aá] (usted )?(presentar|exhibir|subsanar|
 # Párrafos de trámite comunes a casi todo oficio (plazo, apercibimiento, firma): no son requerimientos.
 TRAMITE = [r"plazo de dos meses", r"plazo adicional", r"se tendra por abandonada", r"apercib",
            r"en terminos del articulo 226", r"con fundamento en", r"atentamente", r"sufragio",
-           r"documento ficticio"]
+           r"documento ficticio", r"articulos 225 y 226", r"efectue y exhiba el pago", r"tarifa por los servicios",
+           r"una vez que cumpla con lo requerido"]
+# Los oficios de requisitos suelen listar los pedidos en infinitivo después de "se le requiere:"
+# ("Indicar…", "Aclarar…", "Presentar…"). Cada oración de ese bloque cuenta como pedido.
+FIN_BLOQUE = r"una vez que cumpla|ahora bien|se firma con fundamento|atentamente"
+# Escrito de oposición de un tercero (lo que hay que contestar). Su texto cita requisitos y artículos que
+# no son pedidos del IMPI para la persona solicitante: sólo se reporta la oposición.
+ESCRITO_OPOSICION = [r"asunto\s*:\s*se (presenta|formula|interpone) oposicion", r"manifiesto (formal )?oposicion",
+                     r"descripcion del tramite\s*:\s*oposicion a una solicitud", r"vengo a (formular|presentar) oposicion"]
+# Párrafo estándar del IMPI: con la respuesta hay que exhibir el pago de la tarifa que el oficio indica.
+PAGO_CONTESTACION = r"(efectue|realice) y exhiba el pago|articulo 29 de la tarifa|realizar el pago de la tarifa correspondiente"
 
 
 class ErrorLectura(Exception):
@@ -141,6 +151,8 @@ class Lectura:
     denominacion: Optional[str] = None
     titular: Optional[str] = None
     anterioridades: list[Anterioridad] = field(default_factory=list)
+    es_escrito_oposicion: bool = False  # el documento es la oposición de un tercero, no un oficio del IMPI
+    pide_pago_contestacion: bool = False  # el oficio pide exhibir el pago de la tarifa junto con la respuesta
 
     @property
     def ids(self) -> list[str]:
@@ -166,12 +178,16 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
     def orig(a: int, b: int) -> str:
         return original[mapa[a]: mapa[b - 1] + 1]
 
-    m = re.search(r"expediente\s*(?:de marca\s*)?(?:n(?:um|o)?\.?|numero)?\s*:?\s*(\d{5,9})\b", norm)
+    m = re.search(r"expediente\s*\(?(?:de marca\s*)?\)?\s*(?:n(?:um|o)?\.?|numero)?\s*:?\s*(\d{5,9})\b", norm)
     if m:
         lec.expediente = m.group(1)
     m = re.search(r"oficio\s*(?:n(?:um|o)\.?|numero)\s*:?\s*([a-z0-9][a-z0-9/\-.]{3,40}[a-z0-9])", norm)
     if m:
         lec.numero_oficio = orig(m.start(1), m.end(1)).upper()
+    else:  # código de barras del oficio (p. ej. "A20261234567B" / "ABC 20261234567")
+        m = re.search(r"\ba(20\d{9})b\b|\b[a-z]{3}\s+(20\d{9})\b", norm)
+        if m:
+            lec.numero_oficio = m.group(1) or m.group(2)
     m = re.search(r"\ba\s+" + RE_FECHA, norm)
     if m:
         lec.fecha_oficio = _fecha(m)
@@ -190,6 +206,10 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
     m = re.search(r"(?:denominacion|signo|marca)\s+(?:solicitad[oa]\s*)?:?\s*[\"“«]([^\"”»]{1,60})[\"”»]", norm)
     if m:
         lec.denominacion = " ".join(orig(m.start(1), m.end(1)).split())
+    else:
+        m = re.search(r"(?im)^\s*signo distintivo\s*:\s*([^\n]{1,80})", original)
+        if m:
+            lec.denominacion = " ".join(m.group(1).split()).rstrip(" .")
     m = re.search(r"(?im)^\s*titular\s*:\s*([^\n(]{3,80})", original)
     if m:
         lec.titular = " ".join(m.group(1).split()).rstrip(" ,.;")
@@ -197,6 +217,14 @@ def _extraer_datos(original: str, norm: str, mapa: list[int], lec: Lectura) -> N
     for m in re.finditer(r"\b(registro|solicitud|expediente)\s*(?:de marca\s*)?(?:n(?:um|o)?\.?|numero)?\s*:?\s*"
                          r"(\d{5,9})\s*[,;:\-–]?\s*(?:correspondiente a la marca|de la marca|marca|denominacion)?\s*:?\s*"
                          r"[\"“«]([^\"”»]{1,60})[\"”»]", norm):
+        if m.group(2) == lec.expediente or m.group(2) in vistos:
+            continue
+        vistos.add(m.group(2))
+        lec.anterioridades.append(Anterioridad(m.group(1), m.group(2), " ".join(orig(m.start(3), m.end(3)).split()),
+                                               " ".join(orig(m.start(), m.end()).split())))
+    # Estilo del IMPI: "EL REGISTRO DE MARCA 1234567 NOMBRE, TODA VEZ QUE…" (sin comillas)
+    for m in re.finditer(r"\b(registro|solicitud)\s+de\s+marca\s+(?:n(?:um|o)?\.?\s*)?(\d{5,9})\s+"
+                         r"([^,;\n]{1,60}?)\s*(?:,|;|\btoda vez\b|\by dise)", norm):
         if m.group(2) == lec.expediente or m.group(2) in vistos:
             continue
         vistos.add(m.group(2))
@@ -233,9 +261,24 @@ def leer(texto: str, catalogo: Optional[Catalogo] = None) -> Lectura:
 
     # Un pedido ("deberá…", "se le requiere…") se considera explicado si en esa oración o en las dos
     # anteriores hay una frase del catálogo. Si no, se reporta como no reconocido.
+    # Bloques "se le requiere: Indicar… / 1.- Presentar…": cada pedido (numerado o no) es una unidad.
+    bloques = []
+    for m in re.finditer(r"se le requiere\s*:", norm):
+        fin = re.search(FIN_BLOQUE, norm[m.end():])
+        bloques.append((m.end(), m.end() + fin.start() if fin else len(norm)))
+    for ini, fin in bloques:
+        cortes = sorted(set([ini] + [ini + x.start() + 1 for x in re.finditer(r"\s\d{1,2}\s?\.?-\s", norm[ini:fin])] + [fin]))
+        for x, y in zip(cortes, cortes[1:]):
+            if len(norm[x:y].strip()) < 12 or any(re.search(t, norm[x:y]) for t in TRAMITE[:4]):
+                continue
+            if not any(c < y and x < d for c, d in cubiertos):
+                lec.no_reconocidos.append(" ".join(texto[mapa[x]: mapa[y - 1] + 1].split())[:400])
+
     oraciones = _parrafos(norm)
     for i, (a, b) in enumerate(oraciones):
         frag = norm[a:b]
+        if any(x <= a < y or a <= x <= b + 1 for x, y in bloques):
+            continue  # dentro de un bloque ya revisado, o la frase de entrada "se le requiere:"
         if not any(re.search(s, frag) for s in SENALES):
             continue
         if any(re.search(t, frag) for t in TRAMITE):
@@ -245,5 +288,11 @@ def leer(texto: str, catalogo: Optional[Catalogo] = None) -> Lectura:
             continue
         lec.no_reconocidos.append(texto[mapa[a]: mapa[b - 1] + 1].strip())
 
+    if any(re.search(x, norm) for x in ESCRITO_OPOSICION):
+        lec.es_escrito_oposicion = True
+        lec.hallazgos = [h for h in lec.hallazgos if h.id == "oposicion"] or [
+            Hallazgo("oposicion", "escrito de oposición", 0)]
+        lec.no_reconocidos = []
     _extraer_datos(texto, norm, mapa, lec)
+    lec.pide_pago_contestacion = bool(re.search(PAGO_CONTESTACION, norm))
     return lec

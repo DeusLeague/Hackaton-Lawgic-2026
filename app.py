@@ -78,6 +78,13 @@ st.caption(f"Leímos: expediente **{lec.expediente or '¿?'}** · oficio **{lec.
 if lec.anterioridades:
     st.caption("Marcas citadas en el oficio: " + "; ".join(f"{a.tipo} {a.numero} «{a.denominacion}»"
                                                           for a in lec.anterioridades))
+if lec.es_escrito_oposicion:
+    st.warning("📄 Esto parece el **escrito de oposición de otra persona** (un tercero que se opone a tu marca), "
+               "no un oficio del IMPI. Contestarlo exige revisar sus argumentos y pruebas: **busca abogado ya.** "
+               "Abajo te damos el plazo y un paquete para tu abogado.")
+if lec.pide_pago_contestacion:
+    st.info("💳 El oficio te pide **pagar una tarifa y anexar el comprobante** a tu respuesta. "
+            "Consulta en el IMPI la tarifa vigente.")
 
 for nr in lec.no_reconocidos:
     st.error(f"🔴 **Requerimiento no reconocido → consulta a un abogado.**\n\n> {nr}")

@@ -164,6 +164,7 @@ REQS.append(Requerimiento(
     consecuencia_fundamento=[L225_ABANDONO, L226_ABANDONO],
     documentos=["El documento o dato que te pidan en el oficio"],
     frases=["ubicacion del establecimiento", "domicilio del establecimiento", "fecha de primer uso",
+            "traduccion", "transliteracion", "idioma distinto",
             "caracteres estandar", "representacion del signo … legible", "datos de la persona solicitante",
             "traduccion del signo", "transliteracion"],
     semaforo=Semaforo(color="verde", regla="Es un dato que tú conoces o un documento que tú tienes."),
@@ -447,7 +448,8 @@ REQS.append(Requerimiento(
     consecuencia_fundamento=[L("16", "En caso de no cumplir con el requerimiento dentro del plazo señalado, la "
                                      "solicitud o promoción será desechada de plano.")],
     documentos=["Comprobante de pago de la tarifa vigente del IMPI"],
-    frases=["comprobante de pago", "pago de la tarifa", "falta de pago", "no se acompano el pago"],
+    frases=["falta de pago", "no se acompano el pago", "no acompano el comprobante de pago",
+            "omitio … el pago", "no exhibio el comprobante de pago", "no se ha cubierto el pago"],
     semaforo=Semaforo(color="verde", regla="Sólo debes pagar y anexar el comprobante."),
     rutas=[Ruta(id="exhibir_pago",
                 nombre="Anexar el comprobante de pago",
@@ -549,7 +551,7 @@ REQS.append(Requerimiento(
     consecuencia="Si no presentas alegatos, el IMPI decide con lo que ya tiene.",
     consecuencia_fundamento=[L("229", "Transcurrido dicho plazo se procederá sin mayor trámite a dictar la resolución "
                                       "que corresponda")],
-    frases=["formule alegatos", "formular alegatos", "periodo de alegatos", "plazo para alegatos"],
+    frases=["formule alegatos", "formulen alegatos", "formular alegatos", "periodo de alegatos", "plazo para alegatos"],
     semaforo=Semaforo(color="amarillo", regla="Los alegatos resumen tu defensa: conviene asesoría."),
     rutas=[Ruta(id="formular_alegatos",
                 nombre="Presentar tus alegatos",

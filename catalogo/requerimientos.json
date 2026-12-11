@@ -284,6 +284,9 @@
         "ubicacion del establecimiento",
         "domicilio del establecimiento",
         "fecha de primer uso",
+        "traduccion",
+        "transliteracion",
+        "idioma distinto",
         "caracteres estandar",
         "representacion del signo … legible",
         "datos de la persona solicitante",
@@ -1238,10 +1241,12 @@
         "Comprobante de pago de la tarifa vigente del IMPI"
       ],
       "frases": [
-        "comprobante de pago",
-        "pago de la tarifa",
         "falta de pago",
-        "no se acompano el pago"
+        "no se acompano el pago",
+        "no acompano el comprobante de pago",
+        "omitio … el pago",
+        "no exhibio el comprobante de pago",
+        "no se ha cubierto el pago"
       ],
       "semaforo": {
         "color": "verde",
@@ -1657,6 +1662,7 @@
       "documentos": [],
       "frases": [
         "formule alegatos",
+        "formulen alegatos",
         "formular alegatos",
         "periodo de alegatos",
         "plazo para alegatos"

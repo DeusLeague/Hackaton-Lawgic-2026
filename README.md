@@ -130,7 +130,7 @@ streamlit, pypdf, pydantic v2, python-docx, fpdf2 (sólo para generar los PDFs d
 - **Marca de agua.** Va en el encabezado de cada página y al inicio del documento, porque python-docx no trae marca de
   agua nativa.
 - **Paquete para abogado.** Es una sección del mismo .docx: recorte 1, aplicado por tiempo.
-- **Límites de entrada:** PDF de 5 MB como máximo y 60,000 caracteres de texto. Si el PDF no trae texto (escaneado), la
+- **Límites de entrada:** PDF de 5 MB como máximo y 200,000 caracteres de texto (cabe un escrito de oposición de unas 40 páginas). Si el PDF no trae texto (escaneado), la
   app lo dice y pide pegar el texto.
 
 ## Limitaciones conocidas

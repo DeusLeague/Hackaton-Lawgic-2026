@@ -176,6 +176,9 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
         B("subtitulo", f"{ORDINALES[i]}. RESPECTO DE: {s.req.nombre_tecnico.upper()}.")
         for parrafo in rellenar(s.ruta.plantilla, r).split("\n\n"):
             B("parrafo", parrafo)
+    if lectura.pide_pago_contestacion:
+        B("parrafo", "Asimismo, a efecto de dar cumplimiento integral a lo requerido, acompaño al presente el "
+                     "comprobante de pago de la tarifa señalada en el oficio que se contesta.")
     # Pruebas
     pruebas = list(dict.fromkeys(rellenar(p, r) for s in selecciones for p in s.ruta.pruebas))
     if pruebas:
@@ -195,6 +198,9 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
         petitorios.append("Tener por ofrecidas y, en su caso, exhibidas las pruebas relacionadas en el presente escrito.")
     if any(s.req.documentos or s.ruta.documentos for s in selecciones):
         petitorios.append("Tener por exhibidos los documentos que se acompañan al presente escrito.")
+    if lectura.pide_pago_contestacion:
+        petitorios.append("Tener por exhibido el comprobante de pago de la tarifa correspondiente al análisis del "
+                          "presente escrito.")
     petitorios.append(f"Continuar con el trámite de registro de la marca {denominacion}, en términos del artículo "
                       f"225 de la Ley Federal de Protección a la Propiedad Industrial.")
     for i, p in enumerate(petitorios):
@@ -205,7 +211,8 @@ def construir(lectura: Lectura, selecciones: list[Seleccion], respuestas: dict[s
     return e
 
 
-def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optional[ResultadoPlazo]) -> None:
+def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optional[ResultadoPlazo],
+                          pide_pago: bool = False) -> None:
     S = "instrucciones"
     e.bloques.append(Bloque("salto", "", S))
     e.bloques.append(Bloque("titulo", "CÓMO PRESENTAR ESTE ESCRITO", S))
@@ -216,6 +223,8 @@ def agregar_instrucciones(e: Escrito, selecciones: list[Seleccion], plazo: Optio
     docs = []
     for s in selecciones:
         docs += s.req.documentos + s.ruta.documentos
+    if pide_pago:
+        docs.append("el comprobante de pago de la tarifa que indica el oficio (págala antes de presentar)")
     if docs:
         pasos.append("Anexa: " + "; ".join(dict.fromkeys(docs)) + ".")
     if plazo:
