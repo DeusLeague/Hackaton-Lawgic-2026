@@ -5,3 +5,4 @@ __pycache__/
 brag-output/
 casos_reales/
 .pytest_cache/
+.claude/
