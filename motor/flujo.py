@@ -111,7 +111,7 @@ def generar(lectura: Lectura, sel: list[E.Seleccion], respuestas: dict[str, str]
     ver = verificar(E.texto_plano(e), textos_guia(sel, plazo), citas, permitidas, e.texto("escrito"),
                     articulos_aplicables(sel))
     faltantes = E.huecos_faltantes(sel, respuestas)
-    listo = color == "verde" and ver.ok and not faltantes and not impiden
+    listo = (color == "verde" and ver.ok and not faltantes and not impiden and "[PENDIENTE" not in e.texto("escrito"))
     e.borrador = not listo
     if color in ("amarillo", "rojo"):
         e.motivos_borrador.append(f"Semáforo {color}: revisa este escrito con un abogado antes de presentarlo.")

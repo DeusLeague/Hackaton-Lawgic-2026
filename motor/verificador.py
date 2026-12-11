@@ -30,7 +30,7 @@ RE_FRACCION_ANTES = re.compile(r"\b(?:fraccion(?:es)?|fracc?s?\.)\s+([ivxl]+(?:\
 RE_FECHA_LARGA = re.compile(r"\b(\d{1,2})(?:o\.?|°)? del? (" + "|".join(MESES) + r")(?: del?|,) (\d{4})\b")
 # 31/12/2026, 31-12-26, 31.12.2026 y 2026-12-31
 RE_FECHA_NUM = re.compile(r"(?<![\d/.\-])(?:(\d{1,2})([/.\-])(\d{1,2})\2(\d{4}|\d{2})|(\d{4})-(\d{1,2})-(\d{1,2}))(?![\d/\-])")
-RE_RELLENO = re.compile(r"_{4,}|\bx{3,}\b|\bpor (?:definir|completar|confirmar)\b|\blorem ipsum\b|\[(?!\[)[^\]\[]*\]|"
+RE_RELLENO = re.compile(r"_{4,}|\bx{3,}\b|\bpor (?:definir|completar|confirmar)\b|\blorem ipsum\b|\[(?!\[|PENDIENTE:)[^\]\[]*\]|"
                         r"\((?:argumentos|pruebas|resumen)[^)]*\)", re.IGNORECASE)
 RE_FECHA_CORTA = re.compile(r"\b(\d{2})-(" + "|".join(m[:3] for m in MESES) + r")-(\d{4})\b")
 
