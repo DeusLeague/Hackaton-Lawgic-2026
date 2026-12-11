@@ -12,16 +12,18 @@ Cuando el caso lo amerita, entrega además un paquete para su abogado.
 Piensa en la dueña de una panadería que registró su marca sola en el portal del IMPI y recibe un oficio que no
 entiende. La app tiene un solo flujo:
 
-1. **Sube tu oficio** (PDF o texto pegado), o prueba con uno de los 4 ejemplos ficticios.
+1. **Sube tu oficio** (PDF o texto pegado), o prueba con uno de los 5 ejemplos ficticios. Si el documento no es un requerimiento del
+   trámite de registro (una negativa, una renovación u otro documento), la app se detiene y lo explica.
 2. **Qué te piden**, en lenguaje claro.
-3. **Cuánto tiempo tienes**: una sola fecha y los días que te quedan.
+3. **Cuánto tiempo tienes**: una sola fecha y los días que te quedan. Las fechas que no vengan en el oficio las escribes
+   tú; la app nunca las supone.
 4. **Qué puedes hacer**: las rutas de respuesta del catálogo; tú eliges una.
 5. **¿Necesitas abogado?** Un semáforo: verde, puedes hacerlo tú; amarillo, conviene asesoría; rojo, busca abogado ya.
 6. **Responde unas preguntas** para llenar los datos del escrito. Algunas son de opción: según lo que elijas cambian
    el texto, los artículos, los anexos y los petitorios, y la app te avisa si algo impide firmar.
    Si quieres, un botón te da un **prompt listo para pegar en la IA que prefieras** y mejorar tus respuestas.
-7. **Tu escrito** en .docx:
-   - en verde, listo para firmar;
+7. **Tu escrito** en .docx. Si algo impide firmarlo, la app te dice qué:
+   - en verde y sin pendientes, listo para firmar;
    - en amarillo o rojo, como borrador con marca de agua y un paquete para tu abogado.
 
 Cada afirmación sobre la ley tiene debajo un desplegable **«¿En qué se basa esto?»**. Trae el artículo, la fracción, la
@@ -62,8 +64,9 @@ motor/verificador.py       artículos existen en el catálogo · citas literales
                            documento · cero [[huecos]]
 motor/prompt_llm.py        prompt para la IA que elija la persona (sin datos personales) y lectura de lo que devuelve
 prompts/                   texto del prompt y guía argumentativa de cada opción, editables sin tocar código
+motor/revision.py          lo que impide firmar: plazo vencido, fechas, régimen, pedidos sin confirmar, productos nuevos
 motor/flujo.py             orquesta todo (la app y las pruebas usan lo mismo)
-catalogo/requerimientos.json   12 requerimientos, 164 citas literales (generado por scripts/construir_catalogo.py)
+catalogo/requerimientos.json   12 requerimientos, 166 citas literales (generado por scripts/construir_catalogo.py)
 catalogo/escrito_base.json     requisitos de toda promoción (arts. 11 y 14 del Reglamento)
 catalogo/inhabiles.json        días inhábiles del IMPI con su fuente
 fuentes/                       LFPPI (DOF 13-11-2026) y Reglamento (DOF 28-04-2026), PDF y .txt con <<<PÁG N>>>
@@ -74,9 +77,14 @@ Reglas que impone el código:
   - el semáforo es verde;
   - el verificador pasa completo;
   - no queda ningún `[[hueco]]` sin llenar;
+  - el plazo no ha vencido y las fechas son posibles y coinciden con el oficio;
+  - la solicitud es del 23 de julio de 2026 o posterior, cuando entró en vigor el Reglamento de 2026 (los asuntos
+    anteriores siguen con las reglas de cuando se presentaron);
+  - la persona confirmó que el oficio no pide nada más y comparó sus productos con los de su solicitud;
   - ninguna respuesta lo impide (por ejemplo: falta el pago, se agregaron productos o una empresa firma «por propio
     derecho»).
-- En cualquier otro caso sale como borrador.
+- En cualquier otro caso sale como borrador, con los motivos. Cada regla tiene su prueba en `tests/test_auditoria.py` y
+  su explicación en `docs/correcciones_auditoria.md`.
 - Si hay varios requerimientos, manda el color más alto.
 - Un pedido del oficio que no encaja en el catálogo se muestra como «Requerimiento no reconocido → consulta a un
   abogado», en rojo.
@@ -91,11 +99,11 @@ La IA trabajó **en la construcción, no en la ejecución**. La hizo Claude, en 
 - **Extrajo el catálogo** de requerimientos. Cada uno trae fundamento, plazo, consecuencia, rutas, documentos, frases
   típicas del oficio y semáforo.
 - **Redactó los párrafos-plantilla** del escrito y las preguntas en lenguaje claro.
-- **Generó los 4 oficios ficticios** de ejemplo, con redacción distinta de las frases del catálogo.
+- **Generó los 5 oficios ficticios** de ejemplo, con redacción distinta de las frases del catálogo.
 - **Escribió el código y las pruebas.**
 
 Todo lo jurídico queda **verificado por código**:
-- `tests/test_citas.py` comprueba que cada una de las 164 citas existe literal en `fuentes/` y en la página citada;
+- `tests/test_citas.py` comprueba que cada una de las 166 citas existe literal en `fuentes/` y en la página citada;
 - el verificador revisa cada escrito antes de exportarlo.
 
 Lo que no se encontró textual se marca «sin fundamento localizado»; nada se completó de memoria. El criterio jurídico
@@ -149,7 +157,7 @@ streamlit, pypdf, pydantic v2, python-docx, fpdf2 (sólo para generar los PDFs d
   - Expresiones regulares para el expediente, el oficio, las fechas, el titular, la denominación y las anterioridades.
   - Las anterioridades sólo se toman si aparecen literal en el texto.
 - **Verificador de artículos.** Cada «artículo N» debe decir si es de la Ley o del Reglamento, y existir (con su
-  fracción) entre las citas del catálogo.
+  fracción) entre las citas de lo que se está contestando. También detiene fechas imposibles y texto de relleno.
 - **Marca de agua.** Va en el encabezado de cada página y al inicio del documento, porque python-docx no trae marca de
   agua nativa.
 - **Paquete para abogado.** Es una sección del mismo .docx: recorte 1, aplicado por tiempo.

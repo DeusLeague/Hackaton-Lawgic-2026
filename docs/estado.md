@@ -68,6 +68,15 @@ Fase 5 · Pulido y entrega (a la espera de la validación del catálogo por Dani
   - Forma, datos de la solicitud: el artículo depende de lo que pidió el IMPI.
 - Prompt para la IA que elija la persona: prompts/ y motor/prompt_llm.py. La app sigue sin llamar a ninguna IA.
 
+## 11-dic, tarde · Correcciones de la auditoría
+- Se corrigieron los diez hallazgos prioritarios; detalle, decisiones por validar y límites en
+  docs/correcciones_auditoria.md. Pruebas de regresión en tests/test_auditoria.py.
+- Nuevo módulo motor/revision.py: reúne lo que impide firmar (plazo vencido, fechas, régimen aplicable, pedidos sin
+  confirmar, productos nuevos, contradicciones con el oficio).
+- Nuevo oficio ficticio 5, con plazo vigente y solicitud posterior al Reglamento de 2026: es el caso verde de la
+  demostración. El oficio 1 queda como caso con plazo vencido.
+- Se agregaron al catálogo los transitorios primero y tercero del Reglamento.
+
 ## Pendiente de validar (criterio jurídico de Daniel)
 - 11:50 · Escrito rehecho con la estructura de las contestaciones de muestra de Daniel (sólo se estudiaron; no se copió
   texto ni dato de ellas al repo): rubro, proemio con protesta de decir verdad, antecedentes, manifestaciones, pruebas
